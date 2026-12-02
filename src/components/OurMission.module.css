@@ -1,0 +1,267 @@
+.section {
+  padding: 100px 2rem;
+  background-color: #ffffff;
+  overflow: hidden;
+  width: 100%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* Image column with offset pattern */
+.imageColumn {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.patternBackground {
+  position: absolute;
+  top: 3rem;
+  left: 3rem;
+  right: 0rem;
+  bottom: 0rem;
+  z-index: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--primary) 0,
+    var(--primary) 15px,
+    var(--accent) 15px,
+    var(--accent) 30px
+  );
+}
+
+.imageWrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1.5;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content column */
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.badge {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.25rem;
+  display: inline-block;
+}
+
+.title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  color: #1c1917;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 2.25rem;
+}
+
+.btnWrapper {
+  display: flex;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+  .grid {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .imageColumn {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0;
+  }
+
+  .patternBackground {
+    top: 1.5rem;
+    left: 1.5rem;
+    right: -1rem;
+    bottom: -1rem;
+  }
+
+  .contentColumn {
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .text {
+    font-size: 1rem;
+  }
+}
+
+.connectionsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+  margin: 1.5rem 0 2rem;
+  width: 100%;
+}
+
+.connectionItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.bulletDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+.tagline {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-top: 1.5rem;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  border-left: 3px solid var(--secondary);
+  padding-left: 12px;
+}
+
+.tabsHeader {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 2px solid #eaeaea;
+  width: 100%;
+  margin-bottom: 1.75rem;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  padding: 10px 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tabBtn:hover {
+  color: var(--foreground);
+}
+
+.tabBtn::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.activeTab {
+  color: var(--primary) !important;
+}
+
+.activeTab::after {
+  transform: scaleX(1);
+}
+
+.tabBody {
+  min-height: 240px;
+  width: 100%;
+}
+
+.tabTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  color: var(--foreground);
+  margin-bottom: 1.25rem;
+}
+
+.conectaLabel {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.closingText {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .tabsHeader {
+    justify-content: center;
+    gap: 1rem;
+  }
+  .tabBtn {
+    font-size: 0.9rem;
+    padding: 8px 0;
+  }
+  .tabBody {
+    min-height: auto;
+  }
+}
