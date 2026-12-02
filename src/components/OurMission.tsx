@@ -1,11 +1,15 @@
 'use client';
 
 import { useLanguage } from '@/lib/LanguageContext';
+import { useTypewriter } from '@/lib/useTypewriter';
 import styles from './OurMission.module.css';
 import { useState, useEffect } from 'react';
 import { translations } from '@/lib/translations';
 import { motion } from 'framer-motion';
 import { MISSION_IMAGES } from '@/data/staticData';
+
+const TAGLINE_WORDS_PT = ['CONECTAMOS.', 'IMPULSIONAMOS.', 'TRANSFORMAMOS.'];
+const TAGLINE_WORDS_EN = ['WE CONNECT.', 'WE EMPOWER.', 'WE TRANSFORM.'];
 
 export default function OurMission() {
   const { language } = useLanguage();
@@ -15,35 +19,10 @@ export default function OurMission() {
   const langKey = (language === 'pt' || language === 'en' || language === 'fr') ? language : 'pt';
   const tContent = translations[langKey].essence;
 
-  const TAGLINE_WORDS_PT = ['CONECTAMOS.', 'IMPULSIONAMOS.', 'TRANSFORMAMOS.'];
-  const TAGLINE_WORDS_EN = ['WE CONNECT.', 'WE EMPOWER.', 'WE TRANSFORM.'];
-  const [wordIndex, setWordIndex] = useState(0);
-  const [typedWord, setTypedWord] = useState('');
-  const [wordCharIdx, setWordCharIdx] = useState(0);
-  const [wordDeleting, setWordDeleting] = useState(false);
-  const [cursorOn, setCursorOn] = useState(true);
-
-  useEffect(() => {
-    const blink = setInterval(() => setCursorOn(v => !v), 530);
-    return () => clearInterval(blink);
-  }, []);
-
-  useEffect(() => {
-    const words = langKey === 'pt' ? TAGLINE_WORDS_PT : TAGLINE_WORDS_EN;
-    const word = words[wordIndex];
-    let t: ReturnType<typeof setTimeout>;
-    if (!wordDeleting && wordCharIdx < word.length) {
-      t = setTimeout(() => { setTypedWord(word.slice(0, wordCharIdx + 1)); setWordCharIdx(i => i + 1); }, 60);
-    } else if (!wordDeleting && wordCharIdx === word.length) {
-      t = setTimeout(() => setWordDeleting(true), 1800);
-    } else if (wordDeleting && wordCharIdx > 0) {
-      t = setTimeout(() => { setTypedWord(word.slice(0, wordCharIdx - 1)); setWordCharIdx(i => i - 1); }, 35);
-    } else if (wordDeleting && wordCharIdx === 0) {
-      setWordDeleting(false);
-      setWordIndex(i => (i + 1) % words.length);
-    }
-    return () => clearTimeout(t);
-  }, [wordCharIdx, wordDeleting, wordIndex, langKey]);
+  const { text: typedWord, cursorOn } = useTypewriter(
+    langKey === 'pt' ? TAGLINE_WORDS_PT : TAGLINE_WORDS_EN,
+    { typeSpeed: 60, deleteSpeed: 35, pauseMs: 1800, blinkMs: 530 },
+  );
 
   useEffect(() => {
     if (MISSION_IMAGES.length <= 1) return;

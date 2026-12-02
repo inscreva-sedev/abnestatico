@@ -1,59 +1,31 @@
 'use client';
 
 import { useLanguage } from '@/lib/LanguageContext';
+import { useTypewriter } from '@/lib/useTypewriter';
 import styles from './CallToActionBanner.module.css';
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+
+const TITLES_PT = [
+  'Tens uma Ideia ou Startup? Transforma o teu Negócio!',
+  'Acelera o teu Projeto com Mentores Especializados!',
+  'Conecta-te a Investidores e Parceiros Estratégicos!',
+];
+
+const TITLES_EN = [
+  'Have an Idea or Startup? Scale Your Business Today!',
+  'Accelerate Your Project with Expert Mentors!',
+  'Connect to Investors and Strategic Partners!',
+];
 
 export default function CallToActionBanner() {
   const { language } = useLanguage();
-
-  const TITLES_PT = [
-    'Tens uma Ideia ou Startup? Transforma o teu Negócio!',
-    'Acelera o teu Projeto com Mentores Especializados!',
-    'Conecta-te a Investidores e Parceiros Estratégicos!',
-  ];
-  const TITLES_EN = [
-    'Have an Idea or Startup? Scale Your Business Today!',
-    'Accelerate Your Project with Expert Mentors!',
-    'Connect to Investors and Strategic Partners!',
-  ];
-
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [charIdx, setCharIdx] = useState(0);
-  const [typedTitle, setTypedTitle] = useState('');
-  const [deleting, setDeleting] = useState(false);
-  const [cursorOn, setCursorOn] = useState(true);
-
-  useEffect(() => {
-    const blink = setInterval(() => setCursorOn(v => !v), 520);
-    return () => clearInterval(blink);
-  }, []);
-
-  useEffect(() => {
-    const phrases = language === 'pt' ? TITLES_PT : TITLES_EN;
-    const phrase = phrases[phraseIdx];
-    let t: ReturnType<typeof setTimeout>;
-
-    if (!deleting && charIdx < phrase.length) {
-      t = setTimeout(() => {
-        setTypedTitle(phrase.slice(0, charIdx + 1));
-        setCharIdx(i => i + 1);
-      }, 45);
-    } else if (!deleting && charIdx === phrase.length) {
-      t = setTimeout(() => setDeleting(true), 2500);
-    } else if (deleting && charIdx > 0) {
-      t = setTimeout(() => {
-        setTypedTitle(phrase.slice(0, charIdx - 1));
-        setCharIdx(i => i - 1);
-      }, 22);
-    } else if (deleting && charIdx === 0) {
-      setDeleting(false);
-      setPhraseIdx(i => (i + 1) % phrases.length);
-    }
-
-    return () => clearTimeout(t);
-  }, [charIdx, deleting, phraseIdx, language]);
+  const phrases = language === 'pt' ? TITLES_PT : TITLES_EN;
+  const { text: typedTitle, cursorOn } = useTypewriter(phrases, {
+    typeSpeed: 45,
+    deleteSpeed: 22,
+    pauseMs: 2500,
+    blinkMs: 520,
+  });
 
   return (
     <section className={styles.section}>

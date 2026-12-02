@@ -3,30 +3,31 @@
 import { useEffect, useState } from 'react';
 import styles from './Hero.module.css';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useTypewriter } from '@/lib/useTypewriter';
 import { HERO_DATA } from '@/data/staticData';
+
+const PHRASES_PT = [
+  'Empreendedorismo para um mundo melhor',
+  'Conectamos startups a investidores',
+  'Acelere o seu negócio em África',
+  'Rede de oportunidades empresariais',
+];
+
+const PHRASES_EN = [
+  'Entrepreneurship for a better world',
+  'Connecting startups to investors',
+  'Accelerate your business in Africa',
+  'A network of business opportunities',
+];
 
 export default function Hero() {
   const { t, language } = useLanguage();
   const [currentBanner, setCurrentBanner] = useState(0);
 
-  const PHRASES_PT = [
-    'Empreendedorismo para um mundo melhor',
-    'Conectamos startups a investidores',
-    'Acelere o seu negócio em África',
-    'Rede de oportunidades empresariais',
-  ];
-  const PHRASES_EN = [
-    'Entrepreneurship for a better world',
-    'Connecting startups to investors',
-    'Accelerate your business in Africa',
-    'A network of business opportunities',
-  ];
-
-  const [typedText, setTypedText] = useState('');
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [showCursor, setShowCursor] = useState(true);
+  const { text: typedText, cursorOn: showCursor } = useTypewriter(
+    language === 'pt' ? PHRASES_PT : PHRASES_EN,
+    { typeSpeed: 48, deleteSpeed: 24, pauseMs: 2000, blinkMs: 500 },
+  );
 
   const [searchQuery, setSearchQuery] = useState('');
   const [showResults, setShowResults] = useState(false);
@@ -50,36 +51,6 @@ export default function Hero() {
       );
 
   const displayDesc = t.hero.desc;
-
-  useEffect(() => {
-    const blink = setInterval(() => setShowCursor(v => !v), 500);
-    return () => clearInterval(blink);
-  }, []);
-
-  useEffect(() => {
-    const phrases = language === 'pt' ? PHRASES_PT : PHRASES_EN;
-    const currentPhrase = phrases[phraseIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && charIndex < currentPhrase.length) {
-      timeout = setTimeout(() => {
-        setTypedText(currentPhrase.slice(0, charIndex + 1));
-        setCharIndex(c => c + 1);
-      }, 48);
-    } else if (!isDeleting && charIndex === currentPhrase.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 2000);
-    } else if (isDeleting && charIndex > 0) {
-      timeout = setTimeout(() => {
-        setTypedText(currentPhrase.slice(0, charIndex - 1));
-        setCharIndex(c => c - 1);
-      }, 24);
-    } else if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setPhraseIndex(i => (i + 1) % phrases.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, phraseIndex, language]);
 
   useEffect(() => {
     if (HERO_DATA.banners.length > 1) {

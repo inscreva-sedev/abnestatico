@@ -5,11 +5,29 @@ import { translations } from '@/lib/translations';
 import styles from './PresidentMessage.module.css';
 import { motion } from 'framer-motion';
 
+interface PresidentMessageContent {
+  badge: string;
+  title: string;
+  paragraph1: string;
+  paragraph2: string;
+  paragraph3: string;
+  paragraph4: string;
+  paragraph5: string;
+  paragraph6: string;
+  authorName: string;
+  authorRole: string;
+  authorOrg: string;
+  authorPhoto: string;
+  quote: string;
+  joinCta: string;
+  exploreTeam: string;
+}
+
 export default function PresidentMessage() {
   const { language } = useLanguage();
   const langKey = (language === 'pt' || language === 'en' || language === 'fr') ? language : 'pt';
 
-  const pm = (translations[langKey] as any)?.presidentMessage || {
+  const pm = (translations[langKey] as { presidentMessage?: PresidentMessageContent })?.presidentMessage || {
     badge: "MENSAGEM DO PRESIDENTE",
     title: "Seja muito bem-vindo(a) à AfroBiz Network (ABN)",
     paragraph1: "Seja muito bem-vindo(a) à AfroBiz Network (ABN).",
