@@ -73,9 +73,7 @@ export default function Navbar() {
           >
             <a href="#inicio">Início</a>
             <a href="#missao">Sobre</a>
-            <a href="#programas">Programas</a>
             <a href="#marketplace">Serviços</a>
-            <a href="#cursos">Academia</a>
             <a href="#especialistas">Especialistas</a>
             <a href="#representacoes">Representações</a>
             <a href="#parceiros">Parceiros</a>
@@ -104,9 +102,6 @@ export default function Navbar() {
 
             <LanguageSelector />
 
-            <a href="#programas" className={styles.btnClub}>
-              Programas ABN
-            </a>
             <a href="#contacto" className={styles.btnLogin}>
               Contacto
             </a>
@@ -141,11 +136,8 @@ export default function Navbar() {
           <a href="#inicio" onClick={closeMenu}>Início</a>
           <a href="#missao" onClick={closeMenu}>Quem Somos &amp; Missão</a>
           <a href="#mensagem-presidente" onClick={closeMenu}>Mensagem do Presidente</a>
-          <a href="#programas" onClick={closeMenu}>Programas</a>
           <a href="#marketplace" onClick={closeMenu}>Serviços</a>
           <a href="#oportunidades" onClick={closeMenu}>Oportunidades</a>
-          <a href="#eventos" onClick={closeMenu}>Eventos</a>
-          <a href="#cursos" onClick={closeMenu}>Academia &amp; Cursos</a>
           <a href="#especialistas" onClick={closeMenu}>Especialistas</a>
           <a href="#representacoes" onClick={closeMenu}>Representações (5 Países)</a>
           <a href="#parceiros" onClick={closeMenu}>Parceiros</a>

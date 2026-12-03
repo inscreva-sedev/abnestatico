@@ -33,12 +33,8 @@ export default function Hero() {
   const [showResults, setShowResults] = useState(false);
 
   const SEARCH_ITEMS = [
-    { title: language === 'pt' ? 'ABN Startup 180 (Incubação & Aceleração)' : 'ABN Startup 180 (Incubation)', type: language === 'pt' ? 'Programa' : 'Program', link: '#programas' },
-    { title: language === 'pt' ? 'Clube dos Empreendedores & Network' : 'Entrepreneurs Club & Network', type: language === 'pt' ? 'Comunidade' : 'Community', link: '#programas' },
     { title: language === 'pt' ? 'Oportunidades, Bolsas e Financiamentos' : 'Grants & Funding Opportunities', type: language === 'pt' ? 'Oportunidade' : 'Opportunity', link: '#oportunidades' },
     { title: language === 'pt' ? 'Rede de Mentores e Especialistas' : 'Mentor & Expert Network', type: language === 'pt' ? 'Mentoria' : 'Mentorship', link: '#especialistas' },
-    { title: language === 'pt' ? 'Cursos Certificados e Bootcamps' : 'Certified Courses & Bootcamps', type: language === 'pt' ? 'Academia' : 'Academy', link: '#cursos' },
-    { title: language === 'pt' ? 'Próximos Eventos & Summits' : 'Upcoming Events & Summits', type: language === 'pt' ? 'Eventos' : 'Events', link: '#eventos' },
     { title: language === 'pt' ? 'Serviços Empresariais & Websites' : 'Business Services & Websites', type: language === 'pt' ? 'Serviços' : 'Services', link: '#marketplace' },
     { title: language === 'pt' ? 'Representações em 5 Países' : 'Country Hubs (5 Countries)', type: language === 'pt' ? 'Delegações' : 'Hubs', link: '#representacoes' },
   ];
@@ -100,8 +96,8 @@ export default function Hero() {
             </h1>
             <p className={styles.description}>{displayDesc}</p>
             <div className={styles.ctaWrapper}>
-              <a href="#programas" className="btn-primary">
-                {language === 'pt' ? 'Explorar Programas' : 'Explore Programs'}
+              <a href="#marketplace" className="btn-primary">
+                {language === 'pt' ? 'Explorar Serviços' : 'Explore Services'}
               </a>
               <a href="#contacto" className="btn-secondary">
                 {language === 'pt' ? 'Falar com a Equipa' : 'Talk to Our Team'}
@@ -142,17 +138,14 @@ export default function Hero() {
 
               <div className={styles.quickChips}>
                 <span className={styles.chipLabel}>{language === 'pt' ? 'Populares:' : 'Popular:'}</span>
-                <button type="button" className={styles.chip} onClick={() => { setSearchQuery('Incubação'); setShowResults(true); }}>
-                  {language === 'pt' ? 'Incubação' : 'Incubation'}
+                <button type="button" className={styles.chip} onClick={() => { setSearchQuery('Serviços'); setShowResults(true); }}>
+                  {language === 'pt' ? 'Serviços' : 'Services'}
                 </button>
                 <button type="button" className={styles.chip} onClick={() => { setSearchQuery('Mentores'); setShowResults(true); }}>
                   {language === 'pt' ? 'Mentoria' : 'Mentorship'}
                 </button>
                 <button type="button" className={styles.chip} onClick={() => { setSearchQuery('Bolsas'); setShowResults(true); }}>
                   {language === 'pt' ? 'Oportunidades' : 'Grants'}
-                </button>
-                <button type="button" className={styles.chip} onClick={() => { setSearchQuery('Eventos'); setShowResults(true); }}>
-                  {language === 'pt' ? 'Eventos' : 'Events'}
                 </button>
               </div>
 

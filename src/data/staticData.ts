@@ -1,13 +1,3 @@
-export interface StaticProgram {
-  id: string;
-  title: string;
-  description: string;
-  phase: string;
-  duration: string;
-  highlights: string[];
-  image: string;
-}
-
 export interface StaticService {
   id: string;
   name: string;
@@ -24,28 +14,6 @@ export interface StaticOpportunity {
   amount: string;
   location: string;
   deadline: string;
-}
-
-export interface StaticEvent {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  location: string;
-  category: string;
-  imageUrl: string;
-}
-
-export interface StaticCourse {
-  id: string;
-  title: string;
-  instructor: string;
-  duration: string;
-  lessons: number;
-  price: string;
-  isPaid: boolean;
-  desc: string;
-  image: string;
 }
 
 export interface StaticSpecialist {
@@ -116,52 +84,7 @@ export const HERO_DATA = {
   banners: ['/Perfil01.jpg', '/Perfil04.jpg', '/Perfil05.jpg', '/Perfil02.jpg'],
 };
 
-export const MISSION_IMAGES = ['/mission_team.png', '/hero_entrepreneurs.png'];
-
-export const STATIC_PROGRAMS: StaticProgram[] = [
-  {
-    id: 'startup-180',
-    title: 'ABN Startup 180',
-    phase: 'Incubação & Aceleração',
-    duration: '6 Meses',
-    description:
-      'Programa intensivo de incubação e aceleração para startups e PMEs africanas. Estruture o seu modelo de negócio, valide o produto no mercado e prepare-se para captar investimento.',
-    highlights: [
-      'Mentoria estratégica semanal',
-      'Estruturação de Pitch Deck e modelagem financeira',
-      'Conexão com investidores anjo e fundos',
-    ],
-    image: '/hero_entrepreneurs.png',
-  },
-  {
-    id: 'clube-empreendedores',
-    title: 'Clube dos Empreendedores ABN',
-    phase: 'Networking',
-    duration: 'Contínuo',
-    description:
-      'Comunidade ativa de fundadores, líderes empresariais e inovadores com acesso a encontros mensais, mesas-redondas, oportunidades exclusivas e visibilidade no ecossistema.',
-    highlights: [
-      'Sessões de networking em 5 países',
-      'Acesso prioritário a eventos e cimeiras',
-      'Visibilidade e parcerias B2B na rede',
-    ],
-    image: '/mission_team.png',
-  },
-  {
-    id: 'mentalidade-empreendedora',
-    title: 'Mentalidade Empreendedora & Liderança',
-    phase: 'Formação',
-    duration: '8 Semanas',
-    description:
-      'Capacitação prática focada em jovens e mulheres empreendedoras para transformar ideias em negócios sustentáveis com impacto económico e social.',
-    highlights: [
-      'Workshops práticos de gestão e vendas',
-      'Acompanhamento de especialistas',
-      'Certificação oficial AfroBiz Network',
-    ],
-    image: '/partners_hero.png',
-  },
-];
+export const MISSION_IMAGES = ['/imagens/quem somos.jpg'];
 
 export const STATIC_SERVICES: StaticService[] = [
   {
@@ -220,75 +143,6 @@ export const STATIC_OPPORTUNITIES: StaticOpportunity[] = [
     amount: '100% Bolsa',
     location: 'Online / Híbrido',
     deadline: 'Inscrições Abertas',
-  },
-];
-
-export const STATIC_EVENTS: StaticEvent[] = [
-  {
-    id: 'ev-1',
-    title: 'Summit ABN 2026 — Conectando África ao Mundo',
-    description:
-      'O maior encontro anual de startups, PMEs, investidores internacionais e parceiros institucionais da rede AfroBiz Network.',
-    date: '2026-11-20',
-    location: 'Maputo, Moçambique & Online',
-    category: 'Summit',
-    imageUrl: '/articles/gala.png',
-  },
-  {
-    id: 'ev-2',
-    title: 'Fórum de Lideranças Juvenis & Negócios Verdes',
-    description:
-      'Encontro de jovens empreendedores focado em soluções sustentáveis, economia circular e expansão de negócios entre países africanos.',
-    date: '2026-10-14',
-    location: 'Bissau, Guiné-Bissau',
-    category: 'Fórum',
-    imageUrl: '/guine_bissau_banner.png',
-  },
-  {
-    id: 'ev-3',
-    title: 'Pitch Day & Conexão com Investidores',
-    description:
-      'Sessão exclusiva onde startups incubadas apresentam os seus modelos de negócio a investidores anjo e parceiros financeiros.',
-    date: '2026-12-05',
-    location: 'Online (Zoom / Streaming)',
-    category: 'Pitch & Investimento',
-    imageUrl: '/hero_entrepreneurs.png',
-  },
-];
-
-export const STATIC_COURSES: StaticCourse[] = [
-  {
-    id: 'crs-1',
-    title: 'Estruturação de Startups & Modelo de Negócio',
-    instructor: 'Leonel Sapite',
-    duration: '6 Semanas',
-    lessons: 12,
-    price: 'Gratuito',
-    isPaid: false,
-    desc: 'Aprenda a validar hipóteses, construir o Business Model Canvas e estruturar uma proposta de valor competitiva.',
-    image: '/hero_entrepreneurs.png',
-  },
-  {
-    id: 'crs-2',
-    title: 'Inteligência Artificial & Automação para PMEs',
-    instructor: 'Afonso Domingos',
-    duration: '4 Semanas',
-    lessons: 10,
-    price: '2.500 MT',
-    isPaid: true,
-    desc: 'Domine ferramentas práticas de IA e automação para aumentar a produtividade, reduzir custos e escalar vendas.',
-    image: '/mission_team.png',
-  },
-  {
-    id: 'crs-3',
-    title: 'Gestão Financeira, MEAL & Captação de Recursos',
-    instructor: 'Gabriel Armindo & Lizi Mulambo',
-    duration: '5 Semanas',
-    lessons: 14,
-    price: '3.000 MT',
-    isPaid: true,
-    desc: 'Organize o fluxo de caixa da sua empresa, defina indicadores de impacto e prepare-se para investidores e subvenções.',
-    image: '/partners_hero.png',
   },
 ];
 
@@ -369,7 +223,7 @@ export const STATIC_ARTICLES: StaticArticle[] = [
     title: 'Ecossistema ABN fortalece conexão entre startups e universidades',
     date: '2026-06-02',
     desc: 'Os nossos programas de mentoria e embaixadores desempenham um papel fundamental na ligação entre o meio académico e o mercado, inspirando jovens a criar soluções inovadoras para os desafios reais de África.',
-    img: '/articles/ambassador-day.png',
+    img: '/imagens/img01.jpg',
   },
   {
     id: 'art-2',
@@ -378,7 +232,7 @@ export const STATIC_ARTICLES: StaticArticle[] = [
     title: 'Inovação limpa: energia inteligente para impulsionar negócios locais',
     date: '2026-08-25',
     desc: 'Empreendedores apoiados pelo ecossistema estão a desenvolver soluções de eficiência energética e economia circular, levando sustentabilidade e competitividade a pequenas empresas e comunidades rurais.',
-    img: '/articles/nilza.png',
+    img: '/imagens/img02.jpg',
   },
   {
     id: 'art-3',
@@ -387,7 +241,7 @@ export const STATIC_ARTICLES: StaticArticle[] = [
     title: 'Summit ABN 2026 anunciado oficialmente com foco em investimento',
     date: '2026-09-16',
     desc: 'A AfroBiz Network anunciou as linhas estratégicas para o Summit ABN 2026, reunindo investidores internacionais, delegações dos cinco países de atuação e startups de alto potencial.',
-    img: '/articles/gala.png',
+    img: '/noticiadefautl.png',
   },
 ];
 

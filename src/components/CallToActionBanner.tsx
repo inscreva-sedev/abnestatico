@@ -82,8 +82,8 @@ export default function CallToActionBanner() {
             </div>
 
             <div className={styles.actions}>
-              <a href="#programas" className={styles.btnPrimary}>
-                {language === 'pt' ? 'Candidatar a Minha Startup' : 'Apply My Startup'}
+              <a href="#oportunidades" className={styles.btnPrimary}>
+                {language === 'pt' ? 'Explorar Oportunidades' : 'Explore Opportunities'}
               </a>
               <a href="#contacto" className={styles.btnSecondary}>
                 {language === 'pt' ? 'Falar com a Equipa' : 'Talk to Our Team'}

@@ -131,7 +131,6 @@ export default function ContactSection() {
             >
               <option value="Parceria / Incubação">Parceria / Incubação</option>
               <option value="Clube de Empreendedores">Clube de Empreendedores</option>
-              <option value="Cursos & Academia">Cursos &amp; Academia</option>
               <option value="Mentoria & Especialistas">Mentoria &amp; Especialistas</option>
               <option value="Outro Assunto">Outro Assunto</option>
             </select>

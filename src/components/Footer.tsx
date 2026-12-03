@@ -62,8 +62,7 @@ export default function Footer() {
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem', color: '#475569' }}>
             <a href="#missao">Quem Somos</a>
-            <a href="#programas">Programas</a>
-            <a href="#cursos">Academia</a>
+            <a href="#marketplace">Serviços</a>
             <a href="#especialistas">Especialistas</a>
             <a href="#contacto">Contacto</a>
           </div>
