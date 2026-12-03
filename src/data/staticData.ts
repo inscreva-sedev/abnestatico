@@ -155,7 +155,7 @@ export const STATIC_SPECIALISTS: StaticSpecialist[] = [
     country: 'Moçambique',
     expertise: ['Empreendedorismo', 'Direitos Humanos', 'Gestão de Programas', 'Incubação'],
     category: 'Desenvolvimento',
-    image: '/Perfil04.jpg',
+    image: '/especialistas/Leonel Sapite.jpg',
     bio: 'Especialista em desenvolvimento comunitário, empreendedorismo e fortalecimento institucional, com experiência na capacitação de mais de 10.000 empreendedores.',
   },
   {
@@ -166,7 +166,7 @@ export const STATIC_SPECIALISTS: StaticSpecialist[] = [
     country: 'Moçambique',
     expertise: ['Inteligência Artificial', 'Automação (RPA)', 'Branding', 'Startups'],
     category: 'Tecnologia',
-    image: '/perfil09.jpg',
+    image: '/especialistas/Afonso Domingos.jpg',
     bio: 'Especialista em IA, transformação digital e soluções tecnológicas escaláveis para startups e PMEs africanas.',
   },
   {
@@ -177,7 +177,7 @@ export const STATIC_SPECIALISTS: StaticSpecialist[] = [
     country: 'Moçambique',
     expertise: ['Antropologia', 'Inclusão Social', 'Empoderamento Feminino', 'Consultoria'],
     category: 'Inclusão & Impacto',
-    image: '/Perfil02.jpg',
+    image: '/especialistas/Josina Aurora Nhantumbo.png',
     bio: 'Antropóloga com mais de 20 anos de experiência em organismos internacionais, liderança inclusiva e empoderamento económico de mulheres e jovens.',
   },
   {
@@ -188,7 +188,7 @@ export const STATIC_SPECIALISTS: StaticSpecialist[] = [
     country: 'Moçambique',
     expertise: ['Power BI', 'Indicadores de Impacto', 'Psicologia Comunitária', 'MEAL'],
     category: 'MEAL & Análise',
-    image: '/Perfil01.jpg',
+    image: '/especialistas/Gabriel Armingo.jpg',
     bio: 'Especialista em Monitoria, Avaliação, Aprendizagem e Prestação de Contas, desenvolvimento de dashboards e avaliação de impacto.',
   },
   {
@@ -199,7 +199,7 @@ export const STATIC_SPECIALISTS: StaticSpecialist[] = [
     country: 'Moçambique',
     expertise: ['Gestão Financeira', 'Compliance', 'Recursos Humanos', 'Governança'],
     category: 'Finanças',
-    image: '/Perfil02.jpg',
+    image: '/especialistas/Lizi Cristina Mulambo.jpg',
     bio: 'Mais de 20 anos de experiência em gestão administrativa, financeira, subvenções e desenvolvimento organizacional.',
   },
   {
@@ -210,7 +210,7 @@ export const STATIC_SPECIALISTS: StaticSpecialist[] = [
     country: 'Moçambique',
     expertise: ['Mobilização de Capital', 'Parcerias Internacionais', 'Negociação'],
     category: 'Finanças',
-    image: '/Perfil05.jpg',
+    image: '/especialistas/Nádya Cristina Cosmo.png',
     bio: 'Especialista em desenvolvimento institucional, negociação e construção de alianças estratégicas nacionais e internacionais.',
   },
 ];
@@ -252,7 +252,7 @@ export const STATIC_TEAM: StaticTeamMember[] = [
     role: 'Presidente e Fundador',
     department: 'Presidência & Conselho de Administração',
     expertise: ['Liderança Africana', 'Posicionamento Estratégico', 'Desenvolvimento de Ecossistemas'],
-    image: '/Perfil01.jpg',
+    image: '/especialistas/Culpa Francisco.jpg',
   },
   {
     id: 't1',
@@ -260,7 +260,7 @@ export const STATIC_TEAM: StaticTeamMember[] = [
     role: 'Director de Programas',
     department: 'Direcção de Programas, Incubação e Sustentabilidade',
     expertise: ['Desenvolvimento Comunitário', 'Empreendedorismo', 'Direitos Humanos'],
-    image: '/Perfil04.jpg',
+    image: '/especialistas/Leonel Sapite.jpg',
   },
   {
     id: 't2',
@@ -268,7 +268,7 @@ export const STATIC_TEAM: StaticTeamMember[] = [
     role: 'Directora Adjunta de Programas',
     department: 'Direcção de Programas, Incubação e Sustentabilidade',
     expertise: ['Igualdade de Género', 'Inclusão Social', 'Empoderamento Económico'],
-    image: '/Perfil02.jpg',
+    image: '/especialistas/Josina Aurora Nhantumbo.png',
   },
   {
     id: 't3',
@@ -284,7 +284,7 @@ export const STATIC_TEAM: StaticTeamMember[] = [
     role: 'Director de Tecnologia e Inovação',
     department: 'Direcção de Tecnologia e Inovação',
     expertise: ['Inteligência Artificial', 'Transformação Digital', 'Branding'],
-    image: '/perfil09.jpg',
+    image: '/especialistas/Afonso Domingos.jpg',
   },
   {
     id: 't5',
@@ -292,7 +292,7 @@ export const STATIC_TEAM: StaticTeamMember[] = [
     role: 'Directora de Administração, Finanças e RH',
     department: 'Direcção de Administração, Finanças e RH',
     expertise: ['Gestão Financeira', 'Recursos Humanos', 'Compliance'],
-    image: '/Perfil02.jpg',
+    image: '/especialistas/Lizi Cristina Mulambo.jpg',
   },
   {
     id: 't6',
@@ -300,7 +300,7 @@ export const STATIC_TEAM: StaticTeamMember[] = [
     role: 'Directora de Investimentos e Parcerias',
     department: 'Direcção de Investimentos e Parcerias',
     expertise: ['Mobilização de Investimentos', 'Parcerias Estratégicas'],
-    image: '/Perfil05.jpg',
+    image: '/especialistas/Nádya Cristina Cosmo.png',
   },
   {
     id: 't7',
@@ -308,7 +308,7 @@ export const STATIC_TEAM: StaticTeamMember[] = [
     role: 'Director de MEAL',
     department: 'Direcção de Monitoria, Avaliação e Aprendizagem',
     expertise: ['MEAL', 'Monitoria e Avaliação', 'Power BI'],
-    image: '/Perfil04.jpg',
+    image: '/especialistas/Gabriel Armingo.jpg',
   },
 ];
 

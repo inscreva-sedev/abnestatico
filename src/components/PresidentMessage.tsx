@@ -39,7 +39,7 @@ export default function PresidentMessage() {
     authorName: "Culpa Francisco Xavier Lissamo",
     authorRole: "Presidente e Fundador",
     authorOrg: "AfroBiz Network (ABN)",
-    authorPhoto: "/Perfil01.jpg",
+    authorPhoto: "/especialistas/Culpa Francisco.jpg",
     quote: '"Conectando mentes, impulsionando negócios e transformando África e o Mundo."',
     joinCta: "Junte-se à Rede",
     exploreTeam: "Conhecer a Equipa"
@@ -72,7 +72,7 @@ export default function PresidentMessage() {
             <div className={styles.avatarWrapper}>
               <div className={styles.avatarCircle}>
                 <img
-                  src={pm.authorPhoto || "/Perfil01.jpg"}
+                  src={pm.authorPhoto || "/especialistas/Culpa Francisco.jpg"}
                   alt={pm.authorName}
                   style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}
                 />
