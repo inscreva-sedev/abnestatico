@@ -8,6 +8,7 @@ import CallToActionBanner from "@/components/CallToActionBanner";
 import Services from "@/components/Services";
 import HomeOpportunities from "@/components/HomeOpportunities";
 import HomeSpecialists from "@/components/HomeSpecialists";
+import ParticipantVoices from "@/components/ParticipantVoices";
 import Articles from "@/components/Articles";
 import HomeTeam from "@/components/HomeTeam";
 import Representations from "@/components/Representations";
@@ -31,6 +32,7 @@ export default function Home() {
         <Services />
         <HomeOpportunities />
         <HomeSpecialists />
+        <ParticipantVoices />
         <Articles />
         <HomeTeam />
         <Representations />

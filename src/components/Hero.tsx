@@ -35,6 +35,7 @@ export default function Hero() {
   const SEARCH_ITEMS = [
     { title: language === 'pt' ? 'Oportunidades, Bolsas e Financiamentos' : 'Grants & Funding Opportunities', type: language === 'pt' ? 'Oportunidade' : 'Opportunity', link: '#oportunidades' },
     { title: language === 'pt' ? 'Rede de Mentores e Especialistas' : 'Mentor & Expert Network', type: language === 'pt' ? 'Mentoria' : 'Mentorship', link: '#especialistas' },
+    { title: language === 'pt' ? 'Vozes dos Participantes' : 'Participant Voices', type: language === 'pt' ? 'Comunidade' : 'Community', link: '#participantes' },
     { title: language === 'pt' ? 'Serviços Empresariais & Websites' : 'Business Services & Websites', type: language === 'pt' ? 'Serviços' : 'Services', link: '#marketplace' },
     { title: language === 'pt' ? 'Representações em 5 Países' : 'Country Hubs (5 Countries)', type: language === 'pt' ? 'Delegações' : 'Hubs', link: '#representacoes' },
   ];

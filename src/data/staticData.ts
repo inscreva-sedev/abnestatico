@@ -38,6 +38,16 @@ export interface StaticArticle {
   img: string;
 }
 
+export interface StaticParticipantVoice {
+  id: string;
+  name: string;
+  location?: string;
+  role: string;
+  image: string;
+  imagePosition?: string;
+  paragraphs: string[];
+}
+
 export interface StaticTeamMember {
   id: string;
   name: string;
@@ -242,6 +252,357 @@ export const STATIC_ARTICLES: StaticArticle[] = [
     date: '2026-09-16',
     desc: 'A AfroBiz Network anunciou as linhas estratégicas para o Summit ABN 2026, reunindo investidores internacionais, delegações dos cinco países de atuação e startups de alto potencial.',
     img: '/noticiadefautl.png',
+  },
+];
+
+export const STATIC_PARTICIPANT_VOICES: StaticParticipantVoice[] = [
+  {
+    id: 'pv-1',
+    name: 'Rosa Magure',
+    location: 'Beira, Sofala · Moçambique',
+    role: 'Estudante de Licenciatura em Gestão Ambiental e Desenvolvimento Comunitário · Chefe do Departamento Académico da AUSP – Sofala',
+    image: '/participantes/rosa-magure.jpg',
+    imagePosition: 'center 20%',
+    paragraphs: [
+      'Olá a todas! É um prazer fazer parte desta comunidade.',
+      'O meu nome é Rosa Magure. Participo a partir da cidade da Beira, província de Sofala- Moçambique. Atualmente sou estudante de Licenciatura em Gestão Ambiental e Desenvolvimento Comunitário e Chefe do Departamento Académico da African Union Students Platform (AUSP) – Sofala. Neste momento, estou a desenvolver um projeto de negócio e encontro-me em busca de financiamento para a sua implementação. As minhas expectativas para este curso são adquirir conhecimentos práticos, fortalecer as minhas competências empreendedoras, aprender sobre gestão de negócios, criar parcerias e conhecer estratégias que me ajudem a transformar este projeto num empreendimento sustentável.',
+      'Desejo sucesso e uma excelente aprendizagem para todas nós!',
+    ],
+  },
+  {
+    id: 'pv-2',
+    name: 'Letícia Zingai Quembo Nhandiro',
+    location: 'Pemba, Cabo Delgado · Moçambique',
+    role: 'Estudante universitária e empreendedora',
+    image: '/participantes/leticia-nhandiro.jpg',
+    imagePosition: 'center 32%',
+    paragraphs: [
+      'Saudações!',
+      'Letícia Zingai Quembo Nhandiro é meu nome; Sou Moçambicana residente na província de Cabo Delgado concretamente na cidade de Pemba;',
+      'Estudante universitária, com pequenos negócios porém com grandes expectativas certa de que haverá mudanças significativas ao longo da formação.',
+    ],
+  },
+  {
+    id: 'pv-3',
+    name: 'Ester Laura Gomes Nunda',
+    location: 'Luanda · Angola',
+    role: 'Palestrante e Professora de Oratória · Desenvolvimento Profissional · Estudante de Gestão Empresarial (IMEL)',
+    image: '/participantes/ester-nunda.jpg',
+    imagePosition: 'center 18%',
+    paragraphs: [
+      'Saudações de acordo com o horário.',
+      'Meu nome é Ester Laura Gomes Nunda. Morada: Luanda, Angola. Área de atuação: Desenvolvimento Profissional.',
+      'Palestrante e Professora de Oratória. Estudante do Instituto Médio de Economia de Luanda - IMEL, 12ª classe, Curso de Gestão Empresarial.',
+    ],
+  },
+  {
+    id: 'pv-4',
+    name: 'Bélcia Da Fiana Jaime Nhantumbo',
+    location: 'Quelimane · Moçambique',
+    role: 'Bióloga Marinha · Mestranda em Pescarias Sustentáveis · Fundadora da GreenLoop',
+    image: '/participantes/belcia-nhantumbo.jpg',
+    imagePosition: 'center 45%',
+    paragraphs: [
+      'Cordiais saudações Prezados.',
+      'É um prazer enorme poder fazer parte deste grupo, e endereço os meus agradecimentos pela oportunidade.',
+      'Respondo pelo nome de Bélcia Da Fiana Jaime Nhantumbo, natural de Moçambique, me encontro agora na cidade de Quelimane. Sou Bióloga Marinha, estudante de mestrado em Pescarias Sustentáveis, e fundadora da empresa GreenLoop, que actua principalmente na área de produção cíclica de frangos de corte, galinhas poedeiras para a produção de ovos, peixe tilápia do Nilo, e hortas de primeira necessidade.',
+    ],
+  },
+  {
+    id: 'pv-5',
+    name: 'Cristina Dias Lohenda',
+    location: 'Angola',
+    role: 'Estudante universitária · Professora · Empreendedora em formação',
+    image: '/participantes/cristina-lohenda.jpg',
+    imagePosition: 'center 15%',
+    paragraphs: [
+      'Localização: Angola. Sou estudante universitário. Sou professora. E pretendo iniciar um negócio!',
+      'A expectativa para este curso é poder aprender mais sobre empreendimentos, vendas, marketing e muito mais.',
+    ],
+  },
+  {
+    id: 'pv-6',
+    name: 'Polyana Polana',
+    location: 'Cidade de Maputo · Moçambique',
+    role: 'Gestora de Projectos em Energias Renováveis · Fundadora (Plataforma Integrada de Gestão)',
+    image: '/participantes/polyana-polana.jpg',
+    imagePosition: 'center 25%',
+    paragraphs: [
+      'Cumprimentos a todos.',
+      'Sou Polyana Polana, Moçambicana residente na Cidade de Maputo e trabalho como Gestora de Projectos na indústria de Energias Renováveis.',
+      'Estou agora a criar um negócio para implementação de uma plataforma integrada de gestão de empresas em empresas nos diversos ramos em Moçambique mas com foco no mercado Europeu onde vi que existe uma necessidade da experiência que adquiri nessa plataforma.',
+      'Estou aqui porque pretendo conhecer a linguagem e o ambiente do empreendedorismo, como se faz marketing e vendas (nunca trabalhei orientada a clientes externos à organização) e como fazer a manutenção do negócio para posterior escalabilidade. Muito obrigada.',
+    ],
+  },
+  {
+    id: 'pv-7',
+    name: 'Rosa Nguvulo da Silva',
+    location: 'Setúbal · Portugal (Angolana)',
+    role: 'Estudante na área de Ciências e Tecnologia · Futura empreendedora',
+    image: '/participantes/rosa-da-silva.jpg',
+    imagePosition: 'center 25%',
+    paragraphs: [
+      'Tenho 17 anos. Sou Angolana residente em Portugal, propriamente em Setúbal.',
+      'Sou estudante, estou a me formar na área de ciências e tecnologia. Tenho objetivo de me tornar uma empreendedora, com este curso tenho como objetivo desenvolver habilidades.',
+    ],
+  },
+  {
+    id: 'pv-8',
+    name: 'Nsimba Simão',
+    location: 'Angola',
+    role: 'Assistente de Vendas · Empreendedora',
+    image: '/participantes/nsimba-simao.jpg',
+    imagePosition: 'center 30%',
+    paragraphs: [
+      'Saudações, caríssimos.',
+      'Sou Assistente de Vendas e empreendedora, residente em Angola.',
+      'Estou disponível para adquirir conhecimento e me tornar cada vez melhor como profissional. Obrigada ☺️',
+    ],
+  },
+  {
+    id: 'pv-9',
+    name: 'Isabel Assane Assuate',
+    location: 'Angoche · Moçambique',
+    role: 'Empreendedora',
+    image: '/participantes/isabel-assuate.jpg',
+    imagePosition: 'center 12%',
+    paragraphs: [
+      'Cordiais saudações,',
+      'Respondo pelo nome de Isabel Assane Assuate de 30 anos de idade; residente em Moçambique, concretamente no distrito de Angoche, já tive experiência como empreendedora.',
+      'Me inscrevo no curso para adquirir mais conhecimento e desenvolver habilidades para pôr em prática no meu dia-a-dia.',
+    ],
+  },
+  {
+    id: 'pv-10',
+    name: 'Lívia Maundera',
+    location: 'Beira, Macurungo · Moçambique',
+    role: 'Empreendedora em formação',
+    image: '/participantes/livia-maundera.jpg',
+    imagePosition: 'center 25%',
+    paragraphs: [
+      'Bom dia.',
+      'Me chamo Lívia Maundera de 22 anos, residente em Moçambique, concretamente na cidade da Beira, bairro do Macurungo, tenho trabalhado com meus pais mas pretendo abrir meu próprio negócio.',
+      'Me inscrevo no curso para aprimorar minhas habilidades na área de empreendedorismo.',
+    ],
+  },
+  {
+    id: 'pv-11',
+    name: 'Yasmeen Chabane',
+    role: 'Activista social · Empreendedora (Produção de Salgados)',
+    image: '/participantes/yasmeen-chabane.jpg',
+    imagePosition: 'center 24%',
+    paragraphs: [
+      'Saudações.',
+      'Chamo-me Yasmeen Chabane. Activista social.',
+      'Faço salgados, e tenho objectivo de me tornar uma grande empreendedora. Me inscrevi para obter mais conhecimento e aprender o quanto eu puder.',
+    ],
+  },
+  {
+    id: 'pv-12',
+    name: 'Arnalda Chamusse',
+    location: 'Cidade de Maputo · Moçambique',
+    role: 'Estudante universitária · Empreendedora (Artesanato)',
+    image: '/participantes/arnalda-chamusse.jpg',
+    imagePosition: 'center 10%',
+    paragraphs: [
+      'Bom dia a todos.',
+      'O meu nome é Arnalda Chamusse. Sou estudante universitária e resido em Moçambique concretamente na Cidade de Maputo e, atualmente, também atuo na área do artesanato, onde desenvolvo e comercializo produtos feitos à mão.',
+      'As minhas expectativas em relação a este curso são adquirir conhecimentos e competências que me ajudem a alavancar o meu negócio, aprendendo a gerir de forma mais eficiente os recursos e os meios que tenho disponíveis. Espero que este curso me permita melhorar a organização do meu empreendimento, atrair mais clientes e contribuir para o crescimento sustentável do meu negócio.',
+      'Agradeço a oportunidade de fazer parte desta formação e estou motivada para aprender e colocar em prática tudo o que for ensinado.',
+    ],
+  },
+  {
+    id: 'pv-13',
+    name: 'Adama Baldé',
+    location: 'Guiné-Bissau',
+    role: 'Desenvolvimento Comunitário · Formadora em Empreendedorismo & Educação Financeira · Empreendedora',
+    image: '/participantes/adama-balde.jpg',
+    imagePosition: 'center 24%',
+    paragraphs: [
+      'Olá a todas e todos!',
+      'Sou Adama Baldé, da Guiné-Bissau. Trabalho na área de desenvolvimento comunitário, com experiência no empoderamento económico das mulheres, gestão de grupos de poupança e crédito, atribuição de subvenções para pequenos negócios e formação em empreendedorismo, gestão de negócios e educação financeira.',
+      'Recentemente, iniciei também o meu próprio negócio, pois acredito que empreender é uma forma de transformar vidas e criar oportunidades.',
+      'É um prazer fazer parte deste grupo. Espero aprender com as vossas experiências, partilhar conhecimentos e construir boas parcerias.',
+    ],
+  },
+  {
+    id: 'pv-14',
+    name: 'Claudina Mambamba Cafeté',
+    location: 'Guiné-Bissau',
+    role: 'Fundadora da ConectaSaúde · Soluções Digitais para a Saúde',
+    image: '/participantes/claudina-cafete.jpg',
+    imagePosition: 'center 30%',
+    paragraphs: [
+      'Oi! Que energia boa ver tantas mulheres unidas para empreender e transformar.',
+      'Eu sou a Claudina Mambamba Cafeté, falo da Guiné-Bissau e sou a mente por trás do ConectaSaúde. O meu negócio nasceu do desejo de otimizar a gestão de dados na saúde, trazendo soluções digitais para quem está na linha de frente do atendimento.',
+      'Decidi fazer este curso para aprender a gerir o projeto de forma ainda mais sustentável e, claro, para construir uma rede de apoio forte com vocês. Afinal, quando uma mulher avança, ela puxa as outras!',
+      'Desejo muito sucesso para cada uma de nós nesta caminhada. Vamos nos conectar?',
+    ],
+  },
+  {
+    id: 'pv-15',
+    name: 'Maimuna Djalo',
+    location: 'Guiné-Bissau',
+    role: 'Ex-bancária · Empreendedora (Vendas e Distribuição de Produtos Locais)',
+    image: '/participantes/maimuna-djalo.jpg',
+    imagePosition: 'center 22%',
+    paragraphs: [
+      'Saudações.',
+      'O meu nome é Maimuna Djalo, da Guiné-Bissau. Ex-bancária que trocou a segurança das grandes instituições pela paixão de empreender.',
+      'Tenho uma empresa de vendas e distribuição dos produtos produzidos e transformados localmente, em parceria com diferentes agro-processadores.',
+    ],
+  },
+  {
+    id: 'pv-16',
+    name: 'Ucaia Assane',
+    location: 'Moçambique',
+    role: 'Optometrista · Empreendedora (Óptica & Confeitaria)',
+    image: '/participantes/ucaia-assane.jpg',
+    imagePosition: 'center 30%',
+    paragraphs: [
+      'Olá rede, respondo pelo nome de Ucaia Assane, Moçambicana, Optometrista e trabalho numa óptica exercendo a minha função que é atender pacientes com problemas de visão.',
+      'Sou empreendedora há bastante tempo, porém tratava-se apenas de empreender para sobreviver. Sonho em ter minha própria empresa no ramo da óptica, e sou apaixonada em confeitaria.',
+      'Espero adquirir as ferramentas necessárias para alavancar os meus passos na área na qual penso em empreender.',
+    ],
+  },
+  {
+    id: 'pv-17',
+    name: 'Rosa da Aliança Benedito dos Santos',
+    location: 'Manica · Moçambique',
+    role: 'Jovem empreendedora · Empresa Agrícola (Sementes, Assistência Técnica & Sustentabilidade)',
+    image: '/participantes/rosa-santos.jpg',
+    imagePosition: 'center 25%',
+    paragraphs: [
+      'Saudações a todas mulheres visionárias.',
+      'Eu chamo-me Rosa da Aliança Benedito dos Santos, sou de Moçambique, província de Manica.',
+      'Sou uma jovem empreendedora, com uma pequena empresa já registada. É uma empresa Agrícola, em venda de sementes de qualidade, comercialização, assistência técnica agrícola e facilitação ao mercado; sou amiga do meio ambiente, por isso apoio as práticas agrícolas sustentáveis.',
+      'Espero criar conexões, parcerias a longo prazo e aprender de cada uma de vocês. Acredito que com este curso irei aprender mais sobre como gerir uma empresa, afinal o aprendizado deve ser contínuo. Estou ansiosa para o início das aulas. Muito obrigada.',
+    ],
+  },
+  {
+    id: 'pv-18',
+    name: 'Anália Valdimar Cutana',
+    location: 'Maputo · Moçambique',
+    role: 'Técnica de Recursos Humanos · Licencianda em Relações Públicas',
+    image: '/participantes/analia-cutana.jpg',
+    imagePosition: 'center 30%',
+    paragraphs: [
+      'Boa noite, meu nome é Anália Valdimar Cutana, vivo em Moçambique / Maputo, sou Técnica de Recursos Humanos e Licencianda em Relações Públicas (2º ano), actualmente sem negócio.',
+      'Minha expectativa é ter conhecimento de como fazer um bom marketing, saber lidar com negócios grandes/empresas grandes e ter a capacidade de desenvolvimento e fazer crescer mulheres empreendedoras.',
+    ],
+  },
+  {
+    id: 'pv-19',
+    name: "N'damese Na Cia",
+    location: 'Guiné-Bissau',
+    role: 'Empreendedora em formação · Estruturação de Projetos',
+    image: '/participantes/ndamese-na-cia.jpg',
+    imagePosition: 'center 22%',
+    paragraphs: [
+      "Olá pessoal, sou N'damese Na Cia.",
+      'Sou de Guiné-Bissau e estou aqui para aprender, crescer e trocar ideias com vocês.',
+      'Meu objectivo nesse curso é aprender a estruturar melhor meus projetos e transformar meu propósito em negócio.',
+    ],
+  },
+  {
+    id: 'pv-20',
+    name: 'Suraia Estevão Nanema',
+    location: 'Guiné-Bissau',
+    role: 'Empreendedora em formação',
+    image: '/participantes/suraia-nanema.jpg',
+    imagePosition: 'center 24%',
+    paragraphs: [
+      'Oi família, sou Suraia Estevão Nanema. Vivo em Guiné-Bissau.',
+      'Entrei nesse curso porque acredito que empreender é ajustar e melhorar. Tou aqui para aprender com vocês e partilhar minhas ideias.',
+    ],
+  },
+  {
+    id: 'pv-16',
+    name: 'Ucaia Assane',
+    location: 'Moçambique',
+    role: 'Optometrista · Empreendedora (Óptica & Confeitaria)',
+    image: '/participantes/ucaia-assane.jpg',
+    imagePosition: 'center 30%',
+    paragraphs: [
+      'Olá rede, respondo pelo nome de Ucaia Assane, Moçambicana, Optometrista e trabalho numa óptica exercendo a minha função que é atender pacientes com problemas de visão.',
+      'Sou empreendedora há bastante tempo, porém tratava-se apenas de empreender para sobreviver. Sonho em ter minha própria empresa no ramo da óptica, e sou apaixonada em confeitaria.',
+      'Espero adquirir as ferramentas necessárias para alavancar os meus passos na área na qual penso em empreender.',
+    ],
+  },
+  {
+    id: 'pv-17',
+    name: 'Rosa da Aliança Benedito dos Santos',
+    location: 'Manica · Moçambique',
+    role: 'Jovem empreendedora · Empresa Agrícola (Sementes, Assistência Técnica & Sustentabilidade)',
+    image: '/participantes/rosa-santos.jpg',
+    imagePosition: 'center 25%',
+    paragraphs: [
+      'Saudações a todas mulheres visionárias.',
+      'Eu chamo-me Rosa da Aliança Benedito dos Santos, sou de Moçambique, província de Manica.',
+      'Sou uma jovem empreendedora, com uma pequena empresa já registada. É uma empresa Agrícola, em venda de sementes de qualidade, comercialização, assistência técnica agrícola e facilitação ao mercado; sou amiga do meio ambiente, por isso apoio as práticas agrícolas sustentáveis.',
+      'Espero criar conexões, parcerias a longo prazo e aprender de cada uma de vocês. Acredito que com este curso irei aprender mais sobre como gerir uma empresa, afinal o aprendizado deve ser contínuo. Estou ansiosa para o início das aulas. Muito obrigada.',
+    ],
+  },
+  {
+    id: 'pv-18',
+    name: 'Anália Valdimar Cutana',
+    location: 'Maputo · Moçambique',
+    role: 'Técnica de Recursos Humanos · Licencianda em Relações Públicas',
+    image: '/participantes/analia-cutana.jpg',
+    imagePosition: 'center 30%',
+    paragraphs: [
+      'Boa noite, meu nome é Anália Valdimar Cutana, vivo em Moçambique / Maputo, sou Técnica de Recursos Humanos e Licencianda em Relações Públicas (2º ano), actualmente sem negócio.',
+      'Minha expectativa é ter conhecimento de como fazer um bom marketing, saber lidar com negócios grandes/empresas grandes e ter a capacidade de desenvolvimento e fazer crescer mulheres empreendedoras.',
+    ],
+  },
+  {
+    id: 'pv-19',
+    name: "N'damese Na Cia",
+    location: 'Guiné-Bissau',
+    role: 'Empreendedora em formação · Estruturação de Projetos',
+    image: '/participantes/ndamese-na-cia.jpg',
+    imagePosition: 'center 22%',
+    paragraphs: [
+      "Olá pessoal, sou N'damese Na Cia.",
+      'Sou de Guiné-Bissau e estou aqui para aprender, crescer e trocar ideias com vocês.',
+      'Meu objectivo nesse curso é aprender a estruturar melhor meus projetos e transformar meu propósito em negócio.',
+    ],
+  },
+  {
+    id: 'pv-20',
+    name: 'Suraia Estevão Nanema',
+    location: 'Guiné-Bissau',
+    role: 'Empreendedora em formação',
+    image: '/participantes/suraia-nanema.jpg',
+    imagePosition: 'center 24%',
+    paragraphs: [
+      'Oi família, sou Suraia Estevão Nanema. Vivo em Guiné-Bissau.',
+      'Entrei nesse curso porque acredito que empreender é ajustar e melhorar. Tou aqui para aprender com vocês e partilhar minhas ideias.',
+    ],
+  },
+  {
+    id: 'pv-21',
+    name: 'Mariana da Amina Abel (Rihana)',
+    location: 'Nampula · Moçambique',
+    role: 'Promotora de Produtos · Empreendedora',
+    image: '/participantes/mariana-abel.jpg',
+    imagePosition: 'center 28%',
+    paragraphs: [
+      'Boa noite! Chamo-me Mariana da Amina Abel, e sou conhecida como Rihana. Sou natural de Nampula e cresci em Nampula.',
+      'Tenho experiência de promover produtos e já trabalhei com 3 empresas; faço negócio com a minha mãe, e estou interessada nesse curso para ter mais capacidade para alcançar os meus objetivos.',
+    ],
+  },
+  {
+    id: 'pv-22',
+    name: 'Olga Elizeth Tomás Manuel',
+    role: 'Formada em Gestão de Empresas · Empreendedora na área da Moda',
+    image: '/participantes/olga-manuel.jpg',
+    imagePosition: 'center 15%',
+    paragraphs: [
+      'Saudações.',
+      'Eu sou a Olga Elizeth Tomás Manuel, formada em Gestão de Empresas. Sou empreendedora na área da moda.',
+      'Ajudo mulheres a resgatarem a sua auto estima por meio das peças 👗🥻 feitas por mim. 🪡',
+    ],
   },
 ];
 
