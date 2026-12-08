@@ -1,345 +1,167 @@
-.navbar {
-  position: fixed;
+.headerWrapper {
+  position: sticky;
   top: 0;
-  left: 0;
+  z-index: 1000;
   width: 100%;
-  height: 80px;
+  background: #173321;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+}
+
+.topBar {
+  background: #112619;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.45rem 2rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.topBarInner {
+  max-width: 1320px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  z-index: 1000;
-  background: #ffffff;
-  border-bottom: 1px solid #eaeaea;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.topContact {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.topContact a:hover {
+  color: #dfb048;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.socialLink {
+  color: rgba(255, 255, 255, 0.78);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socialLink:hover {
+  color: #dfb048;
+  transform: translateY(-1px);
+}
+
+.navbar {
+  background: #173321;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.85rem 2rem;
 }
 
 .container {
-  max-width: 1400px;
-  width: 100%;
+  max-width: 1320px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0 2rem;
+  justify-content: space-between;
+  gap: 1.25rem;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  transition: transform 0.2s ease;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .logoImg {
-  height: 42px;
+  height: 40px;
   width: auto;
   object-fit: contain;
-  transition: transform 0.2s ease;
-}
-
-.logo:hover .logoImg {
-  transform: scale(1.05);
 }
 
 .brandText {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .abn {
   font-size: 1.25rem;
-  font-weight: 900;
-  color: #1c1917;
-  font-family: 'Outfit', sans-serif;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-weight: 800;
+  color: #ffffff;
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: 0.02em;
 }
 
 .network {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  color: var(--secondary);
-  letter-spacing: 0.08em;
+  color: #dfb048;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-family: 'Outfit', sans-serif;
 }
 
 .links {
   display: flex;
-  gap: 2rem;
-  white-space: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-behavior: smooth;
-  max-width: 100%;
-}
-
-.links::-webkit-scrollbar {
-  display: none;
-}
-
-/* Scroll indicators - fade effect */
-.navbar .links::before,
-.navbar .links::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 40px;
-  pointer-events: none;
-  z-index: 5;
-  transition: opacity 0.3s ease;
-  opacity: 0;
-}
-
-.navbar .links::before {
-  left: 0;
-  background: linear-gradient(to right, rgba(255, 255, 255, 1), transparent);
-}
-
-.navbar .links::after {
-  right: 0;
-  background: linear-gradient(to left, rgba(255, 255, 255, 1), transparent);
-}
-
-.navbar .links.can-scroll-left::before {
-  opacity: 1;
-}
-
-.navbar .links.can-scroll-right::after {
-  opacity: 1;
+  align-items: center;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .links a {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #1c1917;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  position: relative;
-  padding-bottom: 6px;
-}
-
-.links a::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-  animation: movingLine 3.5s ease-in-out infinite alternate;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 .links a:hover {
-  color: var(--primary);
-}
-
-.links a:hover::after {
-  animation-play-state: paused;
-  left: 0 !important;
-  width: 100% !important;
-  background: var(--primary);
-  transition: width 0.3s ease, background 0.3s ease;
-}
-
-@keyframes movingLine {
-  0% {
-    left: 0;
-    width: 20%;
-  }
-  50% {
-    left: 30%;
-    width: 50%;
-  }
-  100% {
-    left: 80%;
-    width: 20%;
-  }
+  color: #dfb048;
 }
 
 .actions {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
-.countrySelector {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.countrySelect {
-  padding: 6px 10px;
-  border: 1px solid #e2e8f0;
+.btnContact {
+  background: #dfb048;
+  color: #102418;
+  padding: 0.58rem 1.2rem;
   border-radius: 8px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #475569;
-  background: #ffffff;
-  cursor: pointer;
-  outline: none;
-  transition: all 0.2s ease;
-}
-
-.countrySelect:hover {
-  border-color: #ff6b00;
-  color: #0f172a;
-}
-
-.countryFlag {
-  display: inline-block;
-  width: 24px;
-  height: 18px;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.btnClub {
-  background: linear-gradient(135deg, #ff6b00 0%, #ff8c3a 100%);
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 8px;
+  font-size: 0.84rem;
   font-weight: 700;
-  font-size: 0.78rem;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
-  transition: all 0.2s ease;
   white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.btnClub:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(255, 107, 0, 0.3);
-}
-
-.btnLogin {
-  background: #0f172a;
-  color: #ffffff;
-  padding: 8px 20px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.78rem;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.btnLogin:hover {
-  background: #1e293b;
+.btnContact:hover {
+  background: #c99a34;
   transform: translateY(-1px);
 }
 
-.userBadgeInline {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.divider {
-  height: 1px;
-  background: #e2e8f0;
-  margin: 0.5rem 0;
-}
-
-.drawerSectionTitle {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 1.5rem 0 0.75rem 0;
-}
-
-.drawerHubLink {
-  padding-left: 1.5rem;
-}
-
-.userGreeting {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.dashboardBtn {
-  background: linear-gradient(135deg, #ff6b00 0%, #ff8c3a 100%);
-  color: #ffffff;
-  padding: 7px 14px;
-  border-radius: 8px;
-  font-weight: 800;
-  font-size: 0.78rem;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.dashboardBtn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(255, 107, 0, 0.3);
-}
-
-.whatsapp {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--secondary);
-  border: 1px solid var(--secondary);
-  padding: 8px 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: all 0.2s ease;
-}
-
-.whatsapp:hover {
-  background: var(--secondary);
-  color: #ffffff;
-}
-
-.navbarBtn {
-  white-space: nowrap !important;
-  padding: 10px 20px !important;
-  font-size: 0.8rem !important;
-  border-radius: 0px !important;
-  line-height: 1 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-/* ===================== Hamburger Button ===================== */
 .hamburger {
   display: none;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
   background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 8px;
-  transition: background 0.2s;
-}
-
-.hamburger:hover {
-  background: var(--alpha-bg-8);
+  padding: 6px;
 }
 
 .hamburger span {
-  display: block;
-  width: 22px;
+  width: 24px;
   height: 2px;
-  background: var(--foreground);
+  background: #ffffff;
   border-radius: 2px;
-  transition: all 0.3s ease;
-  transform-origin: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .hamburgerOpen span:nth-child(1) {
@@ -348,356 +170,121 @@
 
 .hamburgerOpen span:nth-child(2) {
   opacity: 0;
-  transform: scaleX(0);
 }
 
 .hamburgerOpen span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ===================== Mobile Overlay ===================== */
 .overlay {
+  display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(8, 20, 13, 0.7);
+  backdrop-filter: blur(4px);
   z-index: 1100;
-  opacity: 0;
-  pointer-events: none;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  backdrop-filter: blur(2px);
 }
 
 .overlayVisible {
-  opacity: 1;
-  pointer-events: auto;
-  visibility: visible;
+  display: block;
 }
 
-/* ===================== Mobile Drawer ===================== */
 .drawer {
-  display: none;
   position: fixed;
   top: 0;
-  left: 0;
-  width: 280px;
+  right: -340px;
+  width: min(86vw, 320px);
   height: 100vh;
-  background: var(--card-bg);
-  border-right: 1px solid var(--card-border);
-  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.12);
+  background: #132b1c;
+  color: #ffffff;
   z-index: 1200;
-  flex-direction: column;
   padding: 1.5rem;
-  gap: 1.5rem;
-  transform: translateX(-100%);
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: right 0.3s ease;
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .drawerOpen {
-  transform: translateX(0) !important;
+  right: 0;
 }
 
 .drawerHeader {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--card-border);
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .closeBtn {
-  background: var(--alpha-bg-5);
-  border: 1px solid var(--card-border);
-  color: var(--foreground);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   font-size: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-
-.closeBtn:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
 }
 
 .drawerNav {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  flex: 1;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
 }
 
 .drawerNav a {
-  padding: 0.9rem 1rem;
-  border-radius: 10px;
-  font-size: 1rem;
-  color: var(--foreground);
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.drawerNav a:hover {
-  background: var(--alpha-bg-5);
-  color: var(--primary);
-}
-
-.drawerActions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--card-border);
-  margin-top: 1.5rem;
-}
-
-.divider {
-  height: 1px;
-  background: #e2e8f0;
-  margin: 0.5rem 0;
-}
-
-.drawerSectionTitle {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 1.5rem 0 0.75rem 0;
-}
-
-.drawerHubLink {
-  padding-left: 1.5rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: var(--foreground);
-  transition: all 0.2s;
-  border-left: 3px solid transparent;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0;
 }
 
 .drawerNav a:hover {
-  background: var(--alpha-bg-5);
-  color: var(--primary);
-  border-left-color: var(--primary);
+  color: #dfb048;
 }
 
 .drawerActions {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--card-border);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .drawerLogin {
-  padding: 0.75rem 1rem;
+  background: #dfb048;
+  color: #102418;
   text-align: center;
-  border-radius: 10px;
-  background: transparent;
-  border: 1px solid var(--primary);
-  color: var(--primary) !important;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
   font-weight: 700;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  transition: all 0.2s ease;
 }
 
-.drawerLogin:hover {
-  background: rgba(212, 175, 55, 0.05);
-}
-
-/* ===================== Responsive Breakpoints ===================== */
-@media (max-width: 1200px) {
-  .links {
-    gap: 1rem;
-  }
-  .links a, .dropdownTrigger {
-    font-size: 0.78rem;
-  }
-}
-
-@media (max-width: 992px) {
-  .links {
+@media (max-width: 1120px) {
+  .links,
+  .actions {
     display: none;
-  }
-
-  .whatsapp {
-    display: none;
-  }
-
-  .dashboardBtn {
-    display: none !important;
-  }
-
-  .login {
-    display: inline-flex;
-    padding: 6px 12px;
-    font-size: 0.78rem;
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-
-  .actions > a:last-child {
-    display: none; /* Hide btn-primary from desktop actions */
   }
 
   .hamburger {
     display: flex;
   }
+}
 
-  .overlay {
-    display: block;
+@media (max-width: 640px) {
+  .topBar {
+    padding: 0.45rem 1rem;
   }
 
-  .drawer {
-    display: flex;
+  .navbar {
+    padding: 0.75rem 1rem;
   }
 
-  .container {
-    padding: 0 1.25rem;
+  .topBarInner {
+    justify-content: center;
+    text-align: center;
   }
-
-  .network {
-    display: none;
-  }
-
-  .divider {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding: 0 1rem;
-  }
-}
-
-/* ===================== Dropdown Menu ===================== */
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.dropdownTrigger {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #1c1917;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  padding-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.arrow {
-  font-size: 0.6rem;
-  transition: transform 0.3s ease;
-  display: inline-block;
-}
-
-.dropdown:hover .arrow {
-  transform: rotate(180deg);
-}
-
-.dropdownMenu {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  background: #ffffff;
-  border: 1px solid #eaeaea;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  min-width: 200px;
-  padding: 0.75rem 0;
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(10px);
-}
-
-.dropdown:hover .dropdownMenu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-.dropdownMenu a {
-  display: block !important;
-  padding: 0.75rem 1.5rem !important;
-  color: #1c1917 !important;
-  text-decoration: none !important;
-  font-size: 0.85rem !important;
-  font-weight: 600 !important;
-  text-transform: none !important;
-  letter-spacing: normal !important;
-  transition: all 0.2s ease !important;
-  border-bottom: none !important;
-}
-
-.dropdownMenu a::after {
-  display: none !important;
-}
-
-.dropdownMenu a:hover {
-  background: rgba(212, 175, 55, 0.08) !important;
-  color: var(--primary) !important;
-  padding-left: 1.75rem !important;
-}
-
-/* Mobile Drawer Hub Section */
-.drawerSectionTitle {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.4);
-  padding: 1rem 1rem 0.5rem 1rem;
-  border-top: 1px solid var(--card-border);
-  margin-top: 0.5rem;
-}
-
-.drawerHubsList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding-left: 0.5rem;
-}
-
-.drawerHubLink {
-  padding: 0.75rem 1rem !important;
-  font-size: 0.9rem !important;
-  font-weight: 600 !important;
-  color: var(--foreground) !important;
-  transition: all 0.2s !important;
-}
-
-.drawerHubLink:hover {
-  color: var(--primary) !important;
-  background: var(--alpha-bg-5) !important;
-}
-
-.divider {
-  height: 1px;
-  background: #eaeaea;
-  margin: 0.5rem 0;
-}
-
-.dropdownHeader {
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: #999;
-  padding: 0.4rem 1.5rem 0.25rem;
-  letter-spacing: 0.06em;
 }

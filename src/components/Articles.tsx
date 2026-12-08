@@ -49,24 +49,19 @@ export default function Articles() {
         <div className={styles.sectionHeader}>
           <div className={styles.sectionHeaderText}>
             <span className={styles.sectionBadge}>
-              {language === 'pt' ? 'Notícias & Ecossistema' : 'News & Ecosystem'}
+              {language === 'pt' ? 'MAIS RECENTES' : 'LATEST'}
             </span>
             <h2 className={styles.sectionTitle}>
-              {language === 'pt' ? 'Mais recentes' : 'The latest'}
+              {language === 'pt' ? 'Notícias' : 'News'}
             </h2>
-            <p className={styles.sectionSubtitle}>
-              {language === 'pt'
-                ? 'Acompanhe as iniciativas, parcerias e conquistas da AfroBiz Network.'
-                : 'Follow AfroBiz Network initiatives, partnerships, and milestones.'}
-            </p>
           </div>
 
-          <div className={styles.filterTabs} role="tablist" aria-label="Filtrar notícias">
+          <div className={styles.filterPills} role="tablist" aria-label="Filtrar notícias">
             {filters.map((f) => (
               <button
                 key={f.key}
                 type="button"
-                className={`${styles.filterTab} ${activeType === f.key ? styles.filterTabActive : ''}`}
+                className={`${styles.filterPill} ${activeType === f.key ? styles.filterPillActive : ''}`}
                 onClick={() => {
                   setActiveType(f.key);
                   setShowAll(false);

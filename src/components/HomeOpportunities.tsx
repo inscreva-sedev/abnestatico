@@ -1,81 +1,74 @@
 'use client';
 
-import { useLanguage } from '@/lib/LanguageContext';
 import styles from './HomeOpportunities.module.css';
-import { STATIC_OPPORTUNITIES, STATIC_CONFIG } from '@/data/staticData';
+import { STATIC_CONFIG } from '@/data/staticData';
 
-const catColors: Record<string, { color: string; bg: string }> = {
-  'Financiamento': { color: '#22c55e', bg: 'rgba(34, 197, 94, 0.12)' },
-  'Bolsa de Estudo': { color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.12)' },
-  'Concurso': { color: '#fb923c', bg: 'rgba(251, 146, 60, 0.12)' },
-  'Aceleração': { color: '#ff6b00', bg: 'rgba(255, 107, 0, 0.12)' },
-  'Emprego': { color: '#a855f7', bg: 'rgba(168, 85, 247, 0.12)' },
-  'Edital': { color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.12)' },
-};
+const OPPORTUNITIES = [
+  {
+    id: 'opp-startup180',
+    badge: 'Candidaturas abertas',
+    title: 'ABN Startup 180',
+    description:
+      'Mentoria personalizada, plano de negócio, formação digital e acesso a redes de financiamento.',
+    ctaLabel: 'Candidatar',
+    msg: 'Olá ABN! Gostaria de candidatar-me ao programa ABN Startup 180.',
+  },
+  {
+    id: 'opp-300mz',
+    badge: 'Entrada gratuita · Moçambique',
+    title: 'Clube das 300 Startups Moçambicanas',
+    description:
+      'Uma rede de startups que se encontram, partilham clientes e crescem juntas.',
+    ctaLabel: 'Entrar no clube',
+    msg: 'Olá ABN! Gostaria de entrar no Clube das 300 Startups Moçambicanas.',
+  },
+  {
+    id: 'opp-ao',
+    badge: 'Até Fevereiro 2027 · Angola',
+    title: 'Clube das Startups Angolanas',
+    description: 'Seis meses de programa da ABN com o Angola Startup Hub.',
+    ctaLabel: 'Saber mais',
+    msg: 'Olá ABN! Gostaria de saber mais sobre o Clube das Startups Angolanas.',
+  },
+  {
+    id: 'opp-specialist',
+    badge: 'Para profissionais',
+    title: 'Registe-se como especialista',
+    description:
+      'Consultores em gestão, finanças, tecnologia, direito, marketing e dados podem juntar-se à rede ABN.',
+    ctaLabel: 'Registar',
+    msg: 'Olá ABN! Gostaria de me registar como especialista na rede ABN.',
+  },
+];
 
 export default function HomeOpportunities() {
-  const { language } = useLanguage();
-
   return (
     <section className={styles.section} id="oportunidades">
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.badge}>
-            {language === 'pt' ? 'Oportunidades' : 'Opportunities'}
-          </span>
-          <h2 className={styles.title}>
-            {language === 'pt' ? 'Oportunidades em Destaque' : 'Featured Opportunities'}
-          </h2>
-          <p className={styles.subtitle}>
-            {language === 'pt'
-              ? 'Editais, bolsas, financiamentos e concursos para acelerar o seu negócio em África.'
-              : 'Grants, scholarships, funding and competitions to grow your business in Africa.'}
-          </p>
+          <p className={styles.eyebrow}>OPORTUNIDADES</p>
+          <h2 className={styles.title}>Candidaturas e programas em aberto</h2>
         </div>
 
-        <div className={styles.list}>
-          {STATIC_OPPORTUNITIES.map(opp => {
-            const cat = catColors[opp.category] || { color: '#ff6b00', bg: 'rgba(255, 107, 0, 0.12)' };
-            const waText = `Olá ABN! Gostaria de obter informações sobre a oportunidade: *${opp.title}*.`;
-            return (
-              <div
-                key={opp.id}
-                className={styles.item}
-                style={{ borderLeft: `4px solid ${cat.color}` }}
-              >
-                <div className={styles.content}>
-                  <div className={styles.metaRow}>
-                    <span
-                      className={styles.catBadge}
-                      style={{ color: cat.color, background: cat.bg, borderColor: `${cat.color}35` }}
-                    >
-                      {opp.category}
-                    </span>
-                    <span className={styles.location}>{opp.location} · {opp.deadline}</span>
-                  </div>
-                  <h3 className={styles.itemTitle}>{opp.title}</h3>
-                  <p className={styles.itemDesc}>{opp.description}</p>
-                </div>
-                <div className={styles.actionBox}>
-                  <span className={styles.amount} style={{ color: cat.color }}>
-                    {opp.amount}
-                  </span>
-                  <a
-                    href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.applyLinkBtn}
-                    style={{
-                      background: `linear-gradient(135deg, ${cat.color} 0%, ${cat.color}dd 100%)`,
-                      color: '#ffffff'
-                    }}
-                  >
-                    {language === 'pt' ? 'Saber Mais' : 'Apply'}
-                  </a>
-                </div>
+        <div className={styles.grid}>
+          {OPPORTUNITIES.map((item) => (
+            <article key={item.id} className={styles.card}>
+              <div>
+                <span className={styles.badge}>{item.badge}</span>
+                <h3 className={styles.cardTitle}>{item.title}</h3>
+                <p className={styles.cardDesc}>{item.description}</p>
               </div>
-            );
-          })}
+
+              <a
+                href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(item.msg)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.btnGold}
+              >
+                {item.ctaLabel}
+              </a>
+            </article>
+          ))}
         </div>
       </div>
     </section>

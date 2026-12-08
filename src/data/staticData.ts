@@ -68,6 +68,7 @@ export interface StaticPartner {
   name: string;
   logo: string;
   category: string;
+  description?: string;
   url?: string;
 }
 
@@ -84,6 +85,7 @@ export interface StaticRepresentation {
   flagCode: string;
   role: string;
   city: string;
+  representative?: string;
   focus: string;
   email: string;
 }
@@ -92,8 +94,10 @@ export const STATIC_CONFIG = {
   whatsappNumber: '258845773974',
   whatsappDisplay: '+258 84 577 3974',
   email: 'info@abnafrobiznetwork.com',
-  entityName: 'AFROBIZ NETWORK ABN, SU, LDA',
+  entityName: 'Afrobiz Network ABN, SU, Lda',
+  nuel: '105074664',
   nuit: '402200456',
+  address: 'Edifício das bombas da Galp, Mahotas, Maputo',
   headquarters: 'Maputo, Moçambique',
 };
 
@@ -730,29 +734,82 @@ export const STATIC_TEAM: StaticTeamMember[] = [
 ];
 
 export const STATIC_PARTNERS: StaticPartner[] = [
-  { name: 'African Union Youth', logo: '', category: 'Institucional' },
-  { name: 'AfDB Ecosystem', logo: '', category: 'Financeiro' },
-  { name: 'UNDP Africa', logo: '🇺🇳', category: 'Internacional' },
-  { name: 'TechHub Luanda', logo: '', category: 'Tecnologia' },
-  { name: 'Startup Moçambique', logo: '', category: 'Ecossistema' },
-  { name: 'Global Invest PALOP', logo: '', category: 'Investimento' },
+  {
+    name: 'Moza Banco',
+    logo: '',
+    category: 'Moçambique',
+    description: 'Moçambique · parceiro do ABN Business Leaders Connect',
+  },
+  {
+    name: 'Angola Startup Hub',
+    logo: '',
+    category: 'Angola',
+    description: 'Angola · Clube das Startups Angolanas, programa conjunto com a ABN',
+  },
+  {
+    name: 'JEPME UEMOA',
+    logo: '',
+    category: 'Guiné-Bissau',
+    description: 'Guiné-Bissau · jovens empreendedores das pequenas e médias empresas',
+  },
+  {
+    name: 'ODH',
+    logo: '',
+    category: 'Direitos Humanos',
+    description: 'Parceiro do ABN Business Leaders Connect e Programa Pra Frente',
+  },
+  {
+    name: 'Rede da Juventude da CPLP para os Direitos Humanos',
+    logo: '',
+    category: 'CPLP',
+    description: 'Espaço lusófono · parceiro do ABN Business Leaders Connect',
+  },
+  {
+    name: 'AUMEE e StrongWoman',
+    logo: '',
+    category: 'Liderança Feminina',
+    description: 'Mulheres de Ouro, academia de liderança e empreendedorismo feminino',
+  },
 ];
 
 export const STATIC_STATS: StaticStat[] = [
-  { value: '968+', labelPt: 'Alumni & Empreendedores', labelEn: 'Alumni & Entrepreneurs', labelFr: 'Alumni & Entrepreneurs', iconKey: 'users' },
-  { value: '120+', labelPt: 'Startups & PMEs Apoiadas', labelEn: 'Supported Startups & SMEs', labelFr: 'Startups & PME Soutenues', iconKey: 'business' },
-  { value: '5K+', labelPt: 'Empregos Impactados', labelEn: 'Jobs Impacted', labelFr: 'Emplois Impactés', iconKey: 'growth' },
-  { value: '5', labelPt: 'Países de Representação', labelEn: 'Countries Covered', labelFr: 'Pays Couverts', iconKey: 'globe' },
-  { value: '14+', labelPt: 'Parceiros Estratégicos', labelEn: 'Strategic Partners', labelFr: 'Partenaires Stratégiques', iconKey: 'partners' },
+  {
+    value: '+10.000',
+    labelPt: 'empreendedores formados',
+    labelEn: 'entrepreneurs trained',
+    labelFr: 'entrepreneurs formés',
+    iconKey: 'users',
+  },
+  {
+    value: '800',
+    labelPt: 'empreendedores graduados',
+    labelEn: 'graduated entrepreneurs',
+    labelFr: 'entrepreneurs diplômés',
+    iconKey: 'business',
+  },
+  {
+    value: '100',
+    labelPt: 'startups apoiadas',
+    labelEn: 'startups supported',
+    labelFr: 'startups accompagnées',
+    iconKey: 'growth',
+  },
+  {
+    value: '5',
+    labelPt: 'países com presença',
+    labelEn: 'countries with presence',
+    labelFr: 'pays avec présence',
+    iconKey: 'globe',
+  },
 ];
 
 export const STATIC_REPRESENTATIONS: StaticRepresentation[] = [
   {
-    country: 'Moçambique (Sede)',
+    country: 'Moçambique · sede',
     flagCode: 'mz',
-    role: 'Sede Internacional & Hub Central',
+    role: 'Sede Internacional',
     city: 'Maputo',
-    focus: 'Coordenação global, incubação de startups, programas executivos e parcerias institucionais.',
+    focus: 'Coordenação global, incubação, programas executivos e parcerias institucionais.',
     email: 'info@abnafrobiznetwork.com',
   },
   {
@@ -760,7 +817,8 @@ export const STATIC_REPRESENTATIONS: StaticRepresentation[] = [
     flagCode: 'ao',
     role: 'Representação Nacional',
     city: 'Luanda',
-    focus: 'Aceleração tecnológica, ligação a investidores e redes empresariais.',
+    representative: 'Faustino Dumbo',
+    focus: 'Aceleração tecnológica, ligação a investidores e redes de negócio.',
     email: 'angola@abnafrobiznetwork.com',
   },
   {
@@ -768,7 +826,8 @@ export const STATIC_REPRESENTATIONS: StaticRepresentation[] = [
     flagCode: 'gw',
     role: 'Representação Nacional',
     city: 'Bissau',
-    focus: 'Incubação jovem, liderança sustentável e negócios de impacto verde.',
+    representative: 'Adulai Baldé',
+    focus: 'Incubação jovem, liderança e negócios de impacto verde.',
     email: 'guinebissau@abnafrobiznetwork.com',
   },
   {
@@ -776,7 +835,8 @@ export const STATIC_REPRESENTATIONS: StaticRepresentation[] = [
     flagCode: 'st',
     role: 'Representação Nacional',
     city: 'São Tomé',
-    focus: 'Capacitação de PMEs, turismo sustentável e economia azul.',
+    representative: 'Cácia Managem',
+    focus: 'Formação de PME, turismo sustentável e economia azul.',
     email: 'saotome@abnafrobiznetwork.com',
   },
   {
@@ -784,7 +844,8 @@ export const STATIC_REPRESENTATIONS: StaticRepresentation[] = [
     flagCode: 'cv',
     role: 'Representação Nacional',
     city: 'Praia',
-    focus: 'Inovação digital, diáspora empreendedora e corredores de mercado.',
+    representative: 'Ana Leal',
+    focus: 'Inovação digital, empreendedores da diáspora e corredores de mercado.',
     email: 'caboverde@abnafrobiznetwork.com',
   },
 ];

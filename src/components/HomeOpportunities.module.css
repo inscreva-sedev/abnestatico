@@ -1,9 +1,8 @@
 .section {
-  padding: 5rem 2rem;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  position: relative;
-  overflow: hidden;
+  background: #173321;
+  color: #ffffff;
+  padding: 5.5rem 2rem;
+  width: 100%;
 }
 
 .container {
@@ -12,236 +11,104 @@
 }
 
 .header {
-  text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2.75rem;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #dfb048;
+  margin-bottom: 0.65rem;
+}
+
+.title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.35rem;
+}
+
+.card {
+  background: #1f412b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #dfb048;
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.26);
 }
 
 .badge {
   display: inline-block;
-  font-size: 0.75rem;
+  background: #f6ecd4;
+  color: #7c560c;
+  font-size: 0.74rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #ff6b00;
-  background: rgba(255, 107, 0, 0.1);
-  border: 1px solid rgba(255, 107, 0, 0.2);
-  padding: 0.4rem 1.2rem;
-  border-radius: 50px;
-  margin-bottom: 1rem;
-  font-family: 'Outfit', sans-serif;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
 }
 
-.title {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 0.75rem;
-  letter-spacing: -0.02em;
-}
-
-.subtitle {
-  color: #64748b;
-  font-size: 1rem;
-  max-width: 580px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-/* List container */
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* Simple Clean Card Item */
-.item {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.item:hover {
-  background: #f8fafc;
-  border-color: #ff6b00;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.content {
-  flex: 1;
-  min-width: 0;
-}
-
-.metaRow {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin-bottom: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.catBadge {
-  font-size: 0.7rem;
+.cardTitle {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.12rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.25rem 0.75rem;
-  border-radius: 50px;
-  font-family: 'Outfit', sans-serif;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border: 1px solid;
-}
-
-.location {
-  font-size: 0.8rem;
-  color: #64748b;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.itemTitle {
-  font-family: 'Outfit', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 0.4rem;
-  line-height: 1.35;
-  transition: color 0.2s;
-}
-
-.item:hover .itemTitle {
-  color: #ff6b00;
-}
-
-.itemDesc {
-  color: #64748b;
-  font-size: 0.9rem;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.actionBox {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-end;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.amount {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 800;
-  white-space: nowrap;
-  letter-spacing: 0.02em;
-}
-
-.applyLinkBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  text-decoration: none;
-  font-family: 'Outfit', sans-serif;
-  white-space: nowrap;
-  transition: all 0.25s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.applyLinkBtn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.moreLinkBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #f1f5f9;
-  color: #0f172a;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  text-decoration: none;
-  font-family: 'Outfit', sans-serif;
-  border: 1px solid #e2e8f0;
-  transition: all 0.25s ease;
-}
-
-.moreLinkBtn:hover {
-  background: #e2e8f0;
-  border-color: #cbd5e1;
-  transform: translateY(-1px);
-}
-
-/* CTA footer */
-.footer {
-  text-align: center;
-  margin-top: 2.5rem;
-}
-
-.ctaBtn {
-  display: inline-block;
-  background: linear-gradient(135deg, #ff6b00 0%, #ff8c3a 100%);
   color: #ffffff;
-  border: none;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.cardDesc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.btnGold {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #dfb048;
+  color: #102418;
+  padding: 0.78rem 1rem;
+  border-radius: 8px;
   font-weight: 700;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.8rem 2rem;
-  border-radius: 50px;
-  text-decoration: none;
-  font-family: 'Outfit', sans-serif;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
+  font-size: 0.88rem;
+  transition: background-color 0.2s ease;
 }
 
-.ctaBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(255, 107, 0, 0.3);
+.btnGold:hover {
+  background: #c99a34;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
   .section {
-    padding: 3rem 1.25rem;
-  }
-  .item {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.25rem;
-    gap: 1rem;
-  }
-  .metaRow {
-    justify-content: flex-start;
-  }
-  .actionBox {
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid #e2e8f0;
-    padding-top: 0.75rem;
-    margin-top: 0.25rem;
+    padding: 4rem 1.5rem;
   }
 }

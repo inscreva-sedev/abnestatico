@@ -1,6 +1,6 @@
 .section {
   padding: 5.5rem 1.5rem;
-  background: linear-gradient(180deg, #0d2b1f 0%, #103827 100%);
+  background: #173321;
   color: #ffffff;
   position: relative;
   overflow: hidden;
@@ -42,9 +42,9 @@
 }
 
 .title {
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  font-family: 'Outfit', sans-serif;
-  font-weight: 800;
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 700;
   color: #ffffff;
   line-height: 1.15;
   margin-bottom: 0.75rem;

@@ -4,17 +4,23 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import OurMission from "@/components/OurMission";
 import PresidentMessage from "@/components/PresidentMessage";
-import CallToActionBanner from "@/components/CallToActionBanner";
+import InstitutionalVideo from "@/components/InstitutionalVideo";
+import ForIndividuals from "@/components/ForIndividuals";
 import Services from "@/components/Services";
 import HomeOpportunities from "@/components/HomeOpportunities";
+import EventsSection from "@/components/EventsSection";
+import MediaGallery from "@/components/MediaGallery";
 import HomeSpecialists from "@/components/HomeSpecialists";
-import ParticipantVoices from "@/components/ParticipantVoices";
-import WomenCourseGallery from "@/components/WomenCourseGallery";
 import Articles from "@/components/Articles";
 import HomeTeam from "@/components/HomeTeam";
+import NewMarkets from "@/components/NewMarkets";
 import Representations from "@/components/Representations";
 import Partners from "@/components/Partners";
 import Stats from "@/components/Stats";
+import ParticipantVoices from "@/components/ParticipantVoices";
+import WomenCourseGallery from "@/components/WomenCourseGallery";
+import FaqSection from "@/components/FaqSection";
+import SocialBand from "@/components/SocialBand";
 import ContactSection from "@/components/ContactSection";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -29,17 +35,23 @@ export default function Home() {
         <Hero />
         <OurMission />
         <PresidentMessage />
-        <CallToActionBanner />
+        <InstitutionalVideo />
+        <ForIndividuals />
         <Services />
         <HomeOpportunities />
+        <EventsSection />
+        <MediaGallery />
         <HomeSpecialists />
-        <ParticipantVoices />
-        <WomenCourseGallery />
         <Articles />
         <HomeTeam />
+        <NewMarkets />
         <Representations />
         <Partners />
         <Stats />
+        <ParticipantVoices />
+        <WomenCourseGallery />
+        <FaqSection />
+        <SocialBand />
         <ContactSection />
         <Footer />
       </main>

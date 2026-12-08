@@ -4,43 +4,46 @@ import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { GraduationCap, MapPin, Quote, X } from 'lucide-react';
-import { STATIC_PARTICIPANT_VOICES, StaticParticipantVoice } from '@/data/staticData';
+import { STATIC_PARTICIPANT_VOICES, STATIC_CONFIG, StaticParticipantVoice } from '@/data/staticData';
 import { useLanguage } from '@/lib/LanguageContext';
 import styles from './ParticipantVoices.module.css';
 
 const COPY = {
   pt: {
-    badge: 'Comunidade em Voz',
-    title: 'Vozes dos Participantes',
+    badge: 'TESTEMUNHOS',
+    title: 'O que dizem os participantes e clientes',
     subtitle:
-      'Histórias, motivações e expectativas de quem constrói o ecossistema empreendedor africano connosco.',
+      'Histórias reais de empreendedores e graduados que passaram pelos programas da ABN.',
     tagPrefix: 'Participante',
     allFilter: 'Todos',
     readMore: 'Ler mensagem completa',
-    showMore: 'Ver todas as participantes',
+    showMore: 'Ver todos os testemunhos',
     showLess: 'Mostrar menos',
+    leaveTestimonial: 'Já participou? Deixe o seu testemunho',
   },
   en: {
-    badge: 'Community Voices',
-    title: 'Participant Voices',
+    badge: 'TESTIMONIALS',
+    title: 'What participants and clients say',
     subtitle:
-      'Stories, motivations, and expectations from those building the African entrepreneurial ecosystem with us.',
+      'Real stories from entrepreneurs and graduates who joined ABN programs.',
     tagPrefix: 'Participant',
     allFilter: 'All',
     readMore: 'Read full message',
-    showMore: 'View all participants',
+    showMore: 'View all testimonials',
     showLess: 'Show less',
+    leaveTestimonial: 'Already participated? Leave your testimonial',
   },
   fr: {
-    badge: 'Voix de la Communauté',
-    title: 'Voix des Participants',
+    badge: 'TÉMOIGNAGES',
+    title: 'Ce que disent les participants et clients',
     subtitle:
-      "Histoires, motivations et attentes de celles et ceux qui bâtissent l'écosystème entrepreneurial africain avec nous.",
+      'Histoires réelles des entrepreneurs et diplômés ayant suivi les programmes de l’ABN.',
     tagPrefix: 'Participant(e)',
     allFilter: 'Tous',
     readMore: 'Lire le message complet',
-    showMore: 'Voir toutes les participantes',
+    showMore: 'Voir tous les témoignages',
     showLess: 'Voir moins',
+    leaveTestimonial: 'Déjà participé ? Laissez votre témoignage',
   },
 } as const;
 
@@ -206,8 +209,8 @@ export default function ParticipantVoices() {
           ))}
         </div>
 
-        {hasMore && (
-          <div className={styles.showMoreRow}>
+        <div className={styles.bottomActions}>
+          {hasMore && (
             <button
               type="button"
               className={styles.showMoreBtn}
@@ -217,8 +220,18 @@ export default function ParticipantVoices() {
                 ? copy.showLess
                 : `${copy.showMore} (${filteredVoices.length})`}
             </button>
-          </div>
-        )}
+          )}
+          <a
+            href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+              'Olá ABN! Gostaria de partilhar o meu testemunho sobre a minha participação na AfroBiz Network.'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.leaveBtn}
+          >
+            {copy.leaveTestimonial}
+          </a>
+        </div>
       </div>
 
       {activeVoice && (

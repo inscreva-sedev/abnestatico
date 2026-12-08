@@ -1,6 +1,7 @@
 .section {
-  padding: 100px 2rem;
-  background-color: var(--pink-bg);
+  padding: 5.5rem 2rem;
+  background-color: #ffffff;
+  border-top: 1px solid #eceee8;
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -27,13 +28,13 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--primary, #ff6b00);
-  margin-bottom: 0.5rem;
+  color: #b4821e;
+  margin-bottom: 0.65rem;
 }
 
 .sectionSubtitle {
   font-size: 0.98rem;
-  color: #475569;
+  color: #4b5563;
   margin-top: 0.5rem;
   max-width: 560px;
   line-height: 1.6;
@@ -50,21 +51,22 @@
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
-  background: #ffffff;
-  color: #475569;
-  border: 1px solid rgba(42, 79, 166, 0.16);
+  background: #f7f6f2;
+  color: #4b5563;
+  border: 1px solid #e2e5de;
   transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .filterPill:hover {
-  border-color: var(--primary, #ff6b00);
-  color: var(--primary, #ff6b00);
+  border-color: #173321;
+  color: #173321;
 }
 
 .filterPillActive {
-  background: var(--secondary, #2a4fa6);
+  background: #173321;
   color: #ffffff;
-  border-color: var(--secondary, #2a4fa6);
+  border-color: #173321;
 }
 
 .featuredArticle {
@@ -101,12 +103,12 @@
 }
 
 .sectionTitle {
-  font-size: clamp(2rem, 5vw, 3rem);
-  color: #1c1917;
-  font-weight: 800;
-  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  color: #173321;
+  font-weight: 700;
+  font-family: var(--font-serif), Georgia, serif;
   margin: 0;
-  line-height: 1;
+  line-height: 1.15;
 }
 
 .headerBtn {
@@ -178,19 +180,19 @@
 }
 
 .badgeNews {
-  background-color: #2a4fa6; /* Brand Blue */
+  background-color: #173321;
 }
 
 .badgePhotos {
-  background-color: #c22026; /* Red */
+  background-color: #102418;
 }
 
 .badgeArticle {
-  background-color: #ff6b00; /* Orange */
+  background-color: #b4821e;
 }
 
 .content {
-  padding: 1.75rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -201,20 +203,19 @@
 }
 
 .location {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #ff6b00;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: #6b7280;
+  letter-spacing: 0.03em;
 }
 
 .articleTitle {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #1c1917;
-  line-height: 1.4;
-  margin-bottom: 0.75rem;
-  font-family: 'Outfit', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #173321;
+  line-height: 1.38;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-sans), sans-serif;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -222,17 +223,17 @@
 }
 
 .date {
-  font-size: 0.78rem;
-  color: #64748b;
+  font-size: 0.76rem;
+  color: #6b7280;
   font-weight: 600;
   display: block;
 }
 
 .desc {
-  font-size: 0.9rem;
-  color: #475569;
+  font-size: 0.88rem;
+  color: #4b5563;
   line-height: 1.6;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -244,26 +245,46 @@
 .readMoreBtn {
   background: none;
   border: none;
-  color: #1c1917;
+  color: #173321;
   font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: 'Outfit', sans-serif;
+  font-size: 0.86rem;
+  font-family: var(--font-sans), sans-serif;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   padding: 0;
   transition: all 0.2s;
   align-self: flex-start;
-  border-bottom: 2px solid #ff6b00;
-  padding-bottom: 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .readMoreBtn:hover {
-  color: #ff6b00;
-  padding-left: 3px;
+  color: #b4821e;
+}
+
+.showMoreRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.showMoreBtn {
+  padding: 0.78rem 1.75rem;
+  border-radius: 10px;
+  border: 1.5px solid #173321;
+  background: transparent;
+  color: #173321;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.showMoreBtn:hover {
+  background: #173321;
+  color: #ffffff;
 }
 
 /* Modal Styles */

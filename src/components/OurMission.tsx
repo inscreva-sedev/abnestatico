@@ -1,156 +1,73 @@
 'use client';
 
-import { useLanguage } from '@/lib/LanguageContext';
-import { useTypewriter } from '@/lib/useTypewriter';
+import Image from 'next/image';
 import styles from './OurMission.module.css';
-import { useState, useEffect } from 'react';
-import { translations } from '@/lib/translations';
-import { motion } from 'framer-motion';
 import { MISSION_IMAGES } from '@/data/staticData';
+import { useLanguage } from '@/lib/LanguageContext';
 
-const TAGLINE_WORDS_PT = ['CONECTAMOS.', 'IMPULSIONAMOS.', 'TRANSFORMAMOS.'];
-const TAGLINE_WORDS_EN = ['WE CONNECT.', 'WE EMPOWER.', 'WE TRANSFORM.'];
+const PILLS_PT = [
+  'Empreendedores',
+  'Empresas',
+  'Investidores',
+  'Instituições',
+  'Líderes',
+  'Mercados globais',
+];
+
+const PILLS_EN = [
+  'Entrepreneurs',
+  'Companies',
+  'Investors',
+  'Institutions',
+  'Leaders',
+  'Global markets',
+];
 
 export default function OurMission() {
   const { language } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'about' | 'mission' | 'vision'>('about');
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  const langKey = (language === 'pt' || language === 'en' || language === 'fr') ? language : 'pt';
-  const tContent = translations[langKey].essence;
-
-  const { text: typedWord, cursorOn } = useTypewriter(
-    langKey === 'pt' ? TAGLINE_WORDS_PT : TAGLINE_WORDS_EN,
-    { typeSpeed: 60, deleteSpeed: 35, pauseMs: 1800, blinkMs: 530 },
-  );
-
-  useEffect(() => {
-    if (MISSION_IMAGES.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % MISSION_IMAGES.length);
-    }, 4500);
-    return () => clearInterval(interval);
-  }, []);
+  const isPt = language === 'pt';
+  const pills = isPt ? PILLS_PT : PILLS_EN;
 
   return (
     <section className={styles.section} id="missao">
       <div className={styles.container}>
-        <div className={styles.grid}>
-          <motion.div
-            className={styles.imageColumn}
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          >
-            <div className={styles.patternBackground}>
-              <div className={styles.wavyPattern}></div>
-            </div>
-            <div className={styles.imageWrapper}>
-              {MISSION_IMAGES.map((imgUrl, idx) => (
-                <img
-                  key={idx}
-                  src={imgUrl}
-                  alt={tContent.title}
-                  className={styles.image}
-                  style={{
-                    position: idx === 0 ? 'relative' : 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    opacity: idx === currentImageIndex ? 1 : 0,
-                    transition: 'opacity 1s ease-in-out',
-                    zIndex: idx === currentImageIndex ? 2 : 1
-                  }}
-                />
-              ))}
-            </div>
-          </motion.div>
+        <div className={styles.imageBox}>
+          <Image
+            src={MISSION_IMAGES[0] || '/imagens/quem somos.jpg'}
+            alt={isPt ? 'Equipa e comunidade AfroBiz Network' : 'AfroBiz Network team and community'}
+            fill
+            sizes="(max-width: 900px) 100vw, 520px"
+            className={styles.image}
+          />
+        </div>
 
-          <motion.div
-            className={styles.contentColumn}
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
-          >
-            <span className={styles.badge}>{tContent.badge}</span>
+        <div>
+          <p className={styles.eyebrow}>
+            {isPt ? 'QUEM SOMOS E MISSÃO' : 'WHO WE ARE & MISSION'}
+          </p>
+          <h2 className={styles.title}>
+            {isPt
+              ? 'Uma empresa que faz crescer negócios em África'
+              : 'A company that grows businesses across Africa'}
+          </h2>
+          <p className={styles.body}>
+            {isPt
+              ? 'A Afrobiz Network ABN, SU, Lda tem sede em Maputo e representações nacionais em Angola, Guiné-Bissau, São Tomé e Príncipe e Cabo Verde. Liga empreendedores, startups, PMEs, especialistas, investidores e instituições, e trabalha em incubação e aceleração, educação empreendedora, mentoria e consultoria, redes de oportunidades, responsabilidade social e ambiental e apoio a políticas públicas.'
+              : 'Afrobiz Network ABN, SU, Lda is headquartered in Maputo with national representations in Angola, Guinea-Bissau, São Tomé and Príncipe, and Cabo Verde. It connects entrepreneurs, startups, SMEs, experts, investors, and institutions across incubation, acceleration, executive education, mentorship, and market access.'}
+          </p>
+          <p className={styles.goalStatement}>
+            {isPt
+              ? 'O nosso objectivo é fortalecer o empreendedorismo africano e afrodescendente, fazendo crescer negócios que criam emprego e riqueza.'
+              : 'Our goal is to strengthen African and Afro-descendant entrepreneurship by growing businesses that create jobs and prosperity.'}
+          </p>
 
-            <div className={styles.tabsHeader}>
-              <button
-                className={`${styles.tabBtn} ${activeTab === 'about' ? styles.activeTab : ''}`}
-                onClick={() => setActiveTab('about')}
-              >
-                {tContent.tabs.about}
-              </button>
-              <button
-                className={`${styles.tabBtn} ${activeTab === 'mission' ? styles.activeTab : ''}`}
-                onClick={() => setActiveTab('mission')}
-              >
-                {tContent.tabs.mission}
-              </button>
-              <button
-                className={`${styles.tabBtn} ${activeTab === 'vision' ? styles.activeTab : ''}`}
-                onClick={() => setActiveTab('vision')}
-              >
-                {tContent.tabs.vision}
-              </button>
-            </div>
-
-            <div className={styles.tabBody}>
-              {activeTab === 'about' && (
-                <div>
-                  <h3 className={styles.tabTitle}>{tContent.title}</h3>
-                  <p className={styles.text}>{tContent.text}</p>
-                  <p className={styles.conectaLabel}>{tContent.conectaText}</p>
-                  <div className={styles.connectionsGrid}>
-                    {tContent.connections.map((conn, idx) => (
-                      <div key={idx} className={styles.connectionItem}>
-                        <span className={styles.bulletDot}></span>
-                        <span>{conn}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className={styles.closingText}>{tContent.closing}</p>
-                </div>
-              )}
-
-              {activeTab === 'mission' && (
-                <div>
-                  <h3 className={styles.tabTitle}>{tContent.tabs.mission}</h3>
-                  <p className={styles.text} style={{ fontSize: '1.1rem', fontWeight: 500, color: 'var(--foreground)', lineHeight: 1.6 }}>
-                    {tContent.missionText}
-                  </p>
-                </div>
-              )}
-
-              {activeTab === 'vision' && (
-                <div>
-                  <h3 className={styles.tabTitle}>{tContent.tabs.vision}</h3>
-                  <p className={styles.text} style={{ fontSize: '1.1rem', fontWeight: 500, color: 'var(--foreground)', lineHeight: 1.6 }}>
-                    {tContent.visionText}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className={styles.tagline}>
-              <span>{typedWord}</span>
-              <span style={{
-                display: 'inline-block',
-                width: '3px',
-                height: '0.85em',
-                backgroundColor: '#ff6b00',
-                marginLeft: '3px',
-                verticalAlign: 'middle',
-                borderRadius: '1px',
-                opacity: cursorOn ? 1 : 0,
-                transition: 'opacity 0.1s',
-              }} />
-            </div>
-          </motion.div>
+          <div className={styles.pills}>
+            {pills.map((pill) => (
+              <span key={pill} className={styles.pill}>
+                {pill}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
