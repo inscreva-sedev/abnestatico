@@ -76,6 +76,7 @@ export default function Navbar() {
             <a href="#marketplace">Serviços</a>
             <a href="#especialistas">Especialistas</a>
             <a href="#participantes">Participantes</a>
+            <a href="#mulheres-empreendem">Mulheres que Empreendem</a>
             <a href="#representacoes">Representações</a>
             <a href="#parceiros">Parceiros</a>
             <a href="#impacto">Impacto</a>
@@ -141,6 +142,7 @@ export default function Navbar() {
           <a href="#oportunidades" onClick={closeMenu}>Oportunidades</a>
           <a href="#especialistas" onClick={closeMenu}>Especialistas</a>
           <a href="#participantes" onClick={closeMenu}>Vozes dos Participantes</a>
+          <a href="#mulheres-empreendem" onClick={closeMenu}>Mulheres que Empreendem</a>
           <a href="#representacoes" onClick={closeMenu}>Representações (5 Países)</a>
           <a href="#parceiros" onClick={closeMenu}>Parceiros</a>
           <a href="#impacto" onClick={closeMenu}>Impacto</a>

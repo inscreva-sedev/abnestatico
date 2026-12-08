@@ -48,6 +48,13 @@ export interface StaticParticipantVoice {
   paragraphs: string[];
 }
 
+export interface StaticWomenCourseCard {
+  id: string;
+  name: string;
+  country: string;
+  image: string;
+}
+
 export interface StaticTeamMember {
   id: string;
   name: string;
@@ -226,6 +233,119 @@ export const STATIC_SPECIALISTS: StaticSpecialist[] = [
 ];
 
 export const STATIC_ARTICLES: StaticArticle[] = [
+  {
+    id: 'art-4',
+    type: 'news',
+    location: 'Nampula · Moçambique',
+    title: 'A ABN celebra mais uma conquista do empreendedorismo feminino em Moçambique!',
+    date: '2026-12-08',
+    desc:
+      'A AfroBiz Network (ABN) felicita todas as mulheres e raparigas que concluíram com êxito o Programa Pra Frente, uma iniciativa que fortalece competências empreendedoras, promove a autonomia económica e impulsiona o desenvolvimento sustentável das comunidades.\n\n' +
+      'É com enorme satisfação que vemos a realização da Graduação dos Empreendedores, um marco que simboliza dedicação, resiliência e compromisso com a criação de negócios mais fortes e sustentáveis.\n\n' +
+      'Como parceiro desta iniciativa, a ABN reafirma o seu compromisso de continuar a conectar empreendedores a oportunidades, conhecimento, redes de contacto e parcerias estratégicas que acelerem o crescimento dos seus negócios.\n\n' +
+      'Parabenizamos igualmente a Direcção Provincial do Género, Criança e Acção Social de Nampula, a ODH e todos os parceiros envolvidos pela implementação de uma iniciativa que transforma vidas e fortalece o ecossistema empreendedor em Moçambique.\n\n' +
+      'O futuro pertence a quem decide dar o próximo passo. Parabéns a todos os graduados!',
+    img: '/articles/graduacao-pra-frente.jpg',
+  },
+  {
+    id: 'art-5',
+    type: 'news',
+    location: 'Lalaua, Nampula · Moçambique',
+    title: 'Lalaua dá mais um passo rumo ao futuro do empreendedorismo!',
+    date: '2026-07-25',
+    desc:
+      'O desenvolvimento sustentável começa quando as pessoas recebem conhecimento, oportunidades e apoio para transformar ideias em negócios e negócios em impacto.\n\n' +
+      'A ABN – AfroBiz Network, em parceria com a ODH – Orientadora dos Direitos Humanos, participou da cerimónia de graduação dos participantes do Programa Prafrente, realizada no dia 25 de julho de 2026, no distrito de Lalaua, província de Nampula.\n\n' +
+      'Mais do que uma cerimónia de entrega de certificados, este foi um marco na preparação de uma nova geração de empreendedores, líderes comunitários e agentes de transformação.\n\n' +
+      'Na ABN acreditamos que formar é apenas o primeiro passo. O verdadeiro impacto acontece quando os participantes continuam a receber orientação, mentoria, acesso a redes de negócios, incubação, aceleração e oportunidades para transformar os seus projetos em empreendimentos sustentáveis.\n\n' +
+      'Como empresa dedicada à incubação e aceleração de negócios, a ABN trabalha para ligar talentos, empreendedores, investidores, empresas e mercados, criando um ecossistema capaz de gerar emprego, inovação e crescimento económico em Moçambique e no continente africano.\n\n' +
+      'Cada certificado entregue representa uma nova oportunidade para criar empresas, fortalecer negócios existentes e impulsionar o desenvolvimento das comunidades através do empreendedorismo.\n\n' +
+      'Agradecemos à ODH, às autoridades governamentais, líderes comunitários, parceiros e a todos os participantes por fazerem parte desta jornada.\n\n' +
+      'O futuro constrói-se com conhecimento, ação e colaboração. E a ABN continuará a criar pontes entre pessoas, ideias e oportunidades.\n\n' +
+      '🌍 ABN – AfroBiz Network\nConectando mentes, impulsionando negócios e transformando África e o mundo.',
+    img: '/articles/lalaua-prafrente.jpg',
+  },
+  {
+    id: 'art-6',
+    type: 'news',
+    location: 'Moçambique',
+    title: 'ABN e 5M Holdings reforçam alinhamento para uma parceria estratégica',
+    date: '2026-12-08',
+    desc:
+      'A AfroBiz Network (ABN) realizou um encontro de trabalho com a 5M Holdings, com o objectivo de discutir e alinhar os próximos passos para uma possível parceria estratégica entre as duas entidades.\n\n' +
+      'A ABN esteve representada por Culpa Francisco Xavier, enquanto a 5M Holdings esteve representada pela Dra. Nancy Come, Directora da 5M Holdings e Consultora Financeira.\n\n' +
+      'O encontro permitiu partilhar visões, identificar áreas de interesse comum e explorar oportunidades de colaboração capazes de gerar valor para empreendedores, empresas e para o ecossistema de negócios africano.\n\n' +
+      'Para a ABN, construir parcerias estratégicas significa conectar competências, valorizar iniciativas e criar oportunidades concretas para o crescimento sustentável dos negócios em África.\n\n' +
+      'Seguimos a trabalhar para transformar conexões em oportunidades e oportunidades em impacto.\n\n' +
+      'ABN — Conectando mentes, impulsionando negócios e transformando África e o Mundo.',
+    img: '/articles/abn-5m-holdings.jpg',
+  },
+  {
+    id: 'art-7',
+    type: 'news',
+    location: 'Praça dos Heróis · Nacala, Moçambique',
+    title: 'ABN apoia a Feira de Exposição de Serviços e Produtos em Nacala',
+    date: '2026-09-13',
+    desc:
+      'A ABN – AfroBiz Network associa-se à Associação dos Empreendedores de Nacala (AEN) e à ODH – Organização dos Direitos Humanos nesta importante iniciativa de promoção do empreendedorismo e valorização dos negócios locais.\n\n' +
+      'Data: 13 de Setembro de 2026\nLocal: Praça dos Heróis – Nacala\n\n' +
+      'A Feira de Exposição de Serviços e Produtos pretende criar uma plataforma para que empreendedores, empreendedoras, recém-graduados e outros actores do sector empresarial possam apresentar os seus produtos, serviços, negócios e iniciativas ao público.\n\n' +
+      'Mais do que uma feira, será um espaço para:\n' +
+      '• Dar maior visibilidade aos negócios;\n' +
+      '• Apresentar produtos e serviços;\n' +
+      '• Conquistar novos clientes;\n' +
+      '• Criar contactos e parcerias;\n' +
+      '• Promover o empreendedorismo e o desenvolvimento económico local.\n\n' +
+      'A ABN acredita que quando empreendedores se conectam, oportunidades são criadas e negócios podem crescer. Como parceira da iniciativa, a ABN – AfroBiz Network reafirma o seu compromisso com a construção de ecossistemas empreendedores mais conectados, inclusivos e orientados para oportunidades concretas.\n\n' +
+      'Empreender em Nacala. Crescer em Moçambique. Conectar para transformar.\nA participação é gratuita.',
+    img: '/articles/feira-nacala.jpg',
+  },
+  {
+    id: 'art-8',
+    type: 'news',
+    location: 'Angola',
+    title: 'Clube das 100 Startups Angolanas alcança 100 inscrições!',
+    date: '2026-12-08',
+    desc:
+      '🚀 100 STARTUPS. UMA COMUNIDADE. UM FUTURO A CONSTRUIR! 🇦🇴\n\n' +
+      'O Clube das 100 Startups Angolanas já alcançou 100 inscrições! 🎉\n\n' +
+      'São ideias, negócios e empreendedores que acreditam no poder da inovação e estão prontos para crescer, conectar-se e transformar o futuro.\n\n' +
+      '🔥 A jornada está apenas a começar!',
+    img: '/articles/100-startups-angolanas.jpg',
+  },
+  {
+    id: 'art-7',
+    type: 'news',
+    location: 'Praça dos Heróis · Nacala, Moçambique',
+    title: 'ABN apoia a Feira de Exposição de Serviços e Produtos em Nacala',
+    date: '2026-09-13',
+    desc:
+      'A ABN – AfroBiz Network associa-se à Associação dos Empreendedores de Nacala (AEN) e à ODH – Organização dos Direitos Humanos nesta importante iniciativa de promoção do empreendedorismo e valorização dos negócios locais.\n\n' +
+      'Data: 13 de Setembro de 2026\nLocal: Praça dos Heróis – Nacala\n\n' +
+      'A Feira de Exposição de Serviços e Produtos pretende criar uma plataforma para que empreendedores, empreendedoras, recém-graduados e outros actores do sector empresarial possam apresentar os seus produtos, serviços, negócios e iniciativas ao público.\n\n' +
+      'Mais do que uma feira, será um espaço para:\n' +
+      '• Dar maior visibilidade aos negócios;\n' +
+      '• Apresentar produtos e serviços;\n' +
+      '• Conquistar novos clientes;\n' +
+      '• Criar contactos e parcerias;\n' +
+      '• Promover o empreendedorismo e o desenvolvimento económico local.\n\n' +
+      'A ABN acredita que quando empreendedores se conectam, oportunidades são criadas e negócios podem crescer. Como parceira da iniciativa, a ABN – AfroBiz Network reafirma o seu compromisso com a construção de ecossistemas empreendedores mais conectados, inclusivos e orientados para oportunidades concretas.\n\n' +
+      'Empreender em Nacala. Crescer em Moçambique. Conectar para transformar.\nA participação é gratuita.',
+    img: '/articles/feira-nacala.jpg',
+  },
+  {
+    id: 'art-8',
+    type: 'news',
+    location: 'Angola',
+    title: 'Clube das 100 Startups Angolanas alcança 100 inscrições!',
+    date: '2026-12-08',
+    desc:
+      '🚀 100 STARTUPS. UMA COMUNIDADE. UM FUTURO A CONSTRUIR! 🇦🇴\n\n' +
+      'O Clube das 100 Startups Angolanas já alcançou 100 inscrições! 🎉\n\n' +
+      'São ideias, negócios e empreendedores que acreditam no poder da inovação e estão prontos para crescer, conectar-se e transformar o futuro.\n\n' +
+      '🔥 A jornada está apenas a começar!',
+    img: '/articles/100-startups-angolanas.jpg',
+  },
   {
     id: 'art-1',
     type: 'news',
@@ -603,6 +723,39 @@ export const STATIC_PARTICIPANT_VOICES: StaticParticipantVoice[] = [
       'Eu sou a Olga Elizeth Tomás Manuel, formada em Gestão de Empresas. Sou empreendedora na área da moda.',
       'Ajudo mulheres a resgatarem a sua auto estima por meio das peças 👗🥻 feitas por mim. 🪡',
     ],
+  },
+];
+
+export const STATIC_WOMEN_COURSE_CARDS: StaticWomenCourseCard[] = [
+  {
+    id: 'wc-1',
+    name: 'Maimuna Djalo',
+    country: 'Guiné-Bissau',
+    image: '/mulheres-empreendem/maimuna-djalo.jpg',
+  },
+  {
+    id: 'wc-2',
+    name: 'Claudina Mambamba Cafeté',
+    country: 'Guiné-Bissau',
+    image: '/mulheres-empreendem/claudina-cafete.jpg',
+  },
+  {
+    id: 'wc-3',
+    name: 'Adama Baldé',
+    country: 'Guiné-Bissau',
+    image: '/mulheres-empreendem/adama-balde.jpg',
+  },
+  {
+    id: 'wc-4',
+    name: 'Rosa Nguvulo da Silva',
+    country: 'Portugal (Angola)',
+    image: '/mulheres-empreendem/rosa-da-silva.jpg',
+  },
+  {
+    id: 'wc-5',
+    name: 'Nsimba Simão',
+    country: 'Angola',
+    image: '/mulheres-empreendem/nsimba-simao.jpg',
   },
 ];
 

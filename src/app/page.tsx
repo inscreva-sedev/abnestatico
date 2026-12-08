@@ -9,6 +9,7 @@ import Services from "@/components/Services";
 import HomeOpportunities from "@/components/HomeOpportunities";
 import HomeSpecialists from "@/components/HomeSpecialists";
 import ParticipantVoices from "@/components/ParticipantVoices";
+import WomenCourseGallery from "@/components/WomenCourseGallery";
 import Articles from "@/components/Articles";
 import HomeTeam from "@/components/HomeTeam";
 import Representations from "@/components/Representations";
@@ -33,6 +34,7 @@ export default function Home() {
         <HomeOpportunities />
         <HomeSpecialists />
         <ParticipantVoices />
+        <WomenCourseGallery />
         <Articles />
         <HomeTeam />
         <Representations />

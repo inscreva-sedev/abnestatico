@@ -65,6 +65,7 @@ export default function Footer() {
             <a href="#marketplace">Serviços</a>
             <a href="#especialistas">Especialistas</a>
             <a href="#participantes">Vozes dos Participantes</a>
+            <a href="#mulheres-empreendem">Mulheres que Empreendem</a>
             <a href="#contacto">Contacto</a>
           </div>
         </div>
