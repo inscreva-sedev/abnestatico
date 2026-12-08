@@ -21,7 +21,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   default: <TrendingUp size={28} strokeWidth={1.8} />,
 };
 
-const COLORS = ['#d4af37', '#3b82f6', '#10b981', '#f59e0b', '#ff6b00'];
+const COLORS = ['#ff6b00', '#2a4fa6', '#007a48', '#e05e00', '#1e3a8a'];
 
 export default function Stats() {
   const { language } = useLanguage();

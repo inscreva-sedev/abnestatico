@@ -74,13 +74,8 @@ export default function Navbar() {
             <a href="#inicio">Início</a>
             <a href="#missao">Sobre</a>
             <a href="#marketplace">Serviços</a>
-            <a href="#especialistas">Especialistas</a>
             <a href="#participantes">Participantes</a>
-            <a href="#mulheres-empreendem">Mulheres que Empreendem</a>
-            <a href="#representacoes">Representações</a>
-            <a href="#parceiros">Parceiros</a>
-            <a href="#impacto">Impacto</a>
-            <a href="#equipa">Equipa</a>
+            <a href="#mulheres-empreendem">Mulheres</a>
             <a href="#artigos">Notícias</a>
             <a href="#contacto">Contacto</a>
           </div>

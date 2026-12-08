@@ -62,8 +62,8 @@ export default function CallToActionBanner() {
 
             <p className={styles.description}>
               {language === 'pt'
-                ? 'Inscreve-te no programa ABN Startup 180. Recebe mentoria personalizada de especialistas, apoio ao plano de negócios, capacitação digital e acesso a redes de financiamento.'
-                : 'Enroll in the ABN Startup 180 program. Receive personalized expert mentoring, business plan support, digital skills, and access to funding networks.'}
+                ? 'Junta-te à rede AfroBiz Network. Conecta-te a mentores especialistas, explora oportunidades de financiamento e impulsiona o teu negócio em África.'
+                : 'Join the AfroBiz Network. Connect with expert mentors, explore funding opportunities, and grow your business across Africa.'}
             </p>
 
             <div className={styles.highlights}>

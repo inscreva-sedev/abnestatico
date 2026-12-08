@@ -314,39 +314,6 @@ export const STATIC_ARTICLES: StaticArticle[] = [
     img: '/articles/100-startups-angolanas.jpg',
   },
   {
-    id: 'art-7',
-    type: 'news',
-    location: 'Praça dos Heróis · Nacala, Moçambique',
-    title: 'ABN apoia a Feira de Exposição de Serviços e Produtos em Nacala',
-    date: '2026-09-13',
-    desc:
-      'A ABN – AfroBiz Network associa-se à Associação dos Empreendedores de Nacala (AEN) e à ODH – Organização dos Direitos Humanos nesta importante iniciativa de promoção do empreendedorismo e valorização dos negócios locais.\n\n' +
-      'Data: 13 de Setembro de 2026\nLocal: Praça dos Heróis – Nacala\n\n' +
-      'A Feira de Exposição de Serviços e Produtos pretende criar uma plataforma para que empreendedores, empreendedoras, recém-graduados e outros actores do sector empresarial possam apresentar os seus produtos, serviços, negócios e iniciativas ao público.\n\n' +
-      'Mais do que uma feira, será um espaço para:\n' +
-      '• Dar maior visibilidade aos negócios;\n' +
-      '• Apresentar produtos e serviços;\n' +
-      '• Conquistar novos clientes;\n' +
-      '• Criar contactos e parcerias;\n' +
-      '• Promover o empreendedorismo e o desenvolvimento económico local.\n\n' +
-      'A ABN acredita que quando empreendedores se conectam, oportunidades são criadas e negócios podem crescer. Como parceira da iniciativa, a ABN – AfroBiz Network reafirma o seu compromisso com a construção de ecossistemas empreendedores mais conectados, inclusivos e orientados para oportunidades concretas.\n\n' +
-      'Empreender em Nacala. Crescer em Moçambique. Conectar para transformar.\nA participação é gratuita.',
-    img: '/articles/feira-nacala.jpg',
-  },
-  {
-    id: 'art-8',
-    type: 'news',
-    location: 'Angola',
-    title: 'Clube das 100 Startups Angolanas alcança 100 inscrições!',
-    date: '2026-12-08',
-    desc:
-      '🚀 100 STARTUPS. UMA COMUNIDADE. UM FUTURO A CONSTRUIR! 🇦🇴\n\n' +
-      'O Clube das 100 Startups Angolanas já alcançou 100 inscrições! 🎉\n\n' +
-      'São ideias, negócios e empreendedores que acreditam no poder da inovação e estão prontos para crescer, conectar-se e transformar o futuro.\n\n' +
-      '🔥 A jornada está apenas a começar!',
-    img: '/articles/100-startups-angolanas.jpg',
-  },
-  {
     id: 'art-1',
     type: 'news',
     location: 'Moçambique',
@@ -570,70 +537,6 @@ export const STATIC_PARTICIPANT_VOICES: StaticParticipantVoice[] = [
       'Saudações.',
       'O meu nome é Maimuna Djalo, da Guiné-Bissau. Ex-bancária que trocou a segurança das grandes instituições pela paixão de empreender.',
       'Tenho uma empresa de vendas e distribuição dos produtos produzidos e transformados localmente, em parceria com diferentes agro-processadores.',
-    ],
-  },
-  {
-    id: 'pv-16',
-    name: 'Ucaia Assane',
-    location: 'Moçambique',
-    role: 'Optometrista · Empreendedora (Óptica & Confeitaria)',
-    image: '/participantes/ucaia-assane.jpg',
-    imagePosition: 'center 30%',
-    paragraphs: [
-      'Olá rede, respondo pelo nome de Ucaia Assane, Moçambicana, Optometrista e trabalho numa óptica exercendo a minha função que é atender pacientes com problemas de visão.',
-      'Sou empreendedora há bastante tempo, porém tratava-se apenas de empreender para sobreviver. Sonho em ter minha própria empresa no ramo da óptica, e sou apaixonada em confeitaria.',
-      'Espero adquirir as ferramentas necessárias para alavancar os meus passos na área na qual penso em empreender.',
-    ],
-  },
-  {
-    id: 'pv-17',
-    name: 'Rosa da Aliança Benedito dos Santos',
-    location: 'Manica · Moçambique',
-    role: 'Jovem empreendedora · Empresa Agrícola (Sementes, Assistência Técnica & Sustentabilidade)',
-    image: '/participantes/rosa-santos.jpg',
-    imagePosition: 'center 25%',
-    paragraphs: [
-      'Saudações a todas mulheres visionárias.',
-      'Eu chamo-me Rosa da Aliança Benedito dos Santos, sou de Moçambique, província de Manica.',
-      'Sou uma jovem empreendedora, com uma pequena empresa já registada. É uma empresa Agrícola, em venda de sementes de qualidade, comercialização, assistência técnica agrícola e facilitação ao mercado; sou amiga do meio ambiente, por isso apoio as práticas agrícolas sustentáveis.',
-      'Espero criar conexões, parcerias a longo prazo e aprender de cada uma de vocês. Acredito que com este curso irei aprender mais sobre como gerir uma empresa, afinal o aprendizado deve ser contínuo. Estou ansiosa para o início das aulas. Muito obrigada.',
-    ],
-  },
-  {
-    id: 'pv-18',
-    name: 'Anália Valdimar Cutana',
-    location: 'Maputo · Moçambique',
-    role: 'Técnica de Recursos Humanos · Licencianda em Relações Públicas',
-    image: '/participantes/analia-cutana.jpg',
-    imagePosition: 'center 30%',
-    paragraphs: [
-      'Boa noite, meu nome é Anália Valdimar Cutana, vivo em Moçambique / Maputo, sou Técnica de Recursos Humanos e Licencianda em Relações Públicas (2º ano), actualmente sem negócio.',
-      'Minha expectativa é ter conhecimento de como fazer um bom marketing, saber lidar com negócios grandes/empresas grandes e ter a capacidade de desenvolvimento e fazer crescer mulheres empreendedoras.',
-    ],
-  },
-  {
-    id: 'pv-19',
-    name: "N'damese Na Cia",
-    location: 'Guiné-Bissau',
-    role: 'Empreendedora em formação · Estruturação de Projetos',
-    image: '/participantes/ndamese-na-cia.jpg',
-    imagePosition: 'center 22%',
-    paragraphs: [
-      "Olá pessoal, sou N'damese Na Cia.",
-      'Sou de Guiné-Bissau e estou aqui para aprender, crescer e trocar ideias com vocês.',
-      'Meu objectivo nesse curso é aprender a estruturar melhor meus projetos e transformar meu propósito em negócio.',
-    ],
-  },
-  {
-    id: 'pv-20',
-    name: 'Suraia Estevão Nanema',
-    location: 'Guiné-Bissau',
-    role: 'Empreendedora em formação',
-    image: '/participantes/suraia-nanema.jpg',
-    imagePosition: 'center 24%',
-    paragraphs: [
-      'Oi família, sou Suraia Estevão Nanema. Vivo em Guiné-Bissau.',
-      'Entrei nesse curso porque acredito que empreender é ajustar e melhorar. Tou aqui para aprender com vocês e partilhar minhas ideias.',
     ],
   },
   {
