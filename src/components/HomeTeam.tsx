@@ -2,19 +2,22 @@
 
 import { motion } from 'framer-motion';
 import styles from './HomeTeam.module.css';
-import { STATIC_TEAM } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 
 export default function HomeTeam() {
+  const { content } = useSiteContent();
+  const { team } = content;
+
   return (
     <section className={styles.section} id="equipa">
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.eyebrow}>A NOSSA EQUIPA</span>
-          <h2 className={styles.title}>Quem dirige a ABN</h2>
+          <span className={styles.eyebrow}>{team.eyebrow}</span>
+          <h2 className={styles.title}>{team.title}</h2>
         </div>
 
         <div className={styles.grid}>
-          {STATIC_TEAM.map((member, idx) => (
+          {team.items.map((member, idx) => (
             <motion.div
               key={member.id}
               className={styles.card}

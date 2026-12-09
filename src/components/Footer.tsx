@@ -1,7 +1,13 @@
+'use client';
+
 import Image from 'next/image';
-import { STATIC_CONFIG } from '@/data/staticData';
+import Link from 'next/link';
+import { useSiteContent } from '@/lib/ContentContext';
 
 export default function Footer() {
+  const { content } = useSiteContent();
+  const { config, footer } = content;
+
   return (
     <footer
       style={{
@@ -46,7 +52,7 @@ export default function Footer() {
           }}
         >
           <a
-            href="https://www.facebook.com"
+            href={config.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'rgba(255,255,255,0.86)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
@@ -54,7 +60,7 @@ export default function Footer() {
             Facebook
           </a>
           <a
-            href="https://www.instagram.com"
+            href={config.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'rgba(255,255,255,0.86)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
@@ -62,7 +68,7 @@ export default function Footer() {
             Instagram
           </a>
           <a
-            href="https://www.linkedin.com"
+            href={config.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'rgba(255,255,255,0.86)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
@@ -70,7 +76,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            href="https://www.youtube.com"
+            href={config.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'rgba(255,255,255,0.86)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
@@ -78,7 +84,7 @@ export default function Footer() {
             YouTube
           </a>
           <a
-            href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}`}
+            href={`https://wa.me/${config.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'rgba(255,255,255,0.86)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
@@ -102,11 +108,22 @@ export default function Footer() {
         }}
       >
         <span>
-          {STATIC_CONFIG.entityName} - NUEL {STATIC_CONFIG.nuel} - NUIT {STATIC_CONFIG.nuit}
+          {config.entityName} - NUEL {config.nuel} - NUIT {config.nuit}
         </span>
-        <span>
-          © 2026 ABN AfroBiz Network - {STATIC_CONFIG.headquarters}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+          <span>{footer.copyrightText}</span>
+          <Link
+            href="/admin"
+            style={{
+              color: 'rgba(223, 176, 72, 0.85)',
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            Painel Admin
+          </Link>
+        </div>
       </div>
     </footer>
   );

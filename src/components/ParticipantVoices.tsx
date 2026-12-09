@@ -1,51 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { GraduationCap, MapPin, Quote, X } from 'lucide-react';
-import { STATIC_PARTICIPANT_VOICES, STATIC_CONFIG, StaticParticipantVoice } from '@/data/staticData';
-import { useLanguage } from '@/lib/LanguageContext';
+import type { StaticParticipantVoice } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 import styles from './ParticipantVoices.module.css';
-
-const COPY = {
-  pt: {
-    badge: 'TESTEMUNHOS',
-    title: 'O que dizem os participantes e clientes',
-    subtitle:
-      'Histórias reais de empreendedores e graduados que passaram pelos programas da ABN.',
-    tagPrefix: 'Participante',
-    allFilter: 'Todos',
-    readMore: 'Ler mensagem completa',
-    showMore: 'Ver todos os testemunhos',
-    showLess: 'Mostrar menos',
-    leaveTestimonial: 'Já participou? Deixe o seu testemunho',
-  },
-  en: {
-    badge: 'TESTIMONIALS',
-    title: 'What participants and clients say',
-    subtitle:
-      'Real stories from entrepreneurs and graduates who joined ABN programs.',
-    tagPrefix: 'Participant',
-    allFilter: 'All',
-    readMore: 'Read full message',
-    showMore: 'View all testimonials',
-    showLess: 'Show less',
-    leaveTestimonial: 'Already participated? Leave your testimonial',
-  },
-  fr: {
-    badge: 'TÉMOIGNAGES',
-    title: 'Ce que disent les participants et clients',
-    subtitle:
-      'Histoires réelles des entrepreneurs et diplômés ayant suivi les programmes de l’ABN.',
-    tagPrefix: 'Participant(e)',
-    allFilter: 'Tous',
-    readMore: 'Lire le message complet',
-    showMore: 'Voir tous les témoignages',
-    showLess: 'Voir moins',
-    leaveTestimonial: 'Déjà participé ? Laissez votre témoignage',
-  },
-} as const;
 
 const COUNTRY_FILTERS = ['Moçambique', 'Angola', 'Guiné-Bissau', 'Portugal'] as const;
 const INITIAL_VISIBLE = 6;
@@ -59,15 +19,11 @@ function VoiceCard({
   voice,
   index,
   featured,
-  tagPrefix,
-  readMoreLabel,
   onSelect,
 }: {
   voice: StaticParticipantVoice;
   index: number;
   featured: boolean;
-  tagPrefix: string;
-  readMoreLabel: string;
   onSelect: (voice: StaticParticipantVoice) => void;
 }) {
   const fullMessage = voice.paragraphs.join(' ');
@@ -81,13 +37,16 @@ function VoiceCard({
       transition={{ duration: 0.45, ease: 'easeOut', delay: Math.min(index, 5) * 0.05 }}
     >
       <div className={featured ? styles.featuredMedia : styles.cardMedia}>
-        <Image
+        <img
           src={voice.image}
           alt={voice.name}
-          fill
-          sizes={featured ? '(max-width: 820px) 100vw, 320px' : '(max-width: 640px) 100vw, 380px'}
           className={styles.photo}
-          style={voice.imagePosition ? { objectPosition: voice.imagePosition } : undefined}
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'block',
+            objectPosition: voice.imagePosition || 'center 25%',
+          }}
         />
         {voice.location && (
           <span className={styles.locationPill}>
@@ -103,9 +62,7 @@ function VoiceCard({
             <span className={styles.quoteIconBox} aria-hidden="true">
               <Quote size={18} />
             </span>
-            <span className={styles.indexTag}>
-              {tagPrefix} #{index + 1}
-            </span>
+            <span className={styles.indexTag}>Participante #{index + 1}</span>
           </div>
 
           <p className={styles.previewText}>{fullMessage}</p>
@@ -115,7 +72,7 @@ function VoiceCard({
             className={styles.readMoreBtn}
             onClick={() => onSelect(voice)}
           >
-            {readMoreLabel}
+            Ler mensagem completa
           </button>
         </div>
 
@@ -132,17 +89,17 @@ function VoiceCard({
 }
 
 export default function ParticipantVoices() {
-  const { language } = useLanguage();
-  const copy = COPY[language] || COPY.pt;
+  const { content } = useSiteContent();
+  const { testimonials, config } = content;
 
   const [selectedCountry, setSelectedCountry] = useState<string>('ALL');
   const [showAll, setShowAll] = useState(false);
   const [activeVoice, setActiveVoice] = useState<StaticParticipantVoice | null>(null);
 
   const filteredVoices = useMemo(() => {
-    if (selectedCountry === 'ALL') return STATIC_PARTICIPANT_VOICES;
-    return STATIC_PARTICIPANT_VOICES.filter((v) => matchesCountry(v.location, selectedCountry));
-  }, [selectedCountry]);
+    if (selectedCountry === 'ALL') return testimonials.items;
+    return testimonials.items.filter((v) => matchesCountry(v.location, selectedCountry));
+  }, [selectedCountry, testimonials.items]);
 
   const visibleVoices = showAll ? filteredVoices : filteredVoices.slice(0, INITIAL_VISIBLE);
   const hasMore = filteredVoices.length > INITIAL_VISIBLE;
@@ -161,12 +118,12 @@ export default function ParticipantVoices() {
     <section className={styles.section} id="participantes">
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.badge}>{copy.badge}</span>
-          <h2 className={styles.title}>{copy.title}</h2>
-          <p className={styles.subtitle}>{copy.subtitle}</p>
+          <span className={styles.badge}>{testimonials.eyebrow}</span>
+          <h2 className={styles.title}>{testimonials.title}</h2>
+          <p className={styles.subtitle}>{testimonials.subtitle}</p>
         </div>
 
-        <div className={styles.filterRow} role="tablist" aria-label={copy.title}>
+        <div className={styles.filterRow} role="tablist" aria-label={testimonials.title}>
           <button
             type="button"
             className={`${styles.filterBtn} ${selectedCountry === 'ALL' ? styles.filterBtnActive : ''}`}
@@ -175,10 +132,10 @@ export default function ParticipantVoices() {
               setShowAll(false);
             }}
           >
-            {copy.allFilter} ({STATIC_PARTICIPANT_VOICES.length})
+            Todos ({testimonials.items.length})
           </button>
           {COUNTRY_FILTERS.map((country) => {
-            const count = STATIC_PARTICIPANT_VOICES.filter((v) => matchesCountry(v.location, country)).length;
+            const count = testimonials.items.filter((v) => matchesCountry(v.location, country)).length;
             return (
               <button
                 key={country}
@@ -202,8 +159,6 @@ export default function ParticipantVoices() {
               voice={voice}
               index={index}
               featured={isSingle}
-              tagPrefix={copy.tagPrefix}
-              readMoreLabel={copy.readMore}
               onSelect={setActiveVoice}
             />
           ))}
@@ -216,20 +171,16 @@ export default function ParticipantVoices() {
               className={styles.showMoreBtn}
               onClick={() => setShowAll((prev) => !prev)}
             >
-              {showAll
-                ? copy.showLess
-                : `${copy.showMore} (${filteredVoices.length})`}
+              {showAll ? 'Mostrar menos' : `Ver todos os testemunhos (${filteredVoices.length})`}
             </button>
           )}
           <a
-            href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-              'Olá ABN! Gostaria de partilhar o meu testemunho sobre a minha participação na AfroBiz Network.'
-            )}`}
+            href={`https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(testimonials.leaveWhatsappMsg)}`}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.leaveBtn}
           >
-            {copy.leaveTestimonial}
+            {testimonials.leaveBtnLabel}
           </a>
         </div>
       </div>
@@ -253,13 +204,16 @@ export default function ParticipantVoices() {
             </button>
 
             <div className={styles.modalMedia}>
-              <Image
+              <img
                 src={activeVoice.image}
                 alt={activeVoice.name}
-                fill
-                sizes="(max-width: 820px) 94vw, 280px"
                 className={styles.photo}
-                style={activeVoice.imagePosition ? { objectPosition: activeVoice.imagePosition } : undefined}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  display: 'block',
+                  objectPosition: activeVoice.imagePosition || 'center 25%',
+                }}
               />
               {activeVoice.location && (
                 <span className={styles.locationPill}>

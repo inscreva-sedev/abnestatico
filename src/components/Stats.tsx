@@ -3,28 +3,29 @@
 import { motion } from 'framer-motion';
 import styles from './Stats.module.css';
 import { useLanguage } from '@/lib/LanguageContext';
-import { STATIC_STATS } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 
 export default function Stats() {
   const { language } = useLanguage();
+  const { content } = useSiteContent();
+  const { stats } = content;
 
   return (
     <section className={styles.statsSection} id="impacto">
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.eyebrow}>IMPACTO</span>
-          <h2 className={styles.title}>
-            {language === 'pt' ? 'Resultados da ABN' : 'ABN Results'}
-          </h2>
+          <span className={styles.eyebrow}>{stats.eyebrow}</span>
+          <h2 className={styles.title}>{stats.title}</h2>
         </div>
 
         <div className={styles.grid}>
-          {STATIC_STATS.map((stat, i) => {
-            const label = language === 'en' ? stat.labelEn : language === 'fr' ? stat.labelFr : stat.labelPt;
+          {stats.items.map((stat, i) => {
+            const label =
+              language === 'en' ? stat.labelEn : language === 'fr' ? stat.labelFr : stat.labelPt;
 
             return (
               <motion.div
-                key={stat.labelPt}
+                key={`${stat.labelPt}-${i}`}
                 className={styles.statItem}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}

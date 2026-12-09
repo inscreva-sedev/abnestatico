@@ -1,44 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
-import { STATIC_WOMEN_COURSE_CARDS } from '@/data/staticData';
-import { useLanguage } from '@/lib/LanguageContext';
+import { useSiteContent } from '@/lib/ContentContext';
 import styles from './WomenCourseGallery.module.css';
 
-const COPY = {
-  pt: {
-    badge: 'Mulheres que Empreendem',
-    title: 'Curso para Mulheres que Empreendem',
-    subtitle:
-      'Cartões com mensagens de mulheres interessadas e participantes do programa Mulheres que Empreendem.',
-    zoomLabel: 'Ampliar imagem de',
-  },
-  en: {
-    badge: 'Women Entrepreneurs',
-    title: 'Course for Women Entrepreneurs',
-    subtitle:
-      'Visual message cards from women interested in and joining the Women Entrepreneurs course.',
-    zoomLabel: 'Enlarge card for',
-  },
-  fr: {
-    badge: 'Femmes Entrepreneures',
-    title: 'Cours pour Femmes Entrepreneures',
-    subtitle:
-      'Cartes de messages des femmes intéressées et participantes au programme Femmes Entrepreneures.',
-    zoomLabel: 'Agrandir la carte de',
-  },
-} as const;
-
 export default function WomenCourseGallery() {
-  const { language } = useLanguage();
-  const copy = COPY[language] || COPY.pt;
+  const { content } = useSiteContent();
+  const { womenCourse } = content;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const total = STATIC_WOMEN_COURSE_CARDS.length;
-  const selectedCard = selectedIndex !== null ? STATIC_WOMEN_COURSE_CARDS[selectedIndex] : null;
+  const total = womenCourse.items.length;
+  const selectedCard = selectedIndex !== null ? womenCourse.items[selectedIndex] : null;
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -55,31 +29,30 @@ export default function WomenCourseGallery() {
     <section className={styles.section} id="mulheres-empreendem">
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.badge}>{copy.badge}</span>
-          <h2 className={styles.title}>{copy.title}</h2>
-          <p className={styles.subtitle}>{copy.subtitle}</p>
+          <span className={styles.badge}>{womenCourse.eyebrow}</span>
+          <h2 className={styles.title}>{womenCourse.title}</h2>
+          <p className={styles.subtitle}>{womenCourse.subtitle}</p>
         </div>
 
         <div className={styles.grid}>
-          {STATIC_WOMEN_COURSE_CARDS.map((card, idx) => (
+          {womenCourse.items.map((card, idx) => (
             <motion.button
               key={card.id}
               type="button"
               className={styles.card}
               onClick={() => setSelectedIndex(idx)}
-              aria-label={`${copy.zoomLabel} ${card.name}`}
+              aria-label={`Ampliar imagem de ${card.name}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, ease: 'easeOut', delay: idx * 0.06 }}
             >
               <div className={styles.imageBox}>
-                <Image
+                <img
                   src={card.image}
-                  alt={`${copy.title} - ${card.name}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 380px"
+                  alt={`${womenCourse.title} - ${card.name}`}
                   className={styles.cardImage}
+                  style={{ width: '100%', height: '100%', display: 'block' }}
                 />
                 <span className={styles.zoomPill} aria-hidden="true">
                   <Maximize2 size={15} />
@@ -113,12 +86,11 @@ export default function WomenCourseGallery() {
             </button>
 
             <div className={styles.lightboxFrame}>
-              <Image
+              <img
                 src={selectedCard.image}
-                alt={`${copy.title} - ${selectedCard.name}`}
-                fill
-                sizes="(max-width: 768px) 92vw, 660px"
+                alt={`${womenCourse.title} - ${selectedCard.name}`}
                 className={styles.cardImage}
+                style={{ width: '100%', height: '100%', display: 'block' }}
               />
             </div>
 

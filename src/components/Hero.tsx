@@ -1,85 +1,57 @@
 'use client';
 
 import styles from './Hero.module.css';
-import { STATIC_CONFIG } from '@/data/staticData';
-import { useLanguage } from '@/lib/LanguageContext';
+import { useSiteContent } from '@/lib/ContentContext';
 
 export default function Hero() {
-  const { language } = useLanguage();
-
-  const isPt = language === 'pt';
-  const reserveText =
-    'Olá ABN! Gostaria de reservar a minha vaga na Mentoria Empresarial ABN (20 de Dezembro).';
+  const { content } = useSiteContent();
+  const { hero, config } = content;
 
   return (
     <section className={styles.hero} id="inicio">
       <div className={styles.container}>
         <div>
-          <p className={styles.eyebrow}>
-            MOÇAMBIQUE · ANGOLA · GUINÉ-BISSAU · SÃO TOMÉ E PRÍNCIPE · CABO VERDE
-          </p>
+          <p className={styles.eyebrow}>{hero.eyebrow}</p>
 
-          <h1 className={styles.title}>
-            {isPt
-              ? 'Formação, mentoria, incubação, clientes e parceiros para o seu negócio crescer.'
-              : 'Training, mentorship, incubation, clients, and partners to grow your business.'}
-          </h1>
+          <h1 className={styles.title}>{hero.title}</h1>
 
-          <p className={styles.subtitle}>
-            {isPt
-              ? 'A ABN trabalha com empreendedores, startups, PMEs, empresas e instituições em cinco países africanos, e abre portas a clientes e investidores fora do seu país.'
-              : 'ABN works with entrepreneurs, startups, SMEs, corporations, and institutions across five African countries, opening doors to clients and investors beyond borders.'}
-          </p>
+          <p className={styles.subtitle}>{hero.subtitle}</p>
 
           <div className={styles.actions}>
-            <a href="#para-individuos" className={styles.btnGold}>
-              {isPt ? 'Sou empreendedor' : 'I am an entrepreneur'}
+            <a href={hero.primaryBtnHref} className={styles.btnGold}>
+              {hero.primaryBtnLabel}
             </a>
-            <a href="#marketplace" className={styles.btnGold}>
-              {isPt ? 'Sou empresa' : 'I represent a company'}
+            <a href={hero.secondaryBtnHref} className={styles.btnGold}>
+              {hero.secondaryBtnLabel}
             </a>
-            <a href="#contacto" className={styles.btnOutline}>
-              {isPt ? 'Falar com a Equipa' : 'Talk to Our Team'}
+            <a href={hero.outlineBtnHref} className={styles.btnOutline}>
+              {hero.outlineBtnLabel}
             </a>
           </div>
         </div>
 
         <div className={styles.featuredCard}>
-          <p className={styles.cardEyebrow}>
-            {isPt ? 'PRÓXIMA INSCRIÇÃO' : 'NEXT COHORT'}
-          </p>
-          <h2 className={styles.cardTitle}>Mentoria Empresarial ABN</h2>
-          <p className={styles.cardMeta}>
-            {isPt
-              ? 'Começa a 20 de Dezembro · 2 meses · online · certificado'
-              : 'Starts December 20 · 2 months · online · certificate'}
-          </p>
-          <p className={styles.cardPrice}>
-            {isPt ? '1.000 MT estudantes · 1.500 MT público' : '1,000 MT students · 1,500 MT general'}
-          </p>
+          <p className={styles.cardEyebrow}>{hero.cardEyebrow}</p>
+          <h2 className={styles.cardTitle}>{hero.cardTitle}</h2>
+          <p className={styles.cardMeta}>{hero.cardMeta}</p>
+          <p className={styles.cardPrice}>{hero.cardPrice}</p>
 
           <a
-            href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(reserveText)}`}
+            href={`https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(hero.cardWhatsappMsg)}`}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.cardBtn}
           >
-            {isPt ? 'Reservar vaga' : 'Reserve spot'}
+            {hero.cardCtaLabel}
           </a>
 
           <div className={styles.cardStats}>
-            <div className={styles.statItem}>
-              <span className={styles.statValue}>+10.000</span>
-              <span className={styles.statLabel}>{isPt ? 'formados' : 'trained'}</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statValue}>100</span>
-              <span className={styles.statLabel}>{isPt ? 'startups apoiadas' : 'startups supported'}</span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statValue}>5</span>
-              <span className={styles.statLabel}>{isPt ? 'países' : 'countries'}</span>
-            </div>
+            {hero.cardStats.map((st, idx) => (
+              <div key={`${st.label}-${idx}`} className={styles.statItem}>
+                <span className={styles.statValue}>{st.value}</span>
+                <span className={styles.statLabel}>{st.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,0 +1,1475 @@
+{
+  "config": {
+    "whatsappNumber": "258845773974",
+    "whatsappDisplay": "+258 84 577 3974",
+    "email": "info@abnafrobiznetwork.com",
+    "entityName": "Afrobiz Network ABN, SU, Lda",
+    "nuel": "105074664",
+    "nuit": "402200456",
+    "address": "Edifício das bombas da Galp, Mahotas, Maputo",
+    "headquarters": "Maputo, Moçambique",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61574066674222",
+    "instagramUrl": "https://www.instagram.com/abnafrobiznetwork?igsh=dTlvYndmcXA4NmVh",
+    "linkedinUrl": "https://www.linkedin.com/in/abn-afrobiz-network-43967a367",
+    "youtubeUrl": "https://youtu.be/BI1wkCFnuGY?si=zVbCkRWbCBYApRTh",
+    "adminPinHash": "73e4a159d70c0bc5518f7ce25586d495da794fefcc32a29ee7ac7c5cd3744465"
+  },
+  "navbar": {
+    "topLocation": "Mahotas, Maputo",
+    "links": [
+      {
+        "label": "Quem Somos",
+        "href": "#missao"
+      },
+      {
+        "label": "Para Indivíduos",
+        "href": "#para-individuos"
+      },
+      {
+        "label": "Para Empresas",
+        "href": "#marketplace"
+      },
+      {
+        "label": "Oportunidades",
+        "href": "#oportunidades"
+      },
+      {
+        "label": "Eventos",
+        "href": "#eventos"
+      },
+      {
+        "label": "Novos Mercados",
+        "href": "#novos-mercados"
+      },
+      {
+        "label": "Parceiros",
+        "href": "#parceiros"
+      },
+      {
+        "label": "Testemunhos",
+        "href": "#participantes"
+      },
+      {
+        "label": "Fotos e Vídeos",
+        "href": "#fotos-videos"
+      },
+      {
+        "label": "Especialistas",
+        "href": "#especialistas"
+      },
+      {
+        "label": "Notícias",
+        "href": "#artigos"
+      }
+    ],
+    "contactLabel": "Contacto"
+  },
+  "hero": {
+    "eyebrow": "MOÇAMBIQUE · ANGOLA · GUINÉ-BISSAU · SÃO TOMÉ E PRÍNCIPE · CABO VERDE",
+    "title": "Formação, mentoria, incubação, clientes e parceiros para o seu negócio crescer.",
+    "subtitle": "A ABN trabalha com empreendedores, startups, PMEs, empresas e instituições em cinco países africanos, e abre portas a clientes e investidores fora do seu país.",
+    "primaryBtnLabel": "Sou empreendedor",
+    "primaryBtnHref": "#para-individuos",
+    "secondaryBtnLabel": "Sou empresa",
+    "secondaryBtnHref": "#marketplace",
+    "outlineBtnLabel": "Falar com a Equipa",
+    "outlineBtnHref": "#contacto",
+    "cardEyebrow": "PRÓXIMA INSCRIÇÃO",
+    "cardTitle": "Mentoria Empresarial ABN",
+    "cardMeta": "Começa a 20 de Dezembro · 2 meses · online · certificado",
+    "cardPrice": "1.000 MT estudantes · 1.500 MT público",
+    "cardCtaLabel": "Reservar vaga",
+    "cardWhatsappMsg": "Olá ABN! Gostaria de reservar a minha vaga na Mentoria Empresarial ABN (20 de Dezembro).",
+    "cardStats": [
+      {
+        "value": "+10.000",
+        "label": "formados"
+      },
+      {
+        "value": "100",
+        "label": "startups apoiadas"
+      },
+      {
+        "value": "5",
+        "label": "países"
+      }
+    ]
+  },
+  "mission": {
+    "eyebrow": "QUEM SOMOS E MISSÃO",
+    "title": "Uma empresa que faz crescer negócios em África",
+    "body": "A Afrobiz Network ABN, SU, Lda tem sede em Maputo e representações nacionais em Angola, Guiné-Bissau, São Tomé e Príncipe e Cabo Verde. Liga empreendedores, startups, PMEs, especialistas, investidores e instituições, e trabalha em incubação e aceleração, educação empreendedora, mentoria e consultoria, redes de oportunidades, responsabilidade social e ambiental e apoio a políticas públicas.",
+    "goalStatement": "O nosso objectivo é fortalecer o empreendedorismo africano e afrodescendente, fazendo crescer negócios que criam emprego e riqueza.",
+    "image": "/imagens/quem somos.jpg",
+    "imageAlt": "Equipa e comunidade AfroBiz Network",
+    "pills": [
+      "Empreendedores",
+      "Empresas",
+      "Investidores",
+      "Instituições",
+      "Líderes",
+      "Mercados globais"
+    ]
+  },
+  "president": {
+    "eyebrow": "MENSAGEM DO PRESIDENTE",
+    "quote": "\"Conectando mentes, impulsionando negócios e transformando África e o Mundo.\"",
+    "body": "Culpa Francisco Xavier Lissamo, fundador e presidente, convida empreendedores, inovadores, investidores e instituições a entrar numa comunidade de aprendizagem, contactos, incubação e aceleração.",
+    "photo": "/especialistas/Culpa Francisco.jpg",
+    "photoAlt": "Culpa Francisco Xavier Lissamo",
+    "primaryBtnLabel": "Juntar-me à Rede",
+    "primaryBtnHref": "#contacto",
+    "secondaryBtnLabel": "Conhecer a Equipa",
+    "secondaryBtnHref": "#equipa"
+  },
+  "institutionalVideo": {
+    "eyebrow": "VÍDEO INSTITUCIONAL",
+    "title": "Conheça a ABN em 3 minutos",
+    "subtitle": "O que fazemos, como trabalhamos e onde estamos.",
+    "connectsLabel": "A ABN CONECTA",
+    "connectsPills": [
+      "Empreendedores",
+      "Empresas",
+      "Investidores",
+      "Instituições",
+      "Líderes",
+      "Mercados globais"
+    ],
+    "bottomPrimaryLabel": "Ver o que oferecemos",
+    "bottomPrimaryHref": "#para-individuos",
+    "bottomSecondaryLabel": "Ver no YouTube",
+    "bottomSecondaryHref": "#fotos-videos",
+    "slides": [
+      {
+        "id": "01",
+        "tab": "01 Quem somos",
+        "eyebrow": "O NOSSO OBJECTIVO",
+        "heading": "Fortalecer o empreendedorismo africano e afrodescendente, fazendo crescer negócios que criam emprego e riqueza.",
+        "pillars": [
+          {
+            "title": "Incubar e acelerar",
+            "desc": "negócios com potencial"
+          },
+          {
+            "title": "Formar e acompanhar",
+            "desc": "empreendedores e equipas"
+          },
+          {
+            "title": "Ligar a mercados",
+            "desc": "clientes, parceiros e investidores"
+          }
+        ],
+        "caption": "A ABN existe para que boas ideias se tornem negócios sólidos.",
+        "time": "0:36 / 3:00"
+      },
+      {
+        "id": "02",
+        "tab": "02 O que fazemos",
+        "eyebrow": "SOLUÇÕES INTEGRADAS",
+        "heading": "Formação prática, mentoria estratégica, presença digital, estudos de mercado e ligação a capital.",
+        "pillars": [
+          {
+            "title": "Academia ABN",
+            "desc": "cursos certificados e dados aplicados"
+          },
+          {
+            "title": "Consultoria",
+            "desc": "planos de negócio, IA, finanças e MEAL"
+          },
+          {
+            "title": "Presença digital",
+            "desc": "websites, portfólios e gestão de marca"
+          }
+        ],
+        "caption": "Capacitação prática e ferramentas digitais para escalar PMEs.",
+        "time": "1:12 / 3:00"
+      },
+      {
+        "id": "03",
+        "tab": "03 Na prática",
+        "eyebrow": "IMPACTO NO TERRENO",
+        "heading": "Mais de 10.000 formados, 100 startups apoiadas e comunidades empreendedoras activas em cinco países.",
+        "pillars": [
+          {
+            "title": "Mulheres que Empreendem",
+            "desc": "formação e visibilidade em África"
+          },
+          {
+            "title": "Clubes de Startups",
+            "desc": "Moçambique (300) e Angola (100+)"
+          },
+          {
+            "title": "Feiras & Graduações",
+            "desc": "parcerias locais em Nampula e Nacala"
+          }
+        ],
+        "caption": "Resultados reais com empreendedores, jovens e mulheres líderes.",
+        "time": "1:48 / 3:00"
+      },
+      {
+        "id": "04",
+        "tab": "04 Como trabalhamos",
+        "eyebrow": "MÉTODO ABN",
+        "heading": "Começamos pelo diagnóstico do negócio, desenhamos um plano à medida e acompanhamos a execução.",
+        "pillars": [
+          {
+            "title": "Diagnóstico",
+            "desc": "avaliação clara de metas e lacunas"
+          },
+          {
+            "title": "Mentoria activa",
+            "desc": "acompanhamento com especialistas da rede"
+          },
+          {
+            "title": "Conexão B2B",
+            "desc": "acesso directo a clientes e parceiros"
+          }
+        ],
+        "caption": "Acompanhamento próximo do diagnóstico aos resultados.",
+        "time": "2:24 / 3:00"
+      },
+      {
+        "id": "05",
+        "tab": "05 Onde estamos",
+        "eyebrow": "PRESENÇA REGIONAL",
+        "heading": "Sede internacional em Maputo e delegações em Angola, Guiné-Bissau, São Tomé e Príncipe e Cabo Verde.",
+        "pillars": [
+          {
+            "title": "Moçambique (Sede)",
+            "desc": "Maputo, Beira, Nampula, Pemba e Manica"
+          },
+          {
+            "title": "Angola & Guiné-Bissau",
+            "desc": "redes activas de startups e liderança"
+          },
+          {
+            "title": "São Tomé & Cabo Verde",
+            "desc": "economia azul, turismo e diáspora"
+          }
+        ],
+        "caption": "Pontes empresariais entre cinco países lusófonos africanos.",
+        "time": "3:00 / 3:00"
+      }
+    ]
+  },
+  "forIndividuals": {
+    "eyebrow": "PARA INDIVÍDUOS",
+    "title": "Cursos, mentoria e eventos para empreendedores e estudantes",
+    "subtitle": "Preços em meticais. O botão abre o WhatsApp com a mensagem pronta; a equipa confirma a vaga e envia os dados de pagamento.",
+    "offers": [
+      {
+        "id": "ind-mentoria",
+        "badge": "Começa a 20 de Dezembro · Online",
+        "badgeTone": "green",
+        "title": "Mentoria Empresarial ABN",
+        "description": "Dois meses de Excel, KoboToolbox, SPSS e Power BI com exercícios de negócio reais. Certificado no fim.",
+        "prices": [
+          {
+            "label": "Público geral",
+            "value": "1.500 MT"
+          },
+          {
+            "label": "Estudantes e empreendedores",
+            "value": "1.000 MT"
+          }
+        ],
+        "ctaLabel": "Reservar vaga",
+        "whatsappMsg": "Olá ABN! Gostaria de reservar vaga na Mentoria Empresarial ABN (20 de Dezembro).",
+        "preview": {
+          "heading": "Excel, SPSS & Power BI",
+          "pill": "Certificado",
+          "rows": [
+            [
+              "Módulo 1 · Excel para negócios",
+              "Dados reais"
+            ],
+            [
+              "Módulo 2 · KoboToolbox & SPSS",
+              "Pesquisa"
+            ],
+            [
+              "Módulo 3 · Dashboards Power BI",
+              "Decisão"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "ind-planeamento",
+        "badge": "Presencial · Mahotas, Maputo",
+        "badgeTone": "gold",
+        "title": "Planeamento Estratégico e Gestão",
+        "description": "Sexta e sábado, 13h às 16h, com diagnóstico do seu negócio, metas, orçamento e indicadores. Próxima turma em breve.",
+        "prices": [
+          {
+            "label": "Individual ou estudante",
+            "value": "700 MT"
+          },
+          {
+            "label": "Pequena / média / grande empresa",
+            "value": "1.000 / 1.500 / 2.000 MT"
+          }
+        ],
+        "ctaLabel": "Reservar vaga",
+        "whatsappMsg": "Olá ABN! Gostaria de reservar vaga no curso de Planeamento Estratégico e Gestão (Mahotas, Maputo).",
+        "preview": {
+          "heading": "Plano de Negócio & Metas",
+          "pill": "Presencial",
+          "rows": [
+            [
+              "1. Diagnóstico do negócio",
+              "Sexta 13h–16h"
+            ],
+            [
+              "2. Orçamento & indicadores",
+              "Sábado 13h–16h"
+            ],
+            [
+              "3. Plano de execução",
+              "Certificado"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "ind-connect",
+        "badge": "Online · todos os meses, 17h",
+        "badgeTone": "blue",
+        "title": "ABN Business Leaders Connect",
+        "description": "Encontro mensal com oradores de vários países sobre pessoas, dinheiro e dados. Próxima edição em Janeiro.",
+        "prices": [
+          {
+            "label": "Estudante / participante",
+            "value": "150 / 250 MT"
+          },
+          {
+            "label": "Empresa · grupo de 10",
+            "value": "350 MT · 200 MT cada"
+          }
+        ],
+        "ctaLabel": "Comprar bilhete",
+        "whatsappMsg": "Olá ABN! Gostaria de adquirir bilhete para o ABN Business Leaders Connect.",
+        "preview": {
+          "heading": "Painel Mensal Internacional",
+          "pill": "17h Online",
+          "rows": [
+            [
+              "ABN Startup 180",
+              "Incubação"
+            ],
+            [
+              "Clube dos Empreendedores",
+              "Networking"
+            ],
+            [
+              "Painel de Líderes",
+              "5 países"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "ind-individual",
+        "badge": "Online ou presencial",
+        "badgeTone": "green",
+        "title": "Mentoria individual com especialista",
+        "description": "Sessões a sós com um especialista da ABN para rever a sua ideia, o plano de negócio ou o pitch antes de falar com um banco ou investidor.",
+        "prices": [
+          {
+            "label": "Por sessão",
+            "value": "Sob consulta"
+          }
+        ],
+        "ctaLabel": "Marcar sessão",
+        "whatsappMsg": "Olá ABN! Gostaria de marcar uma sessão de mentoria individual com especialista."
+      },
+      {
+        "id": "ind-startup180",
+        "badge": "Para quem tem uma startup",
+        "badgeTone": "gold",
+        "title": "ABN Startup 180",
+        "description": "Incubação com mentoria personalizada, plano de negócio, formação digital e acesso a redes de financiamento.",
+        "prices": [
+          {
+            "label": "Candidatura",
+            "value": "Aberta"
+          }
+        ],
+        "ctaLabel": "Candidatar",
+        "whatsappMsg": "Olá ABN! Gostaria de candidatar a minha startup ao programa ABN Startup 180."
+      }
+    ]
+  },
+  "forCompanies": {
+    "eyebrow": "PARA EMPRESAS",
+    "title": "Serviços para empresas, PMEs e instituições",
+    "subtitle": "Começamos com um diagnóstico, fazemos uma proposta à medida e acompanhamos os resultados.",
+    "alsoLabel": "TAMBÉM FAZEMOS",
+    "alsoItems": [
+      "Incubação e aceleração",
+      "Consultoria técnica e científica",
+      "Planos de negócio e estudos",
+      "Legalização de empresas",
+      "Contabilidade e fiscalidade",
+      "Tecnologia, IA e automação",
+      "Captação de financiamento",
+      "Projectos, MEAL e relatórios",
+      "Sustentabilidade e ESG",
+      "Eventos e comunicação"
+    ],
+    "services": [
+      {
+        "id": "cs-1",
+        "featured": true,
+        "badge": "Oferta de entrada",
+        "title": "Criação de site e portfólio",
+        "description": "Grátis nos primeiros 4 meses. Alojamento, domínio, manutenção e SEO básico incluídos.",
+        "previewTitle": "Marca, website e redes sociais",
+        "previewCaption": "Identidade digital pronta para desktop e mobile com SEO básico.",
+        "ctaLabel": "Solicitar"
+      },
+      {
+        "id": "cs-2",
+        "title": "Mentoria estratégica e preparação de pitch",
+        "description": "Sessões com especialistas antes de falar com bancos, clientes grandes ou investidores.",
+        "previewTitle": "Academia & Preparação ABN",
+        "previewCaption": "Diagnóstico financeiro, deck executivo e ensaio de apresentação.",
+        "priceText": "Preço sob consulta",
+        "ctaLabel": "Solicitar"
+      },
+      {
+        "id": "cs-3",
+        "title": "Gestão de redes sociais e marca",
+        "description": "Identidade, gestão das páginas e relatório mensal com métricas.",
+        "previewTitle": "Painéis & Relatórios de Crescimento",
+        "previewCaption": "Calendário editorial, design e indicadores mensais de desempenho.",
+        "priceText": "15.000 MT por mês",
+        "ctaLabel": "Solicitar"
+      },
+      {
+        "id": "cs-4",
+        "title": "Formação para a sua equipa",
+        "description": "Curso de Planeamento Estratégico e Gestão e bilhetes de grupo para o Business Leaders Connect.",
+        "priceRows": [
+          {
+            "label": "Curso · pequena / média / grande",
+            "value": "1.000 / 1.500 / 2.000 MT"
+          },
+          {
+            "label": "Business Leaders Connect · 10 pessoas",
+            "value": "200 MT cada"
+          }
+        ],
+        "ctaLabel": "Inscrever a equipa"
+      },
+      {
+        "id": "cs-5",
+        "title": "Especialista dentro da sua empresa",
+        "description": "Um consultor dedicado por um período, uma equipa por projecto ou sessões pontuais. Gestão, finanças, tecnologia e IA, marketing, jurídico, dados e MEAL, RH e captação de investimento.",
+        "priceText": "Proposta à medida",
+        "ctaLabel": "Pedir especialista"
+      },
+      {
+        "id": "cs-6",
+        "title": "Planos de negócio, estudos e candidaturas",
+        "description": "Estudos de viabilidade e de mercado, planos de negócio, desenho de projectos e candidaturas a fundos e investidores.",
+        "priceText": "Proposta à medida",
+        "ctaLabel": "Pedir proposta"
+      }
+    ]
+  },
+  "opportunities": {
+    "eyebrow": "OPORTUNIDADES",
+    "title": "Candidaturas e programas em aberto",
+    "items": [
+      {
+        "id": "opp-startup180",
+        "badge": "Candidaturas abertas",
+        "title": "ABN Startup 180",
+        "description": "Mentoria personalizada, plano de negócio, formação digital e acesso a redes de financiamento.",
+        "ctaLabel": "Candidatar",
+        "msg": "Olá ABN! Gostaria de candidatar-me ao programa ABN Startup 180."
+      },
+      {
+        "id": "opp-300mz",
+        "badge": "Entrada gratuita · Moçambique",
+        "title": "Clube das 300 Startups Moçambicanas",
+        "description": "Uma rede de startups que se encontram, partilham clientes e crescem juntas.",
+        "ctaLabel": "Entrar no clube",
+        "msg": "Olá ABN! Gostaria de entrar no Clube das 300 Startups Moçambicanas."
+      },
+      {
+        "id": "opp-ao",
+        "badge": "Até Fevereiro 2027 · Angola",
+        "title": "Clube das Startups Angolanas",
+        "description": "Seis meses de programa da ABN com o Angola Startup Hub.",
+        "ctaLabel": "Saber mais",
+        "msg": "Olá ABN! Gostaria de saber mais sobre o Clube das Startups Angolanas."
+      },
+      {
+        "id": "opp-specialist",
+        "badge": "Para profissionais",
+        "title": "Registe-se como especialista",
+        "description": "Consultores em gestão, finanças, tecnologia, direito, marketing e dados podem juntar-se à rede ABN.",
+        "ctaLabel": "Registar",
+        "msg": "Olá ABN! Gostaria de me registar como especialista na rede ABN."
+      }
+    ]
+  },
+  "events": {
+    "eyebrow": "EVENTOS",
+    "title": "Próximos eventos e eventos realizados",
+    "upcomingLabel": "Próximos",
+    "pastLabel": "Realizados",
+    "upcoming": [
+      {
+        "id": "ev-u1",
+        "badge": "20 Dez 2026 · Online",
+        "title": "Arranque da Mentoria Empresarial ABN",
+        "description": "Dados aplicados ao negócio durante dois meses. 1.000 a 1.500 MT.",
+        "ctaLabel": "Reservar vaga",
+        "whatsappMsg": "Olá ABN! Quero reservar vaga no Arranque da Mentoria Empresarial ABN (20 Dez 2026)."
+      },
+      {
+        "id": "ev-u2",
+        "badge": "Sexta e Sábado · Mahotas, Maputo",
+        "title": "Curso de Planeamento Estratégico e Gestão",
+        "description": "Sexta e sábado, 13h às 16h, com certificado. Desde 700 MT.",
+        "ctaLabel": "Reservar vaga",
+        "whatsappMsg": "Olá ABN! Quero reservar vaga no Curso de Planeamento Estratégico e Gestão."
+      },
+      {
+        "id": "ev-u3",
+        "badge": "Jan 2027 · Online, 17h",
+        "title": "4.ª edição do ABN Business Leaders Connect",
+        "description": "Painel com empresários de vários países. Desde 150 MT.",
+        "ctaLabel": "Comprar bilhete",
+        "whatsappMsg": "Olá ABN! Quero comprar bilhete para a 4.ª edição do ABN Business Leaders Connect."
+      },
+      {
+        "id": "ev-u4",
+        "badge": "Anual · Presencial & Online",
+        "title": "Summit ABN",
+        "description": "Encontro anual da rede com foco em investimento.",
+        "ctaLabel": "Quero ser avisado",
+        "outline": true,
+        "whatsappMsg": "Olá ABN! Gostaria de ser avisado sobre as datas do próximo Summit ABN."
+      }
+    ],
+    "past": [
+      {
+        "id": "ev-p1",
+        "badge": "25 Jul 2026 · Lalaua, Nampula",
+        "title": "Graduação Programa Pra Frente — Lalaua",
+        "description": "Cerimónia de graduação em parceria com a ODH para novos empreendedores.",
+        "ctaLabel": "Ver notícia",
+        "href": "#artigos"
+      },
+      {
+        "id": "ev-p2",
+        "badge": "13 Set 2026 · Nacala",
+        "title": "Feira de Exposição de Serviços e Produtos",
+        "description": "Plataforma de negócios em parceria com a AEN e ODH na Praça dos Heróis.",
+        "ctaLabel": "Ver notícia",
+        "href": "#artigos"
+      },
+      {
+        "id": "ev-p3",
+        "badge": "2026 · Nampula",
+        "title": "Graduação Programa Pra Frente — Nampula",
+        "description": "Empoderamento económico de mulheres e raparigas empreendedoras.",
+        "ctaLabel": "Ver notícia",
+        "href": "#artigos"
+      },
+      {
+        "id": "ev-p4",
+        "badge": "2026 · Angola",
+        "title": "Clube das 100 Startups Angolanas",
+        "description": "100 startups inscritas no ecossistema Angola Startup Hub & ABN.",
+        "ctaLabel": "Ver notícia",
+        "outline": true,
+        "href": "#artigos"
+      }
+    ]
+  },
+  "mediaGallery": {
+    "eyebrow": "FOTOS E VÍDEOS",
+    "title": "A ABN em imagens",
+    "ctaLabel": "Ver apresentação ABN",
+    "ctaHref": "#video-institucional",
+    "items": [
+      {
+        "id": "mg-1",
+        "tag": "Na prática · 01",
+        "screenTitle": "Academia ABN · Tabelas dinâmicas",
+        "pill": "Academia ABN · aula online com certificado",
+        "caption": "Academia ABN · aula online com certificado",
+        "fill": "78%"
+      },
+      {
+        "id": "mg-2",
+        "tag": "Na prática · 02",
+        "screenTitle": "Painéis em Power BI · Vendas & MEAL",
+        "pill": "Indicadores, filtros e decisões em tempo real",
+        "caption": "Painéis em Power BI para decisões de venda",
+        "fill": "88%"
+      },
+      {
+        "id": "mg-3",
+        "tag": "Na prática · 03",
+        "screenTitle": "Marca, website e redes sociais",
+        "pill": "Presença digital profissional para PMEs",
+        "caption": "Marca, website e redes sociais",
+        "fill": "92%"
+      }
+    ]
+  },
+  "specialists": {
+    "eyebrow": "ESPECIALISTAS E MENTORES",
+    "title": "Especialistas ao serviço do seu negócio",
+    "subtitle": "Um especialista dedicado, uma equipa por projecto ou uma sessão pontual de mentoria.",
+    "items": [
+      {
+        "id": "s1",
+        "name": "Leonel Sapite",
+        "role": "Director de Programas & Especialista em Empreendedorismo",
+        "department": "Programas, Incubação e Sustentabilidade",
+        "country": "Moçambique",
+        "expertise": [
+          "Empreendedorismo",
+          "Direitos Humanos",
+          "Gestão de Programas",
+          "Incubação"
+        ],
+        "category": "Desenvolvimento",
+        "image": "/especialistas/Leonel Sapite.jpg",
+        "bio": "Especialista em desenvolvimento comunitário, empreendedorismo e fortalecimento institucional, com experiência na capacitação de mais de 10.000 empreendedores."
+      },
+      {
+        "id": "s2",
+        "name": "Afonso Domingos",
+        "role": "Director de Tecnologia & Inovação",
+        "department": "Tecnologia e Inovação",
+        "country": "Moçambique",
+        "expertise": [
+          "Inteligência Artificial",
+          "Automação (RPA)",
+          "Branding",
+          "Startups"
+        ],
+        "category": "Tecnologia",
+        "image": "/especialistas/Afonso Domingos.jpg",
+        "bio": "Especialista em IA, transformação digital e soluções tecnológicas escaláveis para startups e PMEs africanas."
+      },
+      {
+        "id": "s3",
+        "name": "Josina Aurora Nhantumbo",
+        "role": "Especialista em Igualdade de Género & Inclusão Social",
+        "department": "Empoderamento Económico",
+        "country": "Moçambique",
+        "expertise": [
+          "Antropologia",
+          "Inclusão Social",
+          "Empoderamento Feminino",
+          "Consultoria"
+        ],
+        "category": "Inclusão & Impacto",
+        "image": "/especialistas/Josina Aurora Nhantumbo.png",
+        "bio": "Antropóloga com mais de 20 anos de experiência em organismos internacionais, liderança inclusiva e empoderamento económico de mulheres e jovens."
+      },
+      {
+        "id": "s4",
+        "name": "Gabriel Armindo",
+        "role": "Director de MEAL & Análise de Dados",
+        "department": "Monitoria, Avaliação e Aprendizagem",
+        "country": "Moçambique",
+        "expertise": [
+          "Power BI",
+          "Indicadores de Impacto",
+          "Psicologia Comunitária",
+          "MEAL"
+        ],
+        "category": "MEAL & Análise",
+        "image": "/especialistas/Gabriel Armingo.jpg",
+        "bio": "Especialista em Monitoria, Avaliação, Aprendizagem e Prestação de Contas, desenvolvimento de dashboards e avaliação de impacto."
+      },
+      {
+        "id": "s5",
+        "name": "Lizi Cristina Mulambo",
+        "role": "Especialista em Finanças, RH & Compliance",
+        "department": "Administração, Finanças e Recursos Humanos",
+        "country": "Moçambique",
+        "expertise": [
+          "Gestão Financeira",
+          "Compliance",
+          "Recursos Humanos",
+          "Governança"
+        ],
+        "category": "Finanças",
+        "image": "/especialistas/Lizi Cristina Mulambo.jpg",
+        "bio": "Mais de 20 anos de experiência em gestão administrativa, financeira, subvenções e desenvolvimento organizacional."
+      },
+      {
+        "id": "s6",
+        "name": "Nádya Cristina Cosmo",
+        "role": "Directora de Investimentos & Parcerias Estratégicas",
+        "department": "Investimentos e Parcerias",
+        "country": "Moçambique",
+        "expertise": [
+          "Mobilização de Capital",
+          "Parcerias Internacionais",
+          "Negociação"
+        ],
+        "category": "Finanças",
+        "image": "/especialistas/Nádya Cristina Cosmo.png",
+        "bio": "Especialista em desenvolvimento institucional, negociação e construção de alianças estratégicas nacionais e internacionais."
+      }
+    ]
+  },
+  "articles": {
+    "eyebrow": "MAIS RECENTES",
+    "title": "Notícias",
+    "items": [
+      {
+        "id": "art-4",
+        "type": "news",
+        "location": "Nampula · Moçambique",
+        "title": "A ABN celebra mais uma conquista do empreendedorismo feminino em Moçambique!",
+        "date": "2026-12-08",
+        "desc": "A AfroBiz Network (ABN) felicita todas as mulheres e raparigas que concluíram com êxito o Programa Pra Frente, uma iniciativa que fortalece competências empreendedoras, promove a autonomia económica e impulsiona o desenvolvimento sustentável das comunidades.\n\nÉ com enorme satisfação que vemos a realização da Graduação dos Empreendedores, um marco que simboliza dedicação, resiliência e compromisso com a criação de negócios mais fortes e sustentáveis.\n\nComo parceiro desta iniciativa, a ABN reafirma o seu compromisso de continuar a conectar empreendedores a oportunidades, conhecimento, redes de contacto e parcerias estratégicas que acelerem o crescimento dos seus negócios.\n\nParabenizamos igualmente a Direcção Provincial do Género, Criança e Acção Social de Nampula, a ODH e todos os parceiros envolvidos pela implementação de uma iniciativa que transforma vidas e fortalece o ecossistema empreendedor em Moçambique.\n\nO futuro pertence a quem decide dar o próximo passo. Parabéns a todos os graduados!",
+        "img": "/articles/graduacao-pra-frente.jpg"
+      },
+      {
+        "id": "art-5",
+        "type": "news",
+        "location": "Lalaua, Nampula · Moçambique",
+        "title": "Lalaua dá mais um passo rumo ao futuro do empreendedorismo!",
+        "date": "2026-07-25",
+        "desc": "O desenvolvimento sustentável começa quando as pessoas recebem conhecimento, oportunidades e apoio para transformar ideias em negócios e negócios em impacto.\n\nA ABN – AfroBiz Network, em parceria com a ODH – Orientadora dos Direitos Humanos, participou da cerimónia de graduação dos participantes do Programa Prafrente, realizada no dia 25 de julho de 2026, no distrito de Lalaua, província de Nampula.\n\nMais do que uma cerimónia de entrega de certificados, este foi um marco na preparação de uma nova geração de empreendedores, líderes comunitários e agentes de transformação.\n\nNa ABN acreditamos que formar é apenas o primeiro passo. O verdadeiro impacto acontece quando os participantes continuam a receber orientação, mentoria, acesso a redes de negócios, incubação, aceleração e oportunidades para transformar os seus projetos em empreendimentos sustentáveis.\n\nComo empresa dedicada à incubação e aceleração de negócios, a ABN trabalha para ligar talentos, empreendedores, investidores, empresas e mercados, criando um ecossistema capaz de gerar emprego, inovação e crescimento económico em Moçambique e no continente africano.\n\nCada certificado entregue representa uma nova oportunidade para criar empresas, fortalecer negócios existentes e impulsionar o desenvolvimento das comunidades através do empreendedorismo.\n\nAgradecemos à ODH, às autoridades governamentais, líderes comunitários, parceiros e a todos os participantes por fazerem parte desta jornada.\n\nO futuro constrói-se com conhecimento, ação e colaboração. E a ABN continuará a criar pontes entre pessoas, ideias e oportunidades.\n\n🌍 ABN – AfroBiz Network\nConectando mentes, impulsionando negócios e transformando África e o mundo.",
+        "img": "/articles/lalaua-prafrente.jpg"
+      },
+      {
+        "id": "art-6",
+        "type": "news",
+        "location": "Moçambique",
+        "title": "ABN e 5M Holdings reforçam alinhamento para uma parceria estratégica",
+        "date": "2026-12-08",
+        "desc": "A AfroBiz Network (ABN) realizou um encontro de trabalho com a 5M Holdings, com o objectivo de discutir e alinhar os próximos passos para uma possível parceria estratégica entre as duas entidades.\n\nA ABN esteve representada por Culpa Francisco Xavier, enquanto a 5M Holdings esteve representada pela Dra. Nancy Come, Directora da 5M Holdings e Consultora Financeira.\n\nO encontro permitiu partilhar visões, identificar áreas de interesse comum e explorar oportunidades de colaboração capazes de gerar valor para empreendedores, empresas e para o ecossistema de negócios africano.\n\nPara a ABN, construir parcerias estratégicas significa conectar competências, valorizar iniciativas e criar oportunidades concretas para o crescimento sustentável dos negócios em África.\n\nSeguimos a trabalhar para transformar conexões em oportunidades e oportunidades em impacto.\n\nABN — Conectando mentes, impulsionando negócios e transformando África e o Mundo.",
+        "img": "/articles/abn-5m-holdings.jpg"
+      },
+      {
+        "id": "art-7",
+        "type": "news",
+        "location": "Praça dos Heróis · Nacala, Moçambique",
+        "title": "ABN apoia a Feira de Exposição de Serviços e Produtos em Nacala",
+        "date": "2026-09-13",
+        "desc": "A ABN – AfroBiz Network associa-se à Associação dos Empreendedores de Nacala (AEN) e à ODH – Organização dos Direitos Humanos nesta importante iniciativa de promoção do empreendedorismo e valorização dos negócios locais.\n\nData: 13 de Setembro de 2026\nLocal: Praça dos Heróis – Nacala\n\nA Feira de Exposição de Serviços e Produtos pretende criar uma plataforma para que empreendedores, empreendedoras, recém-graduados e outros actores do sector empresarial possam apresentar os seus produtos, serviços, negócios e iniciativas ao público.\n\nMais do que uma feira, será um espaço para:\n• Dar maior visibilidade aos negócios;\n• Apresentar produtos e serviços;\n• Conquistar novos clientes;\n• Criar contactos e parcerias;\n• Promover o empreendedorismo e o desenvolvimento económico local.\n\nA ABN acredita que quando empreendedores se conectam, oportunidades são criadas e negócios podem crescer. Como parceira da iniciativa, a ABN – AfroBiz Network reafirma o seu compromisso com a construção de ecossistemas empreendedores mais conectados, inclusivos e orientados para oportunidades concretas.\n\nEmpreender em Nacala. Crescer em Moçambique. Conectar para transformar.\nA participação é gratuita.",
+        "img": "/articles/feira-nacala.jpg"
+      },
+      {
+        "id": "art-8",
+        "type": "news",
+        "location": "Angola",
+        "title": "Clube das 100 Startups Angolanas alcança 100 inscrições!",
+        "date": "2026-12-08",
+        "desc": "🚀 100 STARTUPS. UMA COMUNIDADE. UM FUTURO A CONSTRUIR! 🇦🇴\n\nO Clube das 100 Startups Angolanas já alcançou 100 inscrições! 🎉\n\nSão ideias, negócios e empreendedores que acreditam no poder da inovação e estão prontos para crescer, conectar-se e transformar o futuro.\n\n🔥 A jornada está apenas a começar!",
+        "img": "/articles/100-startups-angolanas.jpg"
+      },
+      {
+        "id": "art-1",
+        "type": "news",
+        "location": "Moçambique",
+        "title": "Ecossistema ABN fortalece conexão entre startups e universidades",
+        "date": "2026-06-02",
+        "desc": "Os nossos programas de mentoria e embaixadores desempenham um papel fundamental na ligação entre o meio académico e o mercado, inspirando jovens a criar soluções inovadoras para os desafios reais de África.",
+        "img": "/imagens/img01.jpg"
+      },
+      {
+        "id": "art-2",
+        "type": "sucesso",
+        "location": "Moçambique",
+        "title": "Inovação limpa: energia inteligente para impulsionar negócios locais",
+        "date": "2026-08-25",
+        "desc": "Empreendedores apoiados pelo ecossistema estão a desenvolver soluções de eficiência energética e economia circular, levando sustentabilidade e competitividade a pequenas empresas e comunidades rurais.",
+        "img": "/imagens/img02.jpg"
+      },
+      {
+        "id": "art-3",
+        "type": "comunicado",
+        "location": "Geral (5 Países)",
+        "title": "Summit ABN 2026 anunciado oficialmente com foco em investimento",
+        "date": "2026-09-16",
+        "desc": "A AfroBiz Network anunciou as linhas estratégicas para o Summit ABN 2026, reunindo investidores internacionais, delegações dos cinco países de atuação e startups de alto potencial.",
+        "img": "/noticiadefautl.png"
+      }
+    ]
+  },
+  "team": {
+    "eyebrow": "A NOSSA EQUIPA",
+    "title": "Quem dirige a ABN",
+    "items": [
+      {
+        "id": "t0",
+        "name": "Culpa Francisco Xavier Lissamo",
+        "role": "Presidente e Fundador",
+        "department": "Presidência & Conselho de Administração",
+        "expertise": [
+          "Liderança Africana",
+          "Posicionamento Estratégico",
+          "Desenvolvimento de Ecossistemas"
+        ],
+        "image": "/especialistas/Culpa Francisco.jpg"
+      },
+      {
+        "id": "t1",
+        "name": "Leonel Sapite",
+        "role": "Director de Programas",
+        "department": "Direcção de Programas, Incubação e Sustentabilidade",
+        "expertise": [
+          "Desenvolvimento Comunitário",
+          "Empreendedorismo",
+          "Direitos Humanos"
+        ],
+        "image": "/especialistas/Leonel Sapite.jpg"
+      },
+      {
+        "id": "t2",
+        "name": "Josina Aurora Nhantumbo",
+        "role": "Directora Adjunta de Programas",
+        "department": "Direcção de Programas, Incubação e Sustentabilidade",
+        "expertise": [
+          "Igualdade de Género",
+          "Inclusão Social",
+          "Empoderamento Económico"
+        ],
+        "image": "/especialistas/Josina Aurora Nhantumbo.png"
+      },
+      {
+        "id": "t3",
+        "name": "Contardo Muarramuassa",
+        "role": "Director Adjunto de Programas",
+        "department": "Direcção de Programas, Incubação e Sustentabilidade",
+        "expertise": [
+          "Desenvolvimento Comunitário",
+          "Planeamento Territorial",
+          "Governança Local"
+        ],
+        "image": "/Perfil05.jpg"
+      },
+      {
+        "id": "t4",
+        "name": "Afonso Domingos",
+        "role": "Director de Tecnologia e Inovação",
+        "department": "Direcção de Tecnologia e Inovação",
+        "expertise": [
+          "Inteligência Artificial",
+          "Transformação Digital",
+          "Branding"
+        ],
+        "image": "/especialistas/Afonso Domingos.jpg"
+      },
+      {
+        "id": "t5",
+        "name": "Lizi Cristina Mulambo",
+        "role": "Directora de Administração, Finanças e RH",
+        "department": "Direcção de Administração, Finanças e RH",
+        "expertise": [
+          "Gestão Financeira",
+          "Recursos Humanos",
+          "Compliance"
+        ],
+        "image": "/especialistas/Lizi Cristina Mulambo.jpg"
+      },
+      {
+        "id": "t6",
+        "name": "Nádya Cristina Domingos Cosmo",
+        "role": "Directora de Investimentos e Parcerias",
+        "department": "Direcção de Investimentos e Parcerias",
+        "expertise": [
+          "Mobilização de Investimentos",
+          "Parcerias Estratégicas"
+        ],
+        "image": "/especialistas/Nádya Cristina Cosmo.png"
+      },
+      {
+        "id": "t7",
+        "name": "Gabriel Armindo",
+        "role": "Director de MEAL",
+        "department": "Direcção de Monitoria, Avaliação e Aprendizagem",
+        "expertise": [
+          "MEAL",
+          "Monitoria e Avaliação",
+          "Power BI"
+        ],
+        "image": "/especialistas/Gabriel Armingo.jpg"
+      }
+    ]
+  },
+  "newMarkets": {
+    "eyebrow": "NOVOS MERCADOS",
+    "title": "Venda noutros países com quem já lá está",
+    "subtitle": "A ABN liga empreendedores africanos e afrodescendentes a clientes, parceiros e investidores fora do seu país. Temos representantes em cinco países e o Business Leaders Connect já juntou participantes de Moçambique, Angola, Cabo Verde, Guiné-Bissau, São Tomé e Príncipe e Brasil.",
+    "ctaLabel": "Quero vender noutro país",
+    "whatsappMsg": "Olá ABN! Tenho interesse em expandir o meu negócio e vender noutros países através da rede ABN.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Estudo e entrada no mercado",
+        "desc": "Estudamos o país, os clientes e as regras antes de entrar, e ajudamos a legalizar a operação."
+      },
+      {
+        "num": "02",
+        "title": "Missões, feiras e B2B",
+        "desc": "Missões empresariais, intercâmbio e encontros com compradores e parceiros locais."
+      },
+      {
+        "num": "03",
+        "title": "Representante no terreno",
+        "desc": "Um representante nacional da ABN abre contactos e acompanha o seu negócio em cada país."
+      },
+      {
+        "num": "04",
+        "title": "Investidores internacionais",
+        "desc": "Preparação para investimento e ligação a capital e financiadores de fora."
+      }
+    ]
+  },
+  "representations": {
+    "eyebrow": "REPRESENTAÇÕES NACIONAIS",
+    "title": "Presentes em cinco países",
+    "items": [
+      {
+        "country": "Moçambique · sede",
+        "flagCode": "mz",
+        "role": "Sede Internacional",
+        "city": "Maputo",
+        "focus": "Coordenação global, incubação, programas executivos e parcerias institucionais.",
+        "email": "info@abnafrobiznetwork.com"
+      },
+      {
+        "country": "Angola",
+        "flagCode": "ao",
+        "role": "Representação Nacional",
+        "city": "Luanda",
+        "representative": "Faustino Dumbo",
+        "focus": "Aceleração tecnológica, ligação a investidores e redes de negócio.",
+        "email": "angola@abnafrobiznetwork.com"
+      },
+      {
+        "country": "Guiné-Bissau",
+        "flagCode": "gw",
+        "role": "Representação Nacional",
+        "city": "Bissau",
+        "representative": "Adulai Baldé",
+        "focus": "Incubação jovem, liderança e negócios de impacto verde.",
+        "email": "guinebissau@abnafrobiznetwork.com"
+      },
+      {
+        "country": "São Tomé e Príncipe",
+        "flagCode": "st",
+        "role": "Representação Nacional",
+        "city": "São Tomé",
+        "representative": "Cácia Managem",
+        "focus": "Formação de PME, turismo sustentável e economia azul.",
+        "email": "saotome@abnafrobiznetwork.com"
+      },
+      {
+        "country": "Cabo Verde",
+        "flagCode": "cv",
+        "role": "Representação Nacional",
+        "city": "Praia",
+        "representative": "Ana Leal",
+        "focus": "Inovação digital, empreendedores da diáspora e corredores de mercado.",
+        "email": "caboverde@abnafrobiznetwork.com"
+      }
+    ]
+  },
+  "partners": {
+    "eyebrow": "PARCEIROS",
+    "title": "Quem já trabalhou connosco",
+    "subtitle": "Bancos, organizações e redes de quatro países que se juntaram aos programas e eventos da ABN em 2026.",
+    "ctaHeading": "A sua organização quer chegar a empreendedores em cinco países?",
+    "ctaSubheading": "Patrocine um evento, co-organize um programa ou leve os seus produtos à rede ABN.",
+    "ctaBtnLabel": "Tornar-se Parceiro",
+    "ctaWhatsappMsg": "Olá ABN! A nossa organização gostaria de explorar uma parceria estratégica com a AfroBiz Network.",
+    "items": [
+      {
+        "name": "Moza Banco",
+        "logo": "",
+        "category": "Moçambique",
+        "description": "Moçambique · parceiro do ABN Business Leaders Connect"
+      },
+      {
+        "name": "Angola Startup Hub",
+        "logo": "",
+        "category": "Angola",
+        "description": "Angola · Clube das Startups Angolanas, programa conjunto com a ABN"
+      },
+      {
+        "name": "JEPME UEMOA",
+        "logo": "",
+        "category": "Guiné-Bissau",
+        "description": "Guiné-Bissau · jovens empreendedores das pequenas e médias empresas"
+      },
+      {
+        "name": "ODH",
+        "logo": "",
+        "category": "Direitos Humanos",
+        "description": "Parceiro do ABN Business Leaders Connect e Programa Pra Frente"
+      },
+      {
+        "name": "Rede da Juventude da CPLP para os Direitos Humanos",
+        "logo": "",
+        "category": "CPLP",
+        "description": "Espaço lusófono · parceiro do ABN Business Leaders Connect"
+      },
+      {
+        "name": "AUMEE e StrongWoman",
+        "logo": "",
+        "category": "Liderança Feminina",
+        "description": "Mulheres de Ouro, academia de liderança e empreendedorismo feminino"
+      }
+    ]
+  },
+  "stats": {
+    "eyebrow": "IMPACTO",
+    "title": "Resultados da ABN",
+    "items": [
+      {
+        "value": "+10.000",
+        "labelPt": "empreendedores formados",
+        "labelEn": "entrepreneurs trained",
+        "labelFr": "entrepreneurs formés",
+        "iconKey": "users"
+      },
+      {
+        "value": "800",
+        "labelPt": "empreendedores graduados",
+        "labelEn": "graduated entrepreneurs",
+        "labelFr": "entrepreneurs diplômés",
+        "iconKey": "business"
+      },
+      {
+        "value": "100",
+        "labelPt": "startups apoiadas",
+        "labelEn": "startups supported",
+        "labelFr": "startups accompagnées",
+        "iconKey": "growth"
+      },
+      {
+        "value": "5",
+        "labelPt": "países com presença",
+        "labelEn": "countries with presence",
+        "labelFr": "pays avec présence",
+        "iconKey": "globe"
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "TESTEMUNHOS",
+    "title": "O que dizem os participantes e clientes",
+    "subtitle": "Histórias reais de empreendedores e graduados que passaram pelos programas da ABN.",
+    "leaveBtnLabel": "Já participou? Deixe o seu testemunho",
+    "leaveWhatsappMsg": "Olá ABN! Gostaria de partilhar o meu testemunho sobre a minha participação na AfroBiz Network.",
+    "items": [
+      {
+        "id": "pv-1",
+        "name": "Rosa Magure",
+        "location": "Beira, Sofala · Moçambique",
+        "role": "Estudante de Licenciatura em Gestão Ambiental e Desenvolvimento Comunitário · Chefe do Departamento Académico da AUSP – Sofala",
+        "image": "/participantes/rosa-magure.jpg",
+        "imagePosition": "center 20%",
+        "paragraphs": [
+          "Olá a todas! É um prazer fazer parte desta comunidade.",
+          "O meu nome é Rosa Magure. Participo a partir da cidade da Beira, província de Sofala- Moçambique. Atualmente sou estudante de Licenciatura em Gestão Ambiental e Desenvolvimento Comunitário e Chefe do Departamento Académico da African Union Students Platform (AUSP) – Sofala. Neste momento, estou a desenvolver um projeto de negócio e encontro-me em busca de financiamento para a sua implementação. As minhas expectativas para este curso são adquirir conhecimentos práticos, fortalecer as minhas competências empreendedoras, aprender sobre gestão de negócios, criar parcerias e conhecer estratégias que me ajudem a transformar este projeto num empreendimento sustentável.",
+          "Desejo sucesso e uma excelente aprendizagem para todas nós!"
+        ]
+      },
+      {
+        "id": "pv-2",
+        "name": "Letícia Zingai Quembo Nhandiro",
+        "location": "Pemba, Cabo Delgado · Moçambique",
+        "role": "Estudante universitária e empreendedora",
+        "image": "/participantes/leticia-nhandiro.jpg",
+        "imagePosition": "center 32%",
+        "paragraphs": [
+          "Saudações!",
+          "Letícia Zingai Quembo Nhandiro é meu nome; Sou Moçambicana residente na província de Cabo Delgado concretamente na cidade de Pemba;",
+          "Estudante universitária, com pequenos negócios porém com grandes expectativas certa de que haverá mudanças significativas ao longo da formação."
+        ]
+      },
+      {
+        "id": "pv-3",
+        "name": "Ester Laura Gomes Nunda",
+        "location": "Luanda · Angola",
+        "role": "Palestrante e Professora de Oratória · Desenvolvimento Profissional · Estudante de Gestão Empresarial (IMEL)",
+        "image": "/participantes/ester-nunda.jpg",
+        "imagePosition": "center 18%",
+        "paragraphs": [
+          "Saudações de acordo com o horário.",
+          "Meu nome é Ester Laura Gomes Nunda. Morada: Luanda, Angola. Área de atuação: Desenvolvimento Profissional.",
+          "Palestrante e Professora de Oratória. Estudante do Instituto Médio de Economia de Luanda - IMEL, 12ª classe, Curso de Gestão Empresarial."
+        ]
+      },
+      {
+        "id": "pv-4",
+        "name": "Bélcia Da Fiana Jaime Nhantumbo",
+        "location": "Quelimane · Moçambique",
+        "role": "Bióloga Marinha · Mestranda em Pescarias Sustentáveis · Fundadora da GreenLoop",
+        "image": "/participantes/belcia-nhantumbo.jpg",
+        "imagePosition": "center 45%",
+        "paragraphs": [
+          "Cordiais saudações Prezados.",
+          "É um prazer enorme poder fazer parte deste grupo, e endereço os meus agradecimentos pela oportunidade.",
+          "Respondo pelo nome de Bélcia Da Fiana Jaime Nhantumbo, natural de Moçambique, me encontro agora na cidade de Quelimane. Sou Bióloga Marinha, estudante de mestrado em Pescarias Sustentáveis, e fundadora da empresa GreenLoop, que actua principalmente na área de produção cíclica de frangos de corte, galinhas poedeiras para a produção de ovos, peixe tilápia do Nilo, e hortas de primeira necessidade."
+        ]
+      },
+      {
+        "id": "pv-5",
+        "name": "Cristina Dias Lohenda",
+        "location": "Angola",
+        "role": "Estudante universitária · Professora · Empreendedora em formação",
+        "image": "/participantes/cristina-lohenda.jpg",
+        "imagePosition": "center 15%",
+        "paragraphs": [
+          "Localização: Angola. Sou estudante universitário. Sou professora. E pretendo iniciar um negócio!",
+          "A expectativa para este curso é poder aprender mais sobre empreendimentos, vendas, marketing e muito mais."
+        ]
+      },
+      {
+        "id": "pv-6",
+        "name": "Polyana Polana",
+        "location": "Cidade de Maputo · Moçambique",
+        "role": "Gestora de Projectos em Energias Renováveis · Fundadora (Plataforma Integrada de Gestão)",
+        "image": "/participantes/polyana-polana.jpg",
+        "imagePosition": "center 25%",
+        "paragraphs": [
+          "Cumprimentos a todos.",
+          "Sou Polyana Polana, Moçambicana residente na Cidade de Maputo e trabalho como Gestora de Projectos na indústria de Energias Renováveis.",
+          "Estou agora a criar um negócio para implementação de uma plataforma integrada de gestão de empresas em empresas nos diversos ramos em Moçambique mas com foco no mercado Europeu onde vi que existe uma necessidade da experiência que adquiri nessa plataforma.",
+          "Estou aqui porque pretendo conhecer a linguagem e o ambiente do empreendedorismo, como se faz marketing e vendas (nunca trabalhei orientada a clientes externos à organização) e como fazer a manutenção do negócio para posterior escalabilidade. Muito obrigada."
+        ]
+      },
+      {
+        "id": "pv-7",
+        "name": "Rosa Nguvulo da Silva",
+        "location": "Setúbal · Portugal (Angolana)",
+        "role": "Estudante na área de Ciências e Tecnologia · Futura empreendedora",
+        "image": "/participantes/rosa-da-silva.jpg",
+        "imagePosition": "center 25%",
+        "paragraphs": [
+          "Tenho 17 anos. Sou Angolana residente em Portugal, propriamente em Setúbal.",
+          "Sou estudante, estou a me formar na área de ciências e tecnologia. Tenho objetivo de me tornar uma empreendedora, com este curso tenho como objetivo desenvolver habilidades."
+        ]
+      },
+      {
+        "id": "pv-8",
+        "name": "Nsimba Simão",
+        "location": "Angola",
+        "role": "Assistente de Vendas · Empreendedora",
+        "image": "/participantes/nsimba-simao.jpg",
+        "imagePosition": "center 30%",
+        "paragraphs": [
+          "Saudações, caríssimos.",
+          "Sou Assistente de Vendas e empreendedora, residente em Angola.",
+          "Estou disponível para adquirir conhecimento e me tornar cada vez melhor como profissional. Obrigada ☺️"
+        ]
+      },
+      {
+        "id": "pv-9",
+        "name": "Isabel Assane Assuate",
+        "location": "Angoche · Moçambique",
+        "role": "Empreendedora",
+        "image": "/participantes/isabel-assuate.jpg",
+        "imagePosition": "center 12%",
+        "paragraphs": [
+          "Cordiais saudações,",
+          "Respondo pelo nome de Isabel Assane Assuate de 30 anos de idade; residente em Moçambique, concretamente no distrito de Angoche, já tive experiência como empreendedora.",
+          "Me inscrevo no curso para adquirir mais conhecimento e desenvolver habilidades para pôr em prática no meu dia-a-dia."
+        ]
+      },
+      {
+        "id": "pv-10",
+        "name": "Lívia Maundera",
+        "location": "Beira, Macurungo · Moçambique",
+        "role": "Empreendedora em formação",
+        "image": "/participantes/livia-maundera.jpg",
+        "imagePosition": "center 25%",
+        "paragraphs": [
+          "Bom dia.",
+          "Me chamo Lívia Maundera de 22 anos, residente em Moçambique, concretamente na cidade da Beira, bairro do Macurungo, tenho trabalhado com meus pais mas pretendo abrir meu próprio negócio.",
+          "Me inscrevo no curso para aprimorar minhas habilidades na área de empreendedorismo."
+        ]
+      },
+      {
+        "id": "pv-11",
+        "name": "Yasmeen Chabane",
+        "role": "Activista social · Empreendedora (Produção de Salgados)",
+        "image": "/participantes/yasmeen-chabane.jpg",
+        "imagePosition": "center 24%",
+        "paragraphs": [
+          "Saudações.",
+          "Chamo-me Yasmeen Chabane. Activista social.",
+          "Faço salgados, e tenho objectivo de me tornar uma grande empreendedora. Me inscrevi para obter mais conhecimento e aprender o quanto eu puder."
+        ]
+      },
+      {
+        "id": "pv-12",
+        "name": "Arnalda Chamusse",
+        "location": "Cidade de Maputo · Moçambique",
+        "role": "Estudante universitária · Empreendedora (Artesanato)",
+        "image": "/participantes/arnalda-chamusse.jpg",
+        "imagePosition": "center 10%",
+        "paragraphs": [
+          "Bom dia a todos.",
+          "O meu nome é Arnalda Chamusse. Sou estudante universitária e resido em Moçambique concretamente na Cidade de Maputo e, atualmente, também atuo na área do artesanato, onde desenvolvo e comercializo produtos feitos à mão.",
+          "As minhas expectativas em relação a este curso são adquirir conhecimentos e competências que me ajudem a alavancar o meu negócio, aprendendo a gerir de forma mais eficiente os recursos e os meios que tenho disponíveis. Espero que este curso me permita melhorar a organização do meu empreendimento, atrair mais clientes e contribuir para o crescimento sustentável do meu negócio.",
+          "Agradeço a oportunidade de fazer parte desta formação e estou motivada para aprender e colocar em prática tudo o que for ensinado."
+        ]
+      },
+      {
+        "id": "pv-13",
+        "name": "Adama Baldé",
+        "location": "Guiné-Bissau",
+        "role": "Desenvolvimento Comunitário · Formadora em Empreendedorismo & Educação Financeira · Empreendedora",
+        "image": "/participantes/adama-balde.jpg",
+        "imagePosition": "center 24%",
+        "paragraphs": [
+          "Olá a todas e todos!",
+          "Sou Adama Baldé, da Guiné-Bissau. Trabalho na área de desenvolvimento comunitário, com experiência no empoderamento económico das mulheres, gestão de grupos de poupança e crédito, atribuição de subvenções para pequenos negócios e formação em empreendedorismo, gestão de negócios e educação financeira.",
+          "Recentemente, iniciei também o meu próprio negócio, pois acredito que empreender é uma forma de transformar vidas e criar oportunidades.",
+          "É um prazer fazer parte deste grupo. Espero aprender com as vossas experiências, partilhar conhecimentos e construir boas parcerias."
+        ]
+      },
+      {
+        "id": "pv-14",
+        "name": "Claudina Mambamba Cafeté",
+        "location": "Guiné-Bissau",
+        "role": "Fundadora da ConectaSaúde · Soluções Digitais para a Saúde",
+        "image": "/participantes/claudina-cafete.jpg",
+        "imagePosition": "center 30%",
+        "paragraphs": [
+          "Oi! Que energia boa ver tantas mulheres unidas para empreender e transformar.",
+          "Eu sou a Claudina Mambamba Cafeté, falo da Guiné-Bissau e sou a mente por trás do ConectaSaúde. O meu negócio nasceu do desejo de otimizar a gestão de dados na saúde, trazendo soluções digitais para quem está na linha de frente do atendimento.",
+          "Decidi fazer este curso para aprender a gerir o projeto de forma ainda mais sustentável e, claro, para construir uma rede de apoio forte com vocês. Afinal, quando uma mulher avança, ela puxa as outras!",
+          "Desejo muito sucesso para cada uma de nós nesta caminhada. Vamos nos conectar?"
+        ]
+      },
+      {
+        "id": "pv-15",
+        "name": "Maimuna Djalo",
+        "location": "Guiné-Bissau",
+        "role": "Ex-bancária · Empreendedora (Vendas e Distribuição de Produtos Locais)",
+        "image": "/participantes/maimuna-djalo.jpg",
+        "imagePosition": "center 22%",
+        "paragraphs": [
+          "Saudações.",
+          "O meu nome é Maimuna Djalo, da Guiné-Bissau. Ex-bancária que trocou a segurança das grandes instituições pela paixão de empreender.",
+          "Tenho uma empresa de vendas e distribuição dos produtos produzidos e transformados localmente, em parceria com diferentes agro-processadores."
+        ]
+      },
+      {
+        "id": "pv-16",
+        "name": "Ucaia Assane",
+        "location": "Moçambique",
+        "role": "Optometrista · Empreendedora (Óptica & Confeitaria)",
+        "image": "/participantes/ucaia-assane.jpg",
+        "imagePosition": "center 30%",
+        "paragraphs": [
+          "Olá rede, respondo pelo nome de Ucaia Assane, Moçambicana, Optometrista e trabalho numa óptica exercendo a minha função que é atender pacientes com problemas de visão.",
+          "Sou empreendedora há bastante tempo, porém tratava-se apenas de empreender para sobreviver. Sonho em ter minha própria empresa no ramo da óptica, e sou apaixonada em confeitaria.",
+          "Espero adquirir as ferramentas necessárias para alavancar os meus passos na área na qual penso em empreender."
+        ]
+      },
+      {
+        "id": "pv-17",
+        "name": "Rosa da Aliança Benedito dos Santos",
+        "location": "Manica · Moçambique",
+        "role": "Jovem empreendedora · Empresa Agrícola (Sementes, Assistência Técnica & Sustentabilidade)",
+        "image": "/participantes/rosa-santos.jpg",
+        "imagePosition": "center 25%",
+        "paragraphs": [
+          "Saudações a todas mulheres visionárias.",
+          "Eu chamo-me Rosa da Aliança Benedito dos Santos, sou de Moçambique, província de Manica.",
+          "Sou uma jovem empreendedora, com uma pequena empresa já registada. É uma empresa Agrícola, em venda de sementes de qualidade, comercialização, assistência técnica agrícola e facilitação ao mercado; sou amiga do meio ambiente, por isso apoio as práticas agrícolas sustentáveis.",
+          "Espero criar conexões, parcerias a longo prazo e aprender de cada uma de vocês. Acredito que com este curso irei aprender mais sobre como gerir uma empresa, afinal o aprendizado deve ser contínuo. Estou ansiosa para o início das aulas. Muito obrigada."
+        ]
+      },
+      {
+        "id": "pv-18",
+        "name": "Anália Valdimar Cutana",
+        "location": "Maputo · Moçambique",
+        "role": "Técnica de Recursos Humanos · Licencianda em Relações Públicas",
+        "image": "/participantes/analia-cutana.jpg",
+        "imagePosition": "center 30%",
+        "paragraphs": [
+          "Boa noite, meu nome é Anália Valdimar Cutana, vivo em Moçambique / Maputo, sou Técnica de Recursos Humanos e Licencianda em Relações Públicas (2º ano), actualmente sem negócio.",
+          "Minha expectativa é ter conhecimento de como fazer um bom marketing, saber lidar com negócios grandes/empresas grandes e ter a capacidade de desenvolvimento e fazer crescer mulheres empreendedoras."
+        ]
+      },
+      {
+        "id": "pv-19",
+        "name": "N'damese Na Cia",
+        "location": "Guiné-Bissau",
+        "role": "Empreendedora em formação · Estruturação de Projetos",
+        "image": "/participantes/ndamese-na-cia.jpg",
+        "imagePosition": "center 22%",
+        "paragraphs": [
+          "Olá pessoal, sou N'damese Na Cia.",
+          "Sou de Guiné-Bissau e estou aqui para aprender, crescer e trocar ideias com vocês.",
+          "Meu objectivo nesse curso é aprender a estruturar melhor meus projetos e transformar meu propósito em negócio."
+        ]
+      },
+      {
+        "id": "pv-20",
+        "name": "Suraia Estevão Nanema",
+        "location": "Guiné-Bissau",
+        "role": "Empreendedora em formação",
+        "image": "/participantes/suraia-nanema.jpg",
+        "imagePosition": "center 24%",
+        "paragraphs": [
+          "Oi família, sou Suraia Estevão Nanema. Vivo em Guiné-Bissau.",
+          "Entrei nesse curso porque acredito que empreender é ajustar e melhorar. Tou aqui para aprender com vocês e partilhar minhas ideias."
+        ]
+      },
+      {
+        "id": "pv-21",
+        "name": "Mariana da Amina Abel (Rihana)",
+        "location": "Nampula · Moçambique",
+        "role": "Promotora de Produtos · Empreendedora",
+        "image": "/participantes/mariana-abel.jpg",
+        "imagePosition": "center 28%",
+        "paragraphs": [
+          "Boa noite! Chamo-me Mariana da Amina Abel, e sou conhecida como Rihana. Sou natural de Nampula e cresci em Nampula.",
+          "Tenho experiência de promover produtos e já trabalhei com 3 empresas; faço negócio com a minha mãe, e estou interessada nesse curso para ter mais capacidade para alcançar os meus objetivos."
+        ]
+      },
+      {
+        "id": "pv-22",
+        "name": "Olga Elizeth Tomás Manuel",
+        "role": "Formada em Gestão de Empresas · Empreendedora na área da Moda",
+        "image": "/participantes/olga-manuel.jpg",
+        "imagePosition": "center 15%",
+        "paragraphs": [
+          "Saudações.",
+          "Eu sou a Olga Elizeth Tomás Manuel, formada em Gestão de Empresas. Sou empreendedora na área da moda.",
+          "Ajudo mulheres a resgatarem a sua auto estima por meio das peças 👗🥻 feitas por mim. 🪡"
+        ]
+      }
+    ]
+  },
+  "womenCourse": {
+    "eyebrow": "Mulheres que Empreendem",
+    "title": "Curso para Mulheres que Empreendem",
+    "subtitle": "Cartões com mensagens de mulheres interessadas e participantes do programa Mulheres que Empreendem.",
+    "items": [
+      {
+        "id": "wc-1",
+        "name": "Maimuna Djalo",
+        "country": "Guiné-Bissau",
+        "image": "/mulheres-empreendem/maimuna-djalo.jpg"
+      },
+      {
+        "id": "wc-2",
+        "name": "Claudina Mambamba Cafeté",
+        "country": "Guiné-Bissau",
+        "image": "/mulheres-empreendem/claudina-cafete.jpg"
+      },
+      {
+        "id": "wc-3",
+        "name": "Adama Baldé",
+        "country": "Guiné-Bissau",
+        "image": "/mulheres-empreendem/adama-balde.jpg"
+      },
+      {
+        "id": "wc-4",
+        "name": "Rosa Nguvulo da Silva",
+        "country": "Portugal (Angola)",
+        "image": "/mulheres-empreendem/rosa-da-silva.jpg"
+      },
+      {
+        "id": "wc-5",
+        "name": "Nsimba Simão",
+        "country": "Angola",
+        "image": "/mulheres-empreendem/nsimba-simao.jpg"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "PERGUNTAS FREQUENTES",
+    "title": "Antes de se inscrever",
+    "items": [
+      {
+        "question": "Os cursos e a mentoria dão certificado?",
+        "answer": "Sim. Todos os participantes que concluem os programas de formação, mentorias empresariais ou bootcamps da ABN recebem um certificado oficial reconhecido pela AfroBiz Network e parceiros."
+      },
+      {
+        "question": "Posso participar se não estiver em Moçambique?",
+        "answer": "Sim. A maioria dos nossos cursos, mentorias e eventos do Business Leaders Connect decorrem em formato online ou híbrido, com participação activa de Angola, Guiné-Bissau, São Tomé e Príncipe, Cabo Verde, Brasil e diáspora."
+      },
+      {
+        "question": "Há preço para estudantes?",
+        "answer": "Sim. A ABN pratica tarifas diferenciadas para estudantes e jovens empreendedores em programas seleccionados (como a Mentoria Empresarial ABN com taxa reduzida para estudantes), além de bolsas parciais e integrais."
+      },
+      {
+        "question": "Como pago a inscrição?",
+        "answer": "O pagamento pode ser efectuado via M-Pesa, e-Mola, transferência bancária em Moçambique ou transferência internacional / Western Union para outros países. Após o envio do pedido pelo WhatsApp ou formulário, a equipa partilha as referências oficiais."
+      },
+      {
+        "question": "A ABN é uma empresa registada?",
+        "answer": "Sim. A Afrobiz Network ABN, SU, Lda é uma empresa legalmente registada em Maputo, Moçambique (NUEL 105074664 · NUIT 402200456), com sede internacional no Edifício das Bombas da Galp, na Mahotas."
+      }
+    ]
+  },
+  "socialBand": {
+    "eyebrow": "REDES SOCIAIS",
+    "title": "Siga a ABN e saiba primeiro dos próximos eventos",
+    "items": [
+      {
+        "id": "facebook",
+        "name": "Facebook",
+        "handle": "Afrobiz Network",
+        "href": "https://www.facebook.com/profile.php?id=61574066674222"
+      },
+      {
+        "id": "instagram",
+        "name": "Instagram",
+        "handle": "@abnafrobiznetwork",
+        "href": "https://www.instagram.com/abnafrobiznetwork?igsh=dTlvYndmcXA4NmVh"
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "handle": "ABN Afrobiz Network",
+        "href": "https://www.linkedin.com/in/abn-afrobiz-network-43967a367"
+      },
+      {
+        "id": "youtube",
+        "name": "YouTube",
+        "handle": "Afrobiz Network",
+        "href": "https://youtu.be/BI1wkCFnuGY?si=zVbCkRWbCBYApRTh"
+      },
+      {
+        "id": "whatsapp",
+        "name": "WhatsApp",
+        "handle": "+258 84 577 3974",
+        "href": "https://wa.me/258845773974"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "FALE CONNOSCO",
+    "title": "Vamos fazer o seu negócio crescer.",
+    "addressNote": "Sede internacional em Maputo, no edifício das bombas da Galp, na Mahotas.",
+    "subjectOptions": [
+      "Inscrição num curso ou evento",
+      "Mentoria / Consultoria",
+      "Parceria / Patrocínio",
+      "Expansão para Novos Mercados",
+      "Outro Assunto"
+    ]
+  },
+  "footer": {
+    "copyrightText": "© 2026 ABN AfroBiz Network - Maputo, Moçambique"
+  }
+}

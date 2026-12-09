@@ -1,22 +1,25 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { STATIC_REPRESENTATIONS } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 import styles from './Representations.module.css';
 
 export default function Representations() {
+  const { content } = useSiteContent();
+  const { representations } = content;
+
   return (
     <section id="representacoes" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.eyebrow}>REPRESENTAÇÕES NACIONAIS</span>
-          <h2 className={styles.title}>Presentes em cinco países</h2>
+          <span className={styles.eyebrow}>{representations.eyebrow}</span>
+          <h2 className={styles.title}>{representations.title}</h2>
         </div>
 
         <div className={styles.grid}>
-          {STATIC_REPRESENTATIONS.map((rep, idx) => (
+          {representations.items.map((rep, idx) => (
             <motion.div
-              key={rep.flagCode}
+              key={`${rep.flagCode}-${idx}`}
               className={styles.card}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}

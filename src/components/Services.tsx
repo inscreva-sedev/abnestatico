@@ -2,96 +2,13 @@
 
 import { useState } from 'react';
 import styles from './Services.module.css';
-import { STATIC_CONFIG } from '@/data/staticData';
-
-interface CompanyService {
-  id: string;
-  title: string;
-  description: string;
-  featured?: boolean;
-  badge?: string;
-  previewTitle?: string;
-  previewCaption?: string;
-  priceText?: string;
-  priceRows?: { label: string; value: string }[];
-  ctaLabel: string;
-}
-
-const COMPANY_SERVICES: CompanyService[] = [
-  {
-    id: 'cs-1',
-    featured: true,
-    badge: 'Oferta de entrada',
-    title: 'Criação de site e portfólio',
-    description:
-      'Grátis nos primeiros 4 meses. Alojamento, domínio, manutenção e SEO básico incluídos.',
-    previewTitle: 'Marca, website e redes sociais',
-    previewCaption: 'Identidade digital pronta para desktop e mobile com SEO básico.',
-    ctaLabel: 'Solicitar',
-  },
-  {
-    id: 'cs-2',
-    title: 'Mentoria estratégica e preparação de pitch',
-    description:
-      'Sessões com especialistas antes de falar com bancos, clientes grandes ou investidores.',
-    previewTitle: 'Academia & Preparação ABN',
-    previewCaption: 'Diagnóstico financeiro, deck executivo e ensaio de apresentação.',
-    priceText: 'Preço sob consulta',
-    ctaLabel: 'Solicitar',
-  },
-  {
-    id: 'cs-3',
-    title: 'Gestão de redes sociais e marca',
-    description: 'Identidade, gestão das páginas e relatório mensal com métricas.',
-    previewTitle: 'Painéis & Relatórios de Crescimento',
-    previewCaption: 'Calendário editorial, design e indicadores mensais de desempenho.',
-    priceText: '15.000 MT por mês',
-    ctaLabel: 'Solicitar',
-  },
-  {
-    id: 'cs-4',
-    title: 'Formação para a sua equipa',
-    description:
-      'Curso de Planeamento Estratégico e Gestão e bilhetes de grupo para o Business Leaders Connect.',
-    priceRows: [
-      { label: 'Curso · pequena / média / grande', value: '1.000 / 1.500 / 2.000 MT' },
-      { label: 'Business Leaders Connect · 10 pessoas', value: '200 MT cada' },
-    ],
-    ctaLabel: 'Inscrever a equipa',
-  },
-  {
-    id: 'cs-5',
-    title: 'Especialista dentro da sua empresa',
-    description:
-      'Um consultor dedicado por um período, uma equipa por projecto ou sessões pontuais. Gestão, finanças, tecnologia e IA, marketing, jurídico, dados e MEAL, RH e captação de investimento.',
-    priceText: 'Proposta à medida',
-    ctaLabel: 'Pedir especialista',
-  },
-  {
-    id: 'cs-6',
-    title: 'Planos de negócio, estudos e candidaturas',
-    description:
-      'Estudos de viabilidade e de mercado, planos de negócio, desenho de projectos e candidaturas a fundos e investidores.',
-    priceText: 'Proposta à medida',
-    ctaLabel: 'Pedir proposta',
-  },
-];
-
-const ALSO_DO = [
-  'Incubação e aceleração',
-  'Consultoria técnica e científica',
-  'Planos de negócio e estudos',
-  'Legalização de empresas',
-  'Contabilidade e fiscalidade',
-  'Tecnologia, IA e automação',
-  'Captação de financiamento',
-  'Projectos, MEAL e relatórios',
-  'Sustentabilidade e ESG',
-  'Eventos e comunicação',
-];
+import { useSiteContent } from '@/lib/ContentContext';
+import type { CompanyServiceItem } from '@/types/siteContent';
 
 export default function Services() {
-  const [selectedService, setSelectedService] = useState<CompanyService | null>(null);
+  const { content } = useSiteContent();
+  const { forCompanies, config } = content;
+  const [selectedService, setSelectedService] = useState<CompanyServiceItem | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -105,7 +22,7 @@ export default function Services() {
     if (!selectedService) return;
     const text = `Olá ABN! Gostaria de solicitar *${selectedService.title}*.\n\n*Nome:* ${formData.name}\n*Email:* ${formData.email}\n*Contacto:* ${formData.phone}\n*Empresa:* ${formData.company || 'N/A'}\n*Detalhes:* ${formData.description}`;
     window.open(
-      `https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(text)}`,
       '_blank',
       'noopener,noreferrer',
     );
@@ -116,15 +33,13 @@ export default function Services() {
     <section className={styles.section} id="marketplace">
       <div className={styles.container}>
         <div className={styles.header}>
-          <p className={styles.eyebrow}>PARA EMPRESAS</p>
-          <h2 className={styles.title}>Serviços para empresas, PMEs e instituições</h2>
-          <p className={styles.subtitle}>
-            Começamos com um diagnóstico, fazemos uma proposta à medida e acompanhamos os resultados.
-          </p>
+          <p className={styles.eyebrow}>{forCompanies.eyebrow}</p>
+          <h2 className={styles.title}>{forCompanies.title}</h2>
+          <p className={styles.subtitle}>{forCompanies.subtitle}</p>
         </div>
 
         <div className={styles.grid}>
-          {COMPANY_SERVICES.map((service) => (
+          {forCompanies.services.map((service) => (
             <article
               key={service.id}
               className={`${styles.card} ${service.featured ? styles.cardFeatured : ''}`}
@@ -146,8 +61,8 @@ export default function Services() {
                 {service.priceText && <p className={styles.priceNote}>{service.priceText}</p>}
                 {service.priceRows && (
                   <div className={styles.priceRows}>
-                    {service.priceRows.map((row) => (
-                      <div key={row.label} className={styles.priceRow}>
+                    {service.priceRows.map((row, idx) => (
+                      <div key={`${row.label}-${idx}`} className={styles.priceRow}>
                         <span className={styles.priceLabel}>{row.label}</span>
                         <span className={styles.priceValue}>{row.value}</span>
                       </div>
@@ -168,10 +83,10 @@ export default function Services() {
         </div>
 
         <div className={styles.alsoSection}>
-          <p className={styles.alsoLabel}>TAMBÉM FAZEMOS</p>
+          <p className={styles.alsoLabel}>{forCompanies.alsoLabel}</p>
           <div className={styles.alsoPills}>
-            {ALSO_DO.map((item) => (
-              <span key={item} className={styles.alsoPill}>
+            {forCompanies.alsoItems.map((item, idx) => (
+              <span key={`${item}-${idx}`} className={styles.alsoPill}>
                 {item}
               </span>
             ))}

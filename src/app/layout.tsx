@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
+import { ContentProvider } from "@/lib/ContentContext";
 import CookieConsent from "@/components/CookieConsent";
 
 const playfair = Playfair_Display({
@@ -36,10 +37,12 @@ export default function RootLayout({
   return (
     <html lang="pt" className={`${playfair.variable} ${jakarta.variable}`}>
       <body>
-        <LanguageProvider>
-          {children}
-          <CookieConsent />
-        </LanguageProvider>
+        <ContentProvider>
+          <LanguageProvider>
+            {children}
+            <CookieConsent />
+          </LanguageProvider>
+        </ContentProvider>
       </body>
     </html>
   );

@@ -3,15 +3,16 @@
 import { useState } from 'react';
 import { X, Share2 } from 'lucide-react';
 import styles from './FloatingWhatsApp.module.css';
-import { STATIC_CONFIG } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 
 export default function FloatingWhatsApp() {
+  const { content } = useSiteContent();
   const [isOpen, setIsOpen] = useState(true);
 
   const socials = [
     {
       name: 'WhatsApp',
-      href: `https://wa.me/${STATIC_CONFIG.whatsappNumber}`,
+      href: `https://wa.me/${content.config.whatsappNumber}`,
       bg: '#25d366',
       tooltip: 'WhatsApp',
       icon: (
@@ -22,7 +23,7 @@ export default function FloatingWhatsApp() {
     },
     {
       name: 'Instagram',
-      href: 'https://www.instagram.com/abnafrobiznetwork?igsh=dTlvYndmcXA4NmVh',
+      href: content.config.instagramUrl,
       bg: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
       tooltip: 'Instagram',
       icon: (
@@ -35,7 +36,7 @@ export default function FloatingWhatsApp() {
     },
     {
       name: 'Facebook',
-      href: 'https://www.facebook.com/profile.php?id=61574066674222',
+      href: content.config.facebookUrl,
       bg: '#1877f2',
       tooltip: 'Facebook',
       icon: (
@@ -46,7 +47,7 @@ export default function FloatingWhatsApp() {
     },
     {
       name: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/abn-afrobiz-network-43967a367',
+      href: content.config.linkedinUrl,
       bg: '#0a66c2',
       tooltip: 'LinkedIn',
       icon: (
@@ -59,7 +60,7 @@ export default function FloatingWhatsApp() {
     },
     {
       name: 'YouTube',
-      href: 'https://youtu.be/BI1wkCFnuGY?si=zVbCkRWbCBYApRTh',
+      href: content.config.youtubeUrl,
       bg: '#ff0000',
       tooltip: 'YouTube',
       icon: (

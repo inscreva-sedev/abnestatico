@@ -1,12 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { STATIC_CONFIG } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 
 export default function ContactSection() {
+  const { content } = useSiteContent();
+  const { contact, config } = content;
+
   const [formData, setFormData] = useState({
     name: '',
-    subject: 'Inscrição num curso ou evento',
+    subject: contact.subjectOptions[0] || 'Inscrição num curso ou evento',
     message: '',
   });
 
@@ -14,7 +17,7 @@ export default function ContactSection() {
     e.preventDefault();
     const text = `Olá ABN! Sou *${formData.name}*.\n*Assunto:* ${formData.subject}\n\n${formData.message}`;
     window.open(
-      `https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(text)}`,
       '_blank',
       'noopener,noreferrer'
     );
@@ -23,7 +26,7 @@ export default function ContactSection() {
   const handleEmailSubmit = () => {
     const subject = `[ABN Website] ${formData.subject} - ${formData.name || 'Contacto'}`;
     const body = `Nome: ${formData.name}\n\n${formData.message}`;
-    window.location.href = `mailto:${STATIC_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${config.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -57,7 +60,7 @@ export default function ContactSection() {
               marginBottom: '0.65rem',
             }}
           >
-            FALE CONNOSCO
+            {contact.eyebrow}
           </span>
           <h2
             style={{
@@ -69,7 +72,7 @@ export default function ContactSection() {
               color: '#173321',
             }}
           >
-            Vamos fazer o seu negócio crescer.
+            {contact.title}
           </h2>
           <p
             style={{
@@ -80,7 +83,7 @@ export default function ContactSection() {
               maxWidth: '460px',
             }}
           >
-            Sede internacional em Maputo, no edifício das bombas da Galp, na Mahotas.
+            {contact.addressNote}
           </p>
 
           <div
@@ -94,18 +97,18 @@ export default function ContactSection() {
             }}
           >
             <a
-              href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}`}
+              href={`https://wa.me/${config.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: '#173321', textDecoration: 'none' }}
             >
-              WhatsApp {STATIC_CONFIG.whatsappDisplay}
+              WhatsApp {config.whatsappDisplay}
             </a>
             <a
-              href={`mailto:${STATIC_CONFIG.email}`}
+              href={`mailto:${config.email}`}
               style={{ color: '#173321', textDecoration: 'none' }}
             >
-              {STATIC_CONFIG.email}
+              {config.email}
             </a>
           </div>
         </div>
@@ -133,7 +136,6 @@ export default function ContactSection() {
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder=""
               style={{
                 padding: '11px 14px',
                 borderRadius: '10px',
@@ -163,11 +165,11 @@ export default function ContactSection() {
                 outline: 'none',
               }}
             >
-              <option value="Inscrição num curso ou evento">Inscrição num curso ou evento</option>
-              <option value="Mentoria / Consultoria">Mentoria / Consultoria</option>
-              <option value="Parceria / Patrocínio">Parceria / Patrocínio</option>
-              <option value="Expansão para Novos Mercados">Expansão para Novos Mercados</option>
-              <option value="Outro Assunto">Outro Assunto</option>
+              {contact.subjectOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -181,7 +183,6 @@ export default function ContactSection() {
               rows={4}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder=""
               style={{
                 padding: '11px 14px',
                 borderRadius: '10px',

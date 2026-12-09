@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import styles from './HomeSpecialists.module.css';
-import { useLanguage } from '@/lib/LanguageContext';
 import { motion } from 'framer-motion';
-import { STATIC_SPECIALISTS, STATIC_CONFIG, StaticSpecialist } from '@/data/staticData';
+import type { StaticSpecialist } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 
 export default function HomeSpecialists() {
-  const { language } = useLanguage();
+  const { content } = useSiteContent();
+  const { specialists, config } = content;
   const [selectedSpecialist, setSelectedSpecialist] = useState<StaticSpecialist | null>(null);
 
   return (
@@ -21,24 +22,14 @@ export default function HomeSpecialists() {
       >
         <div className={styles.header}>
           <div className={styles.headerText}>
-            <span className={styles.eyebrow}>
-              {language === 'pt' ? 'ESPECIALISTAS E MENTORES' : 'EXPERTS & MENTORS'}
-            </span>
-            <h2 className={styles.title}>
-              {language === 'pt'
-                ? 'Especialistas ao serviço do seu negócio'
-                : 'Specialists at the service of your business'}
-            </h2>
-            <p className={styles.subtitle}>
-              {language === 'pt'
-                ? 'Um especialista dedicado, uma equipa por projecto ou uma sessão pontual de mentoria.'
-                : 'A dedicated specialist, a project team, or a targeted mentoring session.'}
-            </p>
+            <span className={styles.eyebrow}>{specialists.eyebrow}</span>
+            <h2 className={styles.title}>{specialists.title}</h2>
+            <p className={styles.subtitle}>{specialists.subtitle}</p>
           </div>
         </div>
 
         <div className={styles.grid}>
-          {STATIC_SPECIALISTS.map((item) => (
+          {specialists.items.map((item) => (
             <div key={item.id} className={styles.card}>
               <button
                 type="button"
@@ -59,21 +50,21 @@ export default function HomeSpecialists() {
 
                 <div className={styles.actionsRow}>
                   <a
-                    href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                    href={`https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(
                       `Olá ABN! Gostaria de pedir mentoria com *${item.name}* (${item.department}).`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.mentoriaLink}
                   >
-                    {language === 'pt' ? 'Pedir mentoria' : 'Request mentoring'}
+                    Pedir mentoria
                   </a>
                   <button
                     type="button"
                     onClick={() => setSelectedSpecialist(item)}
                     className={styles.profileLink}
                   >
-                    {language === 'pt' ? 'Ver perfil' : 'View profile'}
+                    Ver perfil
                   </button>
                 </div>
               </div>
@@ -113,7 +104,7 @@ export default function HomeSpecialists() {
               ))}
             </div>
             <a
-              href={`https://wa.me/${STATIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+              href={`https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(
                 `Olá ABN! Gostaria de agendar uma mentoria com *${selectedSpecialist.name}*.`
               )}`}
               target="_blank"

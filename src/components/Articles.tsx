@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import styles from './Articles.module.css';
-import { useLanguage } from '@/lib/LanguageContext';
-import { STATIC_ARTICLES, StaticArticle } from '@/data/staticData';
+import type { StaticArticle } from '@/data/staticData';
+import { useSiteContent } from '@/lib/ContentContext';
 
 const INITIAL_VISIBLE = 6;
 
 export default function Articles() {
-  const { language } = useLanguage();
+  const { content } = useSiteContent();
+  const { articles } = content;
   const [selectedArticle, setSelectedArticle] = useState<StaticArticle | null>(null);
   const [activeType, setActiveType] = useState<'all' | StaticArticle['type']>('all');
   const [showAll, setShowAll] = useState(false);
@@ -20,9 +21,9 @@ export default function Articles() {
   };
 
   const filteredArticles = useMemo(() => {
-    if (activeType === 'all') return STATIC_ARTICLES;
-    return STATIC_ARTICLES.filter((a) => a.type === activeType);
-  }, [activeType]);
+    if (activeType === 'all') return articles.items;
+    return articles.items.filter((a) => a.type === activeType);
+  }, [activeType, articles.items]);
 
   const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, INITIAL_VISIBLE);
   const hasMore = filteredArticles.length > INITIAL_VISIBLE;
@@ -37,10 +38,10 @@ export default function Articles() {
   }, [selectedArticle]);
 
   const filters: { key: 'all' | StaticArticle['type']; label: string }[] = [
-    { key: 'all', label: language === 'pt' ? 'Todos' : 'All' },
-    { key: 'news', label: language === 'pt' ? 'Notícias' : 'News' },
-    { key: 'sucesso', label: language === 'pt' ? 'Histórias de Sucesso' : 'Success Stories' },
-    { key: 'comunicado', label: language === 'pt' ? 'Comunicados' : 'Announcements' },
+    { key: 'all', label: 'Todos' },
+    { key: 'news', label: 'Notícias' },
+    { key: 'sucesso', label: 'Histórias de Sucesso' },
+    { key: 'comunicado', label: 'Comunicados' },
   ];
 
   return (
@@ -48,12 +49,8 @@ export default function Articles() {
       <div className={styles.container}>
         <div className={styles.sectionHeader}>
           <div className={styles.sectionHeaderText}>
-            <span className={styles.sectionBadge}>
-              {language === 'pt' ? 'MAIS RECENTES' : 'LATEST'}
-            </span>
-            <h2 className={styles.sectionTitle}>
-              {language === 'pt' ? 'Notícias' : 'News'}
-            </h2>
+            <span className={styles.sectionBadge}>{articles.eyebrow}</span>
+            <h2 className={styles.sectionTitle}>{articles.title}</h2>
           </div>
 
           <div className={styles.filterPills} role="tablist" aria-label="Filtrar notícias">
@@ -77,9 +74,8 @@ export default function Articles() {
           {visibleArticles.map((item) => {
             const badgeClass = badgeStyleMap[item.type] || styles.badgeNews;
             let typeLabel = 'Notícia';
-            if (item.type === 'sucesso') typeLabel = language === 'pt' ? 'História de Sucesso' : 'Success Story';
-            else if (item.type === 'comunicado') typeLabel = language === 'pt' ? 'Comunicado' : 'Announcement';
-            else if (language !== 'pt') typeLabel = 'News';
+            if (item.type === 'sucesso') typeLabel = 'História de Sucesso';
+            else if (item.type === 'comunicado') typeLabel = 'Comunicado';
 
             return (
               <article key={item.id} className={styles.card}>
@@ -105,7 +101,7 @@ export default function Articles() {
                     className={styles.readMoreBtn}
                     onClick={() => setSelectedArticle(item)}
                   >
-                    {language === 'pt' ? 'Ler mais' : 'Read more'}
+                    Ler mais
                   </button>
                 </div>
               </article>
@@ -120,9 +116,7 @@ export default function Articles() {
               className={styles.showMoreBtn}
               onClick={() => setShowAll((prev) => !prev)}
             >
-              {showAll
-                ? (language === 'pt' ? 'Mostrar menos' : 'Show less')
-                : (language === 'pt' ? `Ver todas as notícias (${filteredArticles.length})` : `View all news (${filteredArticles.length})`)}
+              {showAll ? 'Mostrar menos' : `Ver todas as notícias (${filteredArticles.length})`}
             </button>
           </div>
         )}
