@@ -112,6 +112,31 @@ export default function Footer() {
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
           <span>{footer.copyrightText}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'rgba(255, 255, 255, 0.78)' }}>
+            <span>Powered by</span>
+            <a
+              href="https://www.wehosthere.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: '#ffffff',
+                textDecoration: 'none',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+              }}
+            >
+              <Image
+                src="/wehosthere.png"
+                alt="Wehosthere"
+                width={22}
+                height={22}
+                style={{ width: 'auto', height: '22px', objectFit: 'contain' }}
+              />
+              <span>Wehosthere</span>
+            </a>
+          </div>
           <Link
             href="/admin"
             style={{
