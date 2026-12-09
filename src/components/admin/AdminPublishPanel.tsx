@@ -1,14 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Download, Globe, KeyRound, RotateCcw, Upload } from 'lucide-react';
+import { CheckCircle2, Download, Globe, KeyRound, RotateCcw, Upload } from 'lucide-react';
 import type { SiteContent } from '@/types/siteContent';
-import type { PendingUpload } from '@/lib/ContentContext';
+import { defaultSiteContent, PendingUpload } from '@/lib/ContentContext';
 import {
   GitHubConfig,
   GITHUB_CONFIG_STORAGE_KEY,
   hashPinSha256,
   publishSiteContentToGitHub,
+  testGitHubConnection,
 } from '@/lib/githubCms';
 import { TextField } from './AdminFields';
 import styles from '@/app/admin/admin.module.css';
@@ -19,6 +20,8 @@ interface PublishPanelProps {
   pendingUploads: Record<string, PendingUpload>;
   ghConfig: GitHubConfig;
   setGhConfig: (next: GitHubConfig) => void;
+  externalError?: string | null;
+  onClearExternalError?: () => void;
   onChangeContent: (next: SiteContent) => void;
   onPublishSuccess: (publishedContent: SiteContent) => void;
   onResetDraft: () => void;
@@ -31,11 +34,14 @@ export default function AdminPublishPanel({
   pendingUploads,
   ghConfig,
   setGhConfig,
+  externalError,
+  onClearExternalError,
   onChangeContent,
   onPublishSuccess,
   onResetDraft,
   onUpdateSessionHash,
 }: PublishPanelProps) {
+  const [testing, setTesting] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [publishMessage, setPublishMessage] = useState<string | null>(null);
   const [publishError, setPublishError] = useState<string | null>(null);
@@ -53,10 +59,26 @@ export default function AdminPublishPanel({
     }
   };
 
+  const handleTest = async () => {
+    setTesting(true);
+    setPublishError(null);
+    setPublishMessage(null);
+    onClearExternalError?.();
+    try {
+      const okMsg = await testGitHubConnection(ghConfig);
+      setPublishMessage(okMsg);
+    } catch (err) {
+      setPublishError(err instanceof Error ? err.message : 'Erro ao testar ligação GitHub.');
+    } finally {
+      setTesting(false);
+    }
+  };
+
   const handlePublish = async () => {
     setPublishing(true);
     setPublishError(null);
     setPublishMessage(null);
+    onClearExternalError?.();
     try {
       const result = await publishSiteContentToGitHub(ghConfig, content, pendingUploads);
       onPublishSuccess(result.publishedContent);
@@ -80,7 +102,7 @@ export default function AdminPublishPanel({
       setPinMsg('Os dois campos do novo PIN não coincidem.');
       return;
     }
-    const newHash = await hashPinSha256(newPin);
+    const newHash = await hashPinSha256(newPin.trim());
     onChangeContent({
       ...content,
       config: { ...content.config, adminPinHash: newHash },
@@ -107,8 +129,17 @@ export default function AdminPublishPanel({
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result));
-        onChangeContent(parsed);
+        const parsed = JSON.parse(String(reader.result)) as Partial<SiteContent>;
+        const merged: SiteContent = {
+          ...defaultSiteContent,
+          ...parsed,
+          config: {
+            ...defaultSiteContent.config,
+            ...(parsed.config || {}),
+            adminPinHash: parsed.config?.adminPinHash || content.config.adminPinHash,
+          },
+        };
+        onChangeContent(merged);
         setPublishMessage('Ficheiro JSON importado para o rascunho local!');
         setPublishError(null);
       } catch {
@@ -118,6 +149,8 @@ export default function AdminPublishPanel({
     reader.readAsText(file);
     e.target.value = '';
   };
+
+  const activeError = publishError || externalError;
 
   return (
     <>
@@ -131,7 +164,7 @@ export default function AdminPublishPanel({
       </div>
 
       {publishMessage && <div className={styles.successBox} style={{ marginBottom: '1rem' }}>{publishMessage}</div>}
-      {publishError && <div className={styles.errorBox} style={{ marginBottom: '1rem' }}>{publishError}</div>}
+      {activeError && <div className={styles.errorBox} style={{ marginBottom: '1rem' }}>{activeError}</div>}
 
       <div className={styles.card}>
         <div className={styles.cardTitleRow}>
@@ -150,7 +183,7 @@ export default function AdminPublishPanel({
             type="password"
             value={ghConfig.token}
             onChange={(v) => saveGhCfg({ ...ghConfig, token: v })}
-            placeholder="github_pat_... (permissão Contents: Read & Write)"
+            placeholder="github_pat_... ou ghp_..."
           />
         </div>
 
@@ -161,9 +194,19 @@ export default function AdminPublishPanel({
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button
             type="button"
+            className={styles.btnSecondary}
+            onClick={handleTest}
+            disabled={testing || publishing}
+          >
+            <CheckCircle2 size={15} />
+            <span>{testing ? 'A testar...' : 'Testar Ligação GitHub'}</span>
+          </button>
+
+          <button
+            type="button"
             className={styles.btnGold}
             onClick={handlePublish}
-            disabled={publishing}
+            disabled={publishing || testing}
           >
             <Globe size={15} />
             <span>{publishing ? 'A publicar no GitHub...' : 'Publicar Alterações para Todos (GitHub)'}</span>

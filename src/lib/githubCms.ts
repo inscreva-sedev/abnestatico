@@ -25,6 +25,68 @@ export async function hashPinSha256(pin: string): Promise<string> {
     .join('');
 }
 
+function normalizeCfg(cfg: GitHubConfig): GitHubConfig {
+  return {
+    owner: cfg.owner.trim(),
+    repo: cfg.repo.trim(),
+    branch: cfg.branch.trim() || 'main',
+    token: cfg.token.trim(),
+  };
+}
+
+function formatGitHubError(status: number, bodyText: string, context: string): string {
+  if (status === 401) {
+    return 'Token GitHub inválido ou expirado (401). Gere um novo Token no GitHub.';
+  }
+  if (status === 403) {
+    return 'Sem permissão de escrita neste repositório (403). No GitHub, confirme que o Token tem permissão "Contents: Read and write" (ou scope "repo").';
+  }
+  if (status === 404) {
+    return `Repositório ou caminho não encontrado (${context}, 404). Verifique Conta, Repositório e Branch.`;
+  }
+  if (status === 409) {
+    return 'Conflito de versão no GitHub (409). Recarregue a página e tente publicar novamente.';
+  }
+  return `Erro GitHub (${status}) em ${context}: ${bodyText}`;
+}
+
+export async function testGitHubConnection(rawCfg: GitHubConfig): Promise<string> {
+  const cfg = normalizeCfg(rawCfg);
+  if (!cfg.token) {
+    throw new Error('Introduza primeiro o Personal Access Token do GitHub.');
+  }
+  const repoRes = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, {
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: 'application/vnd.github+json',
+    },
+  });
+  if (!repoRes.ok) {
+    throw new Error(formatGitHubError(repoRes.status, await repoRes.text(), `${cfg.owner}/${cfg.repo}`));
+  }
+  const repoData = (await repoRes.json()) as {
+    full_name?: string;
+    permissions?: { push?: boolean };
+  };
+  if (repoData.permissions && !repoData.permissions.push) {
+    throw new Error(`Acesso só de leitura ao repositório ${repoData.full_name}. O token precisa de permissão de escrita (Contents: Read and write).`);
+  }
+
+  const branchRes = await fetch(
+    `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/branches/${encodeURIComponent(cfg.branch)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json',
+      },
+    }
+  );
+  if (!branchRes.ok) {
+    throw new Error(formatGitHubError(branchRes.status, await branchRes.text(), `branch ${cfg.branch}`));
+  }
+  return `Ligação confirmada com escrita em ${cfg.owner}/${cfg.repo} (${cfg.branch}). Pronto para publicar!`;
+}
+
 function utf8ToBase64(str: string): string {
   const bytes = new TextEncoder().encode(str);
   let binary = '';
@@ -46,8 +108,7 @@ async function getFileSha(cfg: GitHubConfig, filePath: string): Promise<string |
   });
   if (res.status === 404) return undefined;
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Erro ao consultar ${filePath}: ${res.status} ${errText}`);
+    throw new Error(formatGitHubError(res.status, await res.text(), filePath));
   }
   const data = (await res.json()) as { sha?: string };
   return data.sha;
@@ -76,8 +137,7 @@ async function putGitHubFile(
     }),
   });
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Falha ao publicar ${filePath}: ${res.status} ${errText}`);
+    throw new Error(formatGitHubError(res.status, await res.text(), filePath));
   }
   const data = (await res.json()) as { commit?: { sha?: string } };
   return data.commit?.sha || '';
@@ -104,11 +164,12 @@ function replaceDataUrlsInObject(
 }
 
 export async function publishSiteContentToGitHub(
-  cfg: GitHubConfig,
+  rawCfg: GitHubConfig,
   content: SiteContent,
   pendingUploads: Record<string, PendingUpload>
 ): Promise<{ commitSha: string; publishedContent: SiteContent; uploadedCount: number }> {
-  if (!cfg.token.trim()) {
+  const cfg = normalizeCfg(rawCfg);
+  if (!cfg.token) {
     throw new Error('Configure o Token de Acesso Pessoal do GitHub na aba "Publicar & Segurança".');
   }
 

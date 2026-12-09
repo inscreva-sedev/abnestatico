@@ -63,6 +63,7 @@ export default function AdminDashboardPage() {
   const [ghConfig, setGhConfig] = useState<GitHubConfig>(DEFAULT_GITHUB_CONFIG);
   const [quickPublishing, setQuickPublishing] = useState(false);
   const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
+  const [quickError, setQuickError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -113,7 +114,9 @@ export default function AdminDashboardPage() {
   };
 
   const handleQuickPublish = async () => {
+    setQuickError(null);
     if (!ghConfig.token.trim()) {
+      setQuickError('Configure primeiro o Token GitHub abaixo para publicar no site.');
       setActiveTab('publish');
       return;
     }
@@ -124,7 +127,8 @@ export default function AdminDashboardPage() {
       updateAndSaveDraft(res.publishedContent);
       clearPendingUploads();
       setQuickFeedback(`Publicado (${res.commitSha.slice(0, 7)})! Vercel a atualizar.`);
-    } catch {
+    } catch (err) {
+      setQuickError(err instanceof Error ? err.message : 'Falha ao publicar no GitHub.');
       setActiveTab('publish');
     } finally {
       setQuickPublishing(false);
@@ -328,6 +332,8 @@ export default function AdminDashboardPage() {
               pendingUploads={pendingUploads}
               ghConfig={ghConfig}
               setGhConfig={setGhConfig}
+              externalError={quickError}
+              onClearExternalError={() => setQuickError(null)}
               onChangeContent={updateAndSaveDraft}
               onPublishSuccess={(publishedContent) => {
                 updateAndSaveDraft(publishedContent);

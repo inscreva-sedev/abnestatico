@@ -84,6 +84,59 @@ export function SelectField({
   );
 }
 
+function compressImageFile(file: File): Promise<{ dataUrl: string; base64Data: string; ext: string }> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Falha ao ler imagem.'));
+    reader.onload = () => {
+      const rawDataUrl = typeof reader.result === 'string' ? reader.result : '';
+      if (!rawDataUrl) return reject(new Error('Imagem vazia.'));
+
+      // Keep small images (< 350 KB) or SVGs untouched
+      if (file.size < 350_000 || file.type === 'image/svg+xml') {
+        const base64Data = rawDataUrl.includes(',') ? rawDataUrl.split(',')[1] : rawDataUrl;
+        const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+        return resolve({ dataUrl: rawDataUrl, base64Data, ext });
+      }
+
+      const img = new Image();
+      img.onerror = () => {
+        const base64Data = rawDataUrl.includes(',') ? rawDataUrl.split(',')[1] : rawDataUrl;
+        const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+        resolve({ dataUrl: rawDataUrl, base64Data, ext });
+      };
+      img.onload = () => {
+        const MAX_DIM = 1600;
+        let { width, height } = img;
+        if (width > MAX_DIM || height > MAX_DIM) {
+          if (width >= height) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          const base64Data = rawDataUrl.includes(',') ? rawDataUrl.split(',')[1] : rawDataUrl;
+          return resolve({ dataUrl: rawDataUrl, base64Data, ext: 'jpg' });
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        const outUrl = canvas.toDataURL(outMime, 0.84);
+        const base64Data = outUrl.includes(',') ? outUrl.split(',')[1] : outUrl;
+        resolve({ dataUrl: outUrl, base64Data, ext: outMime === 'image/png' ? 'png' : 'jpg' });
+      };
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function ImageField({
   label,
   value,
@@ -95,16 +148,14 @@ export function ImageField({
   onChange: (next: string) => void;
   registerUpload: (upload: PendingUpload) => void;
 }) {
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = typeof reader.result === 'string' ? reader.result : '';
-      if (!dataUrl) return;
-      const base64Data = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-').toLowerCase();
-      const fileName = `${Date.now()}-${safeName}`;
+    try {
+      const { dataUrl, base64Data, ext } = await compressImageFile(file);
+      const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase() || 'imagem';
+      const fileName = `${Date.now()}-${baseName}.${ext}`;
       registerUpload({
         id: fileName,
         targetPath: `public/uploads/${fileName}`,
@@ -113,9 +164,9 @@ export function ImageField({
         previewDataUrl: dataUrl,
       });
       onChange(dataUrl);
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
+    } catch {
+      // Ignore unreadable file cleanly
+    }
   };
 
   return (
