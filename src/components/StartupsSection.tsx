@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { BadgeCheck, FileText, Maximize2, PlayCircle, Rocket, TrendingUp } from 'lucide-react';
+import { BadgeCheck, ChevronDown, ChevronUp, FileText, Maximize2, PlayCircle, Rocket, TrendingUp } from 'lucide-react';
 import styles from './StartupsSection.module.css';
 
 interface PublicStartup {
@@ -66,6 +66,11 @@ export default function StartupsSection() {
   const [invErr, setInvErr] = useState<string | null>(null);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [videoModal, setVideoModal] = useState<{ title: string; embedUrl: string } | null>(null);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   useEffect(() => {
     let active = true;
@@ -275,12 +280,55 @@ export default function StartupsSection() {
                   <div className={styles.fundingValue}>{st.fundingAmount}</div>
                 </div>
 
-                <p className={styles.summary}>{st.summary}</p>
+                <p
+                  className={styles.summary}
+                  style={
+                    expandedIds[st.id]
+                      ? undefined
+                      : {
+                          display: '-webkit-box',
+                          WebkitLineClamp: 3,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                        }
+                  }
+                >
+                  {st.summary}
+                </p>
 
-                {st.estimates && (
+                {expandedIds[st.id] && st.useOfFunds && (
+                  <p className={styles.estimates}>
+                    <strong>Uso do capital:</strong> {st.useOfFunds}
+                  </p>
+                )}
+
+                {expandedIds[st.id] && st.estimates && (
                   <p className={styles.estimates}>
                     <strong>Estimativas / Metas:</strong> {st.estimates}
                   </p>
+                )}
+
+                {(st.summary.length > 140 || st.estimates || st.useOfFunds) && (
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(st.id)}
+                    style={{
+                      alignSelf: 'flex-start',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.25rem',
+                      background: 'transparent',
+                      border: 'none',
+                      padding: 0,
+                      color: '#173321',
+                      fontSize: '0.8rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span>{expandedIds[st.id] ? 'Ver menos' : 'Ver mais detalhes'}</span>
+                    {expandedIds[st.id] ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  </button>
                 )}
 
                 <div className={styles.cardActions}>
