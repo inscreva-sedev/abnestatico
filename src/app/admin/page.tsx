@@ -4,12 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ExternalLink, Globe, Lock, LogOut } from 'lucide-react';
 import { useSiteContent } from '@/lib/ContentContext';
-import {
-  DEFAULT_GITHUB_CONFIG,
-  GITHUB_CONFIG_STORAGE_KEY,
-  GitHubConfig,
-  hashPinSha256,
-} from '@/lib/githubCms';
+import { hashPinSha256 } from '@/lib/githubCms';
 import { publishSiteContentToMongo } from '@/lib/mongoCms';
 import {
   ConfigEditor,
@@ -28,6 +23,7 @@ import {
   VoicesAndFaqEditor,
 } from '@/components/admin/AdminCommunityEditors';
 import AdminPublishPanel from '@/components/admin/AdminPublishPanel';
+import AdminVisitsBar from '@/components/admin/AdminVisitsBar';
 import styles from './admin.module.css';
 
 type TabKey =
@@ -66,7 +62,6 @@ export default function AdminDashboardPage() {
   const [pinInput, setPinInput] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>('articles');
-  const [ghConfig, setGhConfig] = useState<GitHubConfig>(DEFAULT_GITHUB_CONFIG);
   const [quickPublishing, setQuickPublishing] = useState(false);
   const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
   const [quickError, setQuickError] = useState<string | null>(null);
@@ -78,10 +73,6 @@ export default function AdminDashboardPage() {
       try {
         const savedSession = sessionStorage.getItem(SESSION_KEY) || '';
         setSessionHash(savedSession);
-        const savedGh = localStorage.getItem(GITHUB_CONFIG_STORAGE_KEY);
-        if (savedGh) {
-          setGhConfig({ ...DEFAULT_GITHUB_CONFIG, ...JSON.parse(savedGh) });
-        }
       } catch {
         // Ignore storage errors cleanly
       }
@@ -341,6 +332,7 @@ export default function AdminDashboardPage() {
         </aside>
 
         <main className={styles.mainContent}>
+          <AdminVisitsBar adminPinHash={sessionHash} />
           {storageError && (
             <div className={styles.errorBox} style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
               <span>{storageError}</span>
@@ -360,8 +352,6 @@ export default function AdminDashboardPage() {
               hasLocalDraft={hasLocalDraft}
               pendingUploads={pendingUploads}
               adminPinHash={sessionHash}
-              ghConfig={ghConfig}
-              setGhConfig={setGhConfig}
               externalError={quickError}
               onClearExternalError={() => setQuickError(null)}
               onChangeContent={updateAndSaveDraft}

@@ -92,6 +92,7 @@ export interface InstitutionalVideoData {
   eyebrow: string;
   title: string;
   subtitle: string;
+  videoUrl?: string;
   connectsLabel: string;
   connectsPills: string[];
   bottomPrimaryLabel: string;

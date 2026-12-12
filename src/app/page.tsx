@@ -26,6 +26,7 @@ import ContactSection from "@/components/ContactSection";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ScrollToTop from "@/components/ScrollToTop";
 import DraftPreviewBanner from "@/components/DraftPreviewBanner";
+import VisitTracker from "@/components/VisitTracker";
 import Footer from "@/components/Footer";
 import styles from "./page.module.css";
 
@@ -62,6 +63,7 @@ export default function Home() {
       <FloatingWhatsApp />
       <ScrollToTop />
       <DraftPreviewBanner />
+      <VisitTracker />
     </>
   );
 }

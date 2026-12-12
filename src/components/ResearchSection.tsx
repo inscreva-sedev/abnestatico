@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ExternalLink, FileText } from 'lucide-react';
 import type { ResearchItem } from '@/types/siteContent';
 import { useSiteContent } from '@/lib/ContentContext';
+import CopyLinkButton from './CopyLinkButton';
 import styles from './ResearchSection.module.css';
 
 const CATEGORY_LABELS: Record<ResearchItem['category'], string> = {
@@ -24,6 +25,18 @@ export default function ResearchSection() {
     if (activeCategory === 'all') return published;
     return published.filter((item) => item.category === activeCategory);
   }, [research?.items, activeCategory]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const targetId = params.get('pesquisa');
+    if (!targetId) return;
+    const found = (research?.items || []).find((item) => item.id === targetId && !item.hidden);
+    if (found) {
+      queueMicrotask(() => setSelected(found));
+      document.getElementById('pesquisas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [research?.items]);
 
   useEffect(() => {
     if (!selected) return;
@@ -136,33 +149,32 @@ export default function ResearchSection() {
               {selected.author && <p className={styles.author}>{selected.author}</p>}
               <div className={styles.modalText}>{selected.body || selected.summary}</div>
 
-              {(selected.pdfUrl || selected.externalUrl) && (
-                <div className={styles.actions} style={{ marginTop: '1.75rem' }}>
-                  {selected.pdfUrl && (
-                    <a
-                      href={selected.pdfUrl}
-                      target={selected.pdfUrl.startsWith('data:') ? undefined : '_blank'}
-                      rel={selected.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
-                      download={selected.pdfUrl.startsWith('data:') ? `${selected.pdfLabel || 'pesquisa'}.pdf` : undefined}
-                      className={styles.btnPrimary}
-                    >
-                      <FileText size={15} />
-                      <span>{selected.pdfLabel || 'Abrir / Descarregar PDF'}</span>
-                    </a>
-                  )}
-                  {selected.externalUrl && (
-                    <a
-                      href={selected.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.btnSecondary}
-                    >
-                      <ExternalLink size={15} />
-                      <span>{selected.externalLabel || 'Aceder à publicação'}</span>
-                    </a>
-                  )}
-                </div>
-              )}
+              <div className={styles.actions} style={{ marginTop: '1.75rem' }}>
+                {selected.pdfUrl && (
+                  <a
+                    href={selected.pdfUrl}
+                    target={selected.pdfUrl.startsWith('data:') ? undefined : '_blank'}
+                    rel={selected.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
+                    download={selected.pdfUrl.startsWith('data:') ? `${selected.pdfLabel || 'pesquisa'}.pdf` : undefined}
+                    className={styles.btnPrimary}
+                  >
+                    <FileText size={15} />
+                    <span>{selected.pdfLabel || 'Abrir / Descarregar PDF'}</span>
+                  </a>
+                )}
+                {selected.externalUrl && (
+                  <a
+                    href={selected.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.btnSecondary}
+                  >
+                    <ExternalLink size={15} />
+                    <span>{selected.externalLabel || 'Aceder à publicação'}</span>
+                  </a>
+                )}
+                <CopyLinkButton param="pesquisa" id={selected.id} hash="pesquisas" label="Copiar link" />
+              </div>
             </div>
           </div>
         </div>

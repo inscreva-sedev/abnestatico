@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FileText } from 'lucide-react';
+import CopyLinkButton from './CopyLinkButton';
 import styles from './EventsSection.module.css';
 import { useSiteContent } from '@/lib/ContentContext';
 
@@ -9,7 +10,25 @@ export default function EventsSection() {
   const { content } = useSiteContent();
   const { events, config } = content;
   const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const items = tab === 'upcoming' ? events.upcoming : events.past;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const targetId = new URLSearchParams(window.location.search).get('evento');
+    if (!targetId) return;
+    const inUpcoming = events.upcoming.some((e) => e.id === targetId);
+    const inPast = events.past.some((e) => e.id === targetId);
+    if (inUpcoming || inPast) {
+      queueMicrotask(() => {
+        setTab(inUpcoming ? 'upcoming' : 'past');
+        setHighlightedId(targetId);
+      });
+      setTimeout(() => {
+        document.getElementById(`evento-${targetId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    }
+  }, [events.upcoming, events.past]);
 
   return (
     <section className={styles.section} id="eventos">
@@ -46,7 +65,16 @@ export default function EventsSection() {
             const isExternal = Boolean(item.whatsappMsg);
 
             return (
-              <article key={item.id} className={styles.card}>
+              <article
+                key={item.id}
+                id={`evento-${item.id}`}
+                className={styles.card}
+                style={
+                  highlightedId === item.id
+                    ? { outline: '2px solid #dfb048', boxShadow: '0 14px 36px rgba(223, 176, 72, 0.25)' }
+                    : undefined
+                }
+              >
                 <div>
                   <span className={styles.badge}>{item.badge}</span>
                   <h3 className={styles.cardTitle}>{item.title}</h3>
@@ -75,6 +103,7 @@ export default function EventsSection() {
                       <span>{item.pdfLabel || 'Ver PDF'}</span>
                     </a>
                   )}
+                  <CopyLinkButton param="evento" id={item.id} hash="eventos" label="Link" />
                 </div>
               </article>
             );

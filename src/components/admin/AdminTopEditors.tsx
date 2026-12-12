@@ -297,6 +297,12 @@ export function VideoDeckEditor({ content, onChange }: EditorProps) {
       </div>
 
       <div className={styles.card}>
+        <TextField
+          label="Link do Vídeo Institucional (YouTube ou Vimeo)"
+          value={institutionalVideo.videoUrl || 'https://www.youtube.com/watch?v=cOPi8CoHI3o'}
+          onChange={(v) => patchVideo({ videoUrl: v })}
+          placeholder="https://www.youtube.com/watch?v=..."
+        />
         <div className={styles.grid2}>
           <TextField label="Etiqueta Superior" value={institutionalVideo.eyebrow} onChange={(v) => patchVideo({ eyebrow: v })} />
           <TextField label="Título" value={institutionalVideo.title} onChange={(v) => patchVideo({ title: v })} />

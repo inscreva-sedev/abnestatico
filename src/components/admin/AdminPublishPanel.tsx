@@ -1,16 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, Database, Download, Globe, KeyRound, RotateCcw, Upload } from 'lucide-react';
+import { Database, Download, KeyRound, RotateCcw, Upload } from 'lucide-react';
 import type { SiteContent } from '@/types/siteContent';
 import { defaultSiteContent, PendingUpload } from '@/lib/ContentContext';
-import {
-  GitHubConfig,
-  GITHUB_CONFIG_STORAGE_KEY,
-  hashPinSha256,
-  publishSiteContentToGitHub,
-  testGitHubConnection,
-} from '@/lib/githubCms';
+import { hashPinSha256 } from '@/lib/githubCms';
 import { publishSiteContentToMongo } from '@/lib/mongoCms';
 import { TextField } from './AdminFields';
 import styles from '@/app/admin/admin.module.css';
@@ -20,8 +14,6 @@ interface PublishPanelProps {
   hasLocalDraft: boolean;
   pendingUploads: Record<string, PendingUpload>;
   adminPinHash: string;
-  ghConfig: GitHubConfig;
-  setGhConfig: (next: GitHubConfig) => void;
   externalError?: string | null;
   onClearExternalError?: () => void;
   onChangeContent: (next: SiteContent) => void;
@@ -35,8 +27,6 @@ export default function AdminPublishPanel({
   hasLocalDraft,
   pendingUploads,
   adminPinHash,
-  ghConfig,
-  setGhConfig,
   externalError,
   onClearExternalError,
   onChangeContent,
@@ -44,9 +34,7 @@ export default function AdminPublishPanel({
   onResetDraft,
   onUpdateSessionHash,
 }: PublishPanelProps) {
-  const [testing, setTesting] = useState(false);
   const [publishing, setPublishing] = useState(false);
-  const [publishingMongo, setPublishingMongo] = useState(false);
   const [publishMessage, setPublishMessage] = useState<string | null>(null);
   const [publishError, setPublishError] = useState<string | null>(null);
 
@@ -54,32 +42,8 @@ export default function AdminPublishPanel({
   const [confirmPin, setConfirmPin] = useState('');
   const [pinMsg, setPinMsg] = useState<string | null>(null);
 
-  const saveGhCfg = (next: GitHubConfig) => {
-    setGhConfig(next);
-    try {
-      localStorage.setItem(GITHUB_CONFIG_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage warnings
-    }
-  };
-
-  const handleTest = async () => {
-    setTesting(true);
-    setPublishError(null);
-    setPublishMessage(null);
-    onClearExternalError?.();
-    try {
-      const okMsg = await testGitHubConnection(ghConfig);
-      setPublishMessage(okMsg);
-    } catch (err) {
-      setPublishError(err instanceof Error ? err.message : 'Erro ao testar ligação GitHub.');
-    } finally {
-      setTesting(false);
-    }
-  };
-
-  const handlePublishMongo = async () => {
-    setPublishingMongo(true);
+  const handlePublish = async () => {
+    setPublishing(true);
     setPublishError(null);
     setPublishMessage(null);
     onClearExternalError?.();
@@ -87,28 +51,12 @@ export default function AdminPublishPanel({
       const result = await publishSiteContentToMongo(content, pendingUploads, adminPinHash);
       onPublishSuccess(result.publishedContent);
       setPublishMessage(
-        `Publicado com sucesso no MongoDB (${result.uploadedCount} novo(s) ficheiro(s)). As alterações já estão ativas para todos os visitantes em tempo real!`
+        result.uploadedCount > 0
+          ? `Publicado com sucesso (${result.uploadedCount} ficheiro(s) enviado(s)). As alterações já estão visíveis no site!`
+          : 'Publicado com sucesso. As alterações já estão visíveis no site!'
       );
     } catch (err) {
-      setPublishError(err instanceof Error ? err.message : 'Erro desconhecido ao gravar no MongoDB.');
-    } finally {
-      setPublishingMongo(false);
-    }
-  };
-
-  const handlePublish = async () => {
-    setPublishing(true);
-    setPublishError(null);
-    setPublishMessage(null);
-    onClearExternalError?.();
-    try {
-      const result = await publishSiteContentToGitHub(ghConfig, content, pendingUploads);
-      onPublishSuccess(result.publishedContent);
-      setPublishMessage(
-        `Publicado com sucesso no GitHub (commit ${result.commitSha.slice(0, 7)}) com ${result.uploadedCount} novo(s) ficheiro(s). O Vercel irá reconstruir o site automaticamente para todos os visitantes em ~1 minuto.`
-      );
-    } catch (err) {
-      setPublishError(err instanceof Error ? err.message : 'Erro desconhecido ao publicar no GitHub.');
+      setPublishError(err instanceof Error ? err.message : 'Erro desconhecido ao publicar.');
     } finally {
       setPublishing(false);
     }
@@ -132,7 +80,7 @@ export default function AdminPublishPanel({
     onUpdateSessionHash(newHash);
     setNewPin('');
     setConfirmPin('');
-    setPinMsg('PIN atualizado no rascunho local! Clique em "Publicar no GitHub" para torná-lo permanente.');
+    setPinMsg('PIN atualizado no rascunho. Clique em "Publicar no Site" para guardar.');
   };
 
   const handleExportJson = () => {
@@ -173,15 +121,13 @@ export default function AdminPublishPanel({
   };
 
   const activeError = publishError || externalError;
+  const pendingCount = Object.keys(pendingUploads).length;
 
   return (
     <>
       <div className={styles.sectionHeader}>
         <div>
           <h2 className={styles.sectionTitle}>Publicar no Site & Segurança</h2>
-          <p className={styles.sectionHint}>
-            As suas edições ficam logo visíveis em pré-visualização local neste navegador. Para publicar para todos os visitantes, envie diretamente para o GitHub.
-          </p>
         </div>
       </div>
 
@@ -190,70 +136,27 @@ export default function AdminPublishPanel({
 
       <div className={styles.card}>
         <div className={styles.cardTitleRow}>
-          <h3 className={styles.cardHeading}>Publicar Diretamente no MongoDB (Recomendado)</h3>
-          <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>
-            Ficheiros pendentes (imagens/PDFs): {Object.keys(pendingUploads).length}
-          </span>
+          <h3 className={styles.cardHeading}>Publicar Alterações</h3>
+          {pendingCount > 0 && (
+            <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>
+              Ficheiros pendentes: {pendingCount}
+            </span>
+          )}
         </div>
 
         <p style={{ fontSize: '0.84rem', color: '#4b5563', margin: 0, lineHeight: 1.55 }}>
-          Grava todos os textos, imagens e PDFs diretamente na base de dados MongoDB sem precisar de Token GitHub. As alterações ficam logo visíveis para todos os visitantes.
+          As alterações ficam logo visíveis para todos os visitantes após clicar abaixo.
         </p>
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className={styles.btnGold}
-            onClick={handlePublishMongo}
-            disabled={publishingMongo || publishing || testing}
-          >
-            <Database size={15} />
-            <span>{publishingMongo ? 'A gravar no MongoDB...' : 'Gravar e Publicar no Site (MongoDB)'}</span>
-          </button>
-        </div>
-      </div>
-
-      <div className={styles.card}>
-        <div className={styles.cardTitleRow}>
-          <h3 className={styles.cardHeading}>Cópia Opcional para GitHub (Backup no Código)</h3>
-        </div>
-
-        <div className={styles.grid2}>
-          <TextField label="Organização / Conta GitHub" value={ghConfig.owner} onChange={(v) => saveGhCfg({ ...ghConfig, owner: v })} />
-          <TextField label="Repositório" value={ghConfig.repo} onChange={(v) => saveGhCfg({ ...ghConfig, repo: v })} />
-          <TextField label="Branch" value={ghConfig.branch} onChange={(v) => saveGhCfg({ ...ghConfig, branch: v })} />
-          <TextField
-            label="Personal Access Token (guardado só neste navegador)"
-            type="password"
-            value={ghConfig.token}
-            onChange={(v) => saveGhCfg({ ...ghConfig, token: v })}
-            placeholder="github_pat_... ou ghp_..."
-          />
-        </div>
-
-        <p style={{ fontSize: '0.82rem', color: '#4b5563', margin: 0, lineHeight: 1.55 }}>
-          Nota de segurança: O token fica guardado apenas no seu navegador (`localStorage`) e nunca é enviado para o código público. Crie um Fine-grained Token no GitHub com permissão apenas de <strong>Contents (Read and write)</strong> neste repositório.
-        </p>
-
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className={styles.btnSecondary}
-            onClick={handleTest}
-            disabled={testing || publishing}
-          >
-            <CheckCircle2 size={15} />
-            <span>{testing ? 'A testar...' : 'Testar Ligação GitHub'}</span>
-          </button>
-
           <button
             type="button"
             className={styles.btnGold}
             onClick={handlePublish}
-            disabled={publishing || testing}
+            disabled={publishing}
           >
-            <Globe size={15} />
-            <span>{publishing ? 'A publicar no GitHub...' : 'Publicar Alterações para Todos (GitHub)'}</span>
+            <Database size={15} />
+            <span>{publishing ? 'A publicar...' : 'Publicar no Site'}</span>
           </button>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { FileText } from 'lucide-react';
+import CopyLinkButton from './CopyLinkButton';
 import styles from './Articles.module.css';
 import type { StaticArticle } from '@/data/staticData';
 import { useSiteContent } from '@/lib/ContentContext';
@@ -29,6 +30,18 @@ export default function Articles() {
 
   const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, INITIAL_VISIBLE);
   const hasMore = filteredArticles.length > INITIAL_VISIBLE;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const targetId = params.get('noticia');
+    if (!targetId) return;
+    const found = articles.items.find((a) => a.id === targetId && !a.hidden);
+    if (found) {
+      queueMicrotask(() => setSelectedArticle(found));
+      document.getElementById('artigos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [articles.items]);
 
   useEffect(() => {
     if (!selectedArticle) return;
@@ -152,34 +165,33 @@ export default function Articles() {
               <h3 className={styles.modalTitle}>{selectedArticle.title}</h3>
               <span className={styles.date}>{selectedArticle.date}</span>
               <div className={styles.modalText}>{selectedArticle.desc}</div>
-              {(selectedArticle.pdfUrl || selectedArticle.ctaUrl) && (
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1.75rem' }}>
-                  {selectedArticle.pdfUrl && (
-                    <a
-                      href={selectedArticle.pdfUrl}
-                      target={selectedArticle.pdfUrl.startsWith('data:') ? undefined : '_blank'}
-                      rel={selectedArticle.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
-                      download={selectedArticle.pdfUrl.startsWith('data:') ? `${selectedArticle.pdfLabel || 'documento'}.pdf` : undefined}
-                      className={styles.modalPdfBtn}
-                      style={{ marginTop: 0 }}
-                    >
-                      <FileText size={16} />
-                      <span>{selectedArticle.pdfLabel || 'Abrir / Descarregar PDF'}</span>
-                    </a>
-                  )}
-                  {selectedArticle.ctaUrl && (
-                    <a
-                      href={selectedArticle.ctaUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.modalPdfBtn}
-                      style={{ marginTop: 0, background: '#b4821e' }}
-                    >
-                      <span>{selectedArticle.ctaLabel || 'Saber mais'}</span>
-                    </a>
-                  )}
-                </div>
-              )}
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1.75rem', alignItems: 'center' }}>
+                {selectedArticle.pdfUrl && (
+                  <a
+                    href={selectedArticle.pdfUrl}
+                    target={selectedArticle.pdfUrl.startsWith('data:') ? undefined : '_blank'}
+                    rel={selectedArticle.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
+                    download={selectedArticle.pdfUrl.startsWith('data:') ? `${selectedArticle.pdfLabel || 'documento'}.pdf` : undefined}
+                    className={styles.modalPdfBtn}
+                    style={{ marginTop: 0 }}
+                  >
+                    <FileText size={16} />
+                    <span>{selectedArticle.pdfLabel || 'Abrir / Descarregar PDF'}</span>
+                  </a>
+                )}
+                {selectedArticle.ctaUrl && (
+                  <a
+                    href={selectedArticle.ctaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.modalPdfBtn}
+                    style={{ marginTop: 0, background: '#b4821e' }}
+                  >
+                    <span>{selectedArticle.ctaLabel || 'Saber mais'}</span>
+                  </a>
+                )}
+                <CopyLinkButton param="noticia" id={selectedArticle.id} hash="artigos" label="Copiar link da notícia" />
+              </div>
             </div>
           </div>
         </div>
