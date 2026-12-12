@@ -256,7 +256,6 @@ export default function AdminDashboardPage() {
           <img src="/abn-logo.png" alt="ABN Logo" width={36} height={36} style={{ objectFit: 'contain' }} />
           <div>
             <p className={styles.brandTitle}>Dashboard CMS — ABN AfroBiz Network</p>
-            <span className={styles.brandSub}>Edição em Tempo Real & Publicação GitHub</span>
           </div>
         </div>
 
