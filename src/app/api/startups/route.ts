@@ -28,6 +28,7 @@ export interface StartupDoc {
   summary: string;
   pitchDeckUrl?: string;
   pitchVideoUrl?: string;
+  images?: string[];
   status: StartupStatus;
   createdAt: string;
   updatedAt: string;
@@ -119,6 +120,7 @@ export async function GET(req: NextRequest) {
       summary: s.summary,
       pitchDeckUrl: s.pitchDeckUrl || undefined,
       pitchVideoUrl: s.pitchVideoUrl || undefined,
+      images: Array.isArray(s.images) ? s.images.filter(Boolean) : undefined,
       status: s.status,
     }));
 
@@ -261,6 +263,105 @@ export async function POST(req: NextRequest) {
         { $set: { status, updatedAt: nowIso } }
       );
       return NextResponse.json({ ok: true, id, status });
+    }
+
+    if (action === 'create_startup' || action === 'update_startup') {
+      const name = cleanStr(body.name, 100);
+      const founder = cleanStr(body.founder, 100);
+      const email = cleanStr(body.email, 120);
+      const whatsapp = cleanStr(body.whatsapp, 40);
+      const country = cleanStr(body.country, 60) || 'Moçambique';
+      const sector = cleanStr(body.sector, 80) || 'Geral';
+      const stage = cleanStr(body.stage, 50) || 'MVP';
+      const fundingAmount = cleanStr(body.fundingAmount, 80);
+      const useOfFunds = cleanStr(body.useOfFunds, 500);
+      const estimates = cleanStr(body.estimates, 600);
+      const summary = cleanStr(body.summary, 1500);
+      const pitchDeckUrl = cleanStr(body.pitchDeckUrl, 400);
+      const pitchVideoUrl = cleanStr(body.pitchVideoUrl, 400);
+      const validStatuses: StartupStatus[] = ['pendente', 'em_analise', 'verificada', 'rejeitada'];
+      const rawStatus = cleanStr(body.status, 30) as StartupStatus;
+      const status: StartupStatus = validStatuses.includes(rawStatus) ? rawStatus : 'verificada';
+
+      const images = Array.isArray(body.images)
+        ? body.images
+            .filter((img): img is string => typeof img === 'string' && img.trim().length > 0)
+            .map((img) => img.trim().slice(0, 400))
+            .slice(0, 10)
+        : [];
+
+      if (!name || !fundingAmount || !summary) {
+        return NextResponse.json(
+          { error: 'Preencha pelo menos o nome, o valor pretendido e o resumo.' },
+          { status: 400 }
+        );
+      }
+
+      if (!isValidHttpUrl(pitchDeckUrl) || !isValidHttpUrl(pitchVideoUrl)) {
+        return NextResponse.json(
+          { error: 'Os links de Pitch Deck e Vídeo devem começar com https:// ou http://.' },
+          { status: 400 }
+        );
+      }
+
+      if (action === 'create_startup') {
+        const id = `st-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+        const doc: StartupDoc = {
+          _id: `startup:${id}`,
+          docType: 'startup_application',
+          id,
+          name,
+          founder: founder || 'Equipa ABN',
+          email: email || '',
+          whatsapp,
+          country,
+          sector,
+          stage,
+          fundingAmount,
+          useOfFunds,
+          estimates,
+          summary,
+          ...(pitchDeckUrl ? { pitchDeckUrl } : {}),
+          ...(pitchVideoUrl ? { pitchVideoUrl } : {}),
+          ...(images.length > 0 ? { images } : {}),
+          status,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        };
+        await db.collection<StartupDoc>(COLLECTION).insertOne(doc);
+        return NextResponse.json({ ok: true, startup: doc });
+      }
+
+      const id = cleanStr(body.id, 80);
+      if (!id) {
+        return NextResponse.json({ error: 'ID inválido.' }, { status: 400 });
+      }
+
+      const updateFields: Record<string, unknown> = {
+        name,
+        founder,
+        email,
+        whatsapp,
+        country,
+        sector,
+        stage,
+        fundingAmount,
+        useOfFunds,
+        estimates,
+        summary,
+        pitchDeckUrl: pitchDeckUrl || '',
+        pitchVideoUrl: pitchVideoUrl || '',
+        images,
+        status,
+        updatedAt: nowIso,
+      };
+
+      await db.collection<StartupDoc>(COLLECTION).updateOne(
+        { _id: `startup:${id}` },
+        { $set: updateFields }
+      );
+      const updated = await db.collection<StartupDoc>(COLLECTION).findOne({ _id: `startup:${id}` });
+      return NextResponse.json({ ok: true, startup: updated });
     }
 
     if (action === 'delete_startup') {

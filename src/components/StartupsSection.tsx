@@ -16,6 +16,7 @@ interface PublicStartup {
   summary: string;
   pitchDeckUrl?: string;
   pitchVideoUrl?: string;
+  images?: string[];
 }
 
 function getEmbedVideoUrl(rawUrl?: string): string | null {
@@ -63,6 +64,7 @@ export default function StartupsSection() {
   const [invBusy, setInvBusy] = useState(false);
   const [invMsg, setInvMsg] = useState<string | null>(null);
   const [invErr, setInvErr] = useState<string | null>(null);
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -193,7 +195,7 @@ export default function StartupsSection() {
                   <span className={styles.stageBadge}>{st.stage}</span>
                 </div>
 
-                {embedUrl && (
+                {embedUrl ? (
                   <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%', borderRadius: '10px', overflow: 'hidden', background: '#000' }}>
                     <iframe
                       src={embedUrl}
@@ -203,6 +205,34 @@ export default function StartupsSection() {
                       allowFullScreen
                       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
                     />
+                  </div>
+                ) : (st.images || []).length > 0 ? (
+                  <img
+                    src={st.images![0]}
+                    alt={st.name}
+                    onClick={() => setLightboxImg(st.images![0])}
+                    style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '10px', cursor: 'zoom-in' }}
+                  />
+                ) : null}
+
+                {(st.images || []).length > (embedUrl ? 0 : 1) && (
+                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    {(embedUrl ? st.images! : st.images!.slice(1)).map((imgUrl, i) => (
+                      <img
+                        key={`${imgUrl}-${i}`}
+                        src={imgUrl}
+                        alt={`${st.name} ${i + 1}`}
+                        onClick={() => setLightboxImg(imgUrl)}
+                        style={{
+                          width: '56px',
+                          height: '44px',
+                          objectFit: 'cover',
+                          borderRadius: '6px',
+                          border: '1px solid #e5e7eb',
+                          cursor: 'zoom-in',
+                        }}
+                      />
+                    ))}
                   </div>
                 )}
 
@@ -498,6 +528,26 @@ export default function StartupsSection() {
                 {invBusy ? 'A enviar...' : 'Enviar interesse à equipa ABN'}
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {lightboxImg && (
+        <div className={styles.modalOverlay} onClick={() => setLightboxImg(null)}>
+          <div style={{ position: 'relative', maxWidth: '90vw', maxHeight: '90vh' }} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={() => setLightboxImg(null)}
+              aria-label="Fechar"
+            >
+              &times;
+            </button>
+            <img
+              src={lightboxImg}
+              alt="Imagem da startup"
+              style={{ maxWidth: '90vw', maxHeight: '85vh', borderRadius: '12px', display: 'block', objectFit: 'contain' }}
+            />
           </div>
         </div>
       )}
