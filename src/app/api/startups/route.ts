@@ -27,6 +27,7 @@ export interface StartupDoc {
   estimates: string;
   summary: string;
   pitchDeckUrl?: string;
+  pitchVideoUrl?: string;
   status: StartupStatus;
   createdAt: string;
   updatedAt: string;
@@ -117,6 +118,7 @@ export async function GET(req: NextRequest) {
       estimates: s.estimates,
       summary: s.summary,
       pitchDeckUrl: s.pitchDeckUrl || undefined,
+      pitchVideoUrl: s.pitchVideoUrl || undefined,
       status: s.status,
     }));
 
@@ -147,6 +149,7 @@ export async function POST(req: NextRequest) {
       const estimates = cleanStr(body.estimates, 600);
       const summary = cleanStr(body.summary, 1200);
       const pitchDeckUrl = cleanStr(body.pitchDeckUrl, 400);
+      const pitchVideoUrl = cleanStr(body.pitchVideoUrl, 400);
 
       if (!name || !founder || !email || !fundingAmount || !summary) {
         return NextResponse.json(
@@ -158,6 +161,13 @@ export async function POST(req: NextRequest) {
       if (!isValidHttpUrl(pitchDeckUrl)) {
         return NextResponse.json(
           { error: 'O link do Pitch Deck (PDF) deve começar com https:// ou http://.' },
+          { status: 400 }
+        );
+      }
+
+      if (!isValidHttpUrl(pitchVideoUrl)) {
+        return NextResponse.json(
+          { error: 'O link do Vídeo Pitch deve começar com https:// ou http://.' },
           { status: 400 }
         );
       }
@@ -179,6 +189,7 @@ export async function POST(req: NextRequest) {
         estimates,
         summary,
         ...(pitchDeckUrl ? { pitchDeckUrl } : {}),
+        ...(pitchVideoUrl ? { pitchVideoUrl } : {}),
         status: 'pendente',
         createdAt: nowIso,
         updatedAt: nowIso,

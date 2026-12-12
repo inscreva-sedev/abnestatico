@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { BadgeCheck, Clock, ExternalLink, RefreshCw, Trash2, XCircle } from 'lucide-react';
+import { BadgeCheck, Clock, ExternalLink, PlayCircle, RefreshCw, Trash2, XCircle } from 'lucide-react';
 import styles from '@/app/admin/admin.module.css';
 
 type StartupStatus = 'pendente' | 'em_analise' | 'verificada' | 'rejeitada';
@@ -20,6 +20,7 @@ interface AdminStartup {
   estimates: string;
   summary: string;
   pitchDeckUrl?: string;
+  pitchVideoUrl?: string;
   status: StartupStatus;
   createdAt: string;
 }
@@ -249,16 +250,31 @@ export default function AdminStartupsPanel({ adminPinHash }: { adminPinHash: str
                   </p>
                 )}
 
-                {st.pitchDeckUrl && (
-                  <a
-                    href={st.pitchDeckUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.btnSecondary}
-                    style={{ width: 'fit-content', textDecoration: 'none' }}
-                  >
-                    <ExternalLink size={14} /> Abrir Pitch Deck (PDF)
-                  </a>
+                {(st.pitchDeckUrl || st.pitchVideoUrl) && (
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    {st.pitchDeckUrl && (
+                      <a
+                        href={st.pitchDeckUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.btnSecondary}
+                        style={{ width: 'fit-content', textDecoration: 'none' }}
+                      >
+                        <ExternalLink size={14} /> Abrir Pitch Deck (PDF)
+                      </a>
+                    )}
+                    {st.pitchVideoUrl && (
+                      <a
+                        href={st.pitchVideoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.btnSecondary}
+                        style={{ width: 'fit-content', textDecoration: 'none' }}
+                      >
+                        <PlayCircle size={14} /> Abrir Vídeo Pitch
+                      </a>
+                    )}
+                  </div>
                 )}
 
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.5rem', borderTop: '1px solid #f0f1ed' }}>

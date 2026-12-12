@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { BadgeCheck, FileText, Rocket, TrendingUp } from 'lucide-react';
+import { BadgeCheck, FileText, PlayCircle, Rocket, TrendingUp } from 'lucide-react';
 import styles from './StartupsSection.module.css';
 
 interface PublicStartup {
@@ -15,6 +15,17 @@ interface PublicStartup {
   estimates: string;
   summary: string;
   pitchDeckUrl?: string;
+  pitchVideoUrl?: string;
+}
+
+function getEmbedVideoUrl(rawUrl?: string): string | null {
+  if (!rawUrl) return null;
+  const trimmed = rawUrl.trim();
+  const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+  if (ytMatch?.[1]) return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+  const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch?.[1]) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+  return null;
 }
 
 const INITIAL_STARTUP_FORM = {
@@ -30,6 +41,7 @@ const INITIAL_STARTUP_FORM = {
   estimates: '',
   summary: '',
   pitchDeckUrl: '',
+  pitchVideoUrl: '',
 };
 
 export default function StartupsSection() {
@@ -170,7 +182,9 @@ export default function StartupsSection() {
 
         {!loading && startups.length > 0 ? (
           <div className={styles.grid}>
-            {startups.map((st) => (
+            {startups.map((st) => {
+              const embedUrl = getEmbedVideoUrl(st.pitchVideoUrl);
+              return (
               <article key={st.id} className={styles.card}>
                 <div className={styles.cardTop}>
                   <span className={styles.verifiedBadge}>
@@ -178,6 +192,19 @@ export default function StartupsSection() {
                   </span>
                   <span className={styles.stageBadge}>{st.stage}</span>
                 </div>
+
+                {embedUrl && (
+                  <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%', borderRadius: '10px', overflow: 'hidden', background: '#000' }}>
+                    <iframe
+                      src={embedUrl}
+                      title={`Vídeo Pitch - ${st.name}`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                    />
+                  </div>
+                )}
 
                 <div>
                   <h3 className={styles.cardTitle}>{st.name}</h3>
@@ -221,9 +248,20 @@ export default function StartupsSection() {
                       <FileText size={14} /> Pitch Deck
                     </a>
                   )}
+                  {st.pitchVideoUrl && !embedUrl && (
+                    <a
+                      href={st.pitchVideoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.btnPdf}
+                    >
+                      <PlayCircle size={14} /> Vídeo Pitch
+                    </a>
+                  )}
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <div className={styles.emptyCard}>
@@ -392,6 +430,17 @@ export default function StartupsSection() {
                   value={applyForm.pitchDeckUrl}
                   onChange={(e) => setApplyForm({ ...applyForm, pitchDeckUrl: e.target.value })}
                   placeholder="https://..."
+                />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Link do Vídeo Pitch (YouTube / Vimeo — opcional)</label>
+                <input
+                  type="url"
+                  className={styles.input}
+                  value={applyForm.pitchVideoUrl}
+                  onChange={(e) => setApplyForm({ ...applyForm, pitchVideoUrl: e.target.value })}
+                  placeholder="https://www.youtube.com/watch?v=..."
                 />
               </div>
 
