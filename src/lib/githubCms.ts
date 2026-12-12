@@ -163,6 +163,19 @@ function replaceDataUrlsInObject(
   return value;
 }
 
+function findUnresolvedDataUrls(value: unknown, path = 'root'): string[] {
+  if (typeof value === 'string') {
+    return value.startsWith('data:') ? [path] : [];
+  }
+  if (Array.isArray(value)) {
+    return value.flatMap((v, i) => findUnresolvedDataUrls(v, `${path}[${i}]`));
+  }
+  if (value && typeof value === 'object') {
+    return Object.entries(value).flatMap(([k, v]) => findUnresolvedDataUrls(v, `${path}.${k}`));
+  }
+  return [];
+}
+
 export async function publishSiteContentToGitHub(
   rawCfg: GitHubConfig,
   content: SiteContent,
@@ -180,16 +193,29 @@ export async function publishSiteContentToGitHub(
 
   const urlMap: Record<string, string> = {};
   for (const upload of usedUploads) {
+    const isPdf = upload.targetPath.toLowerCase().endsWith('.pdf') || upload.mimeType === 'application/pdf';
+    if (upload.sizeBytes && upload.sizeBytes > 25 * 1024 * 1024) {
+      throw new Error(
+        `O ficheiro "${upload.fileName || upload.publicUrl}" ultrapassa o limite de 25 MB do GitHub. Reduza o tamanho ou use um link externo (ex.: Google Drive).`
+      );
+    }
     await putGitHubFile(
       cfg,
       upload.targetPath,
       upload.base64Data,
-      `CMS ABN: carregar imagem ${upload.publicUrl}`
+      `CMS ABN: carregar ${isPdf ? 'PDF' : 'imagem'} ${upload.publicUrl}`
     );
     urlMap[upload.previewDataUrl] = upload.publicUrl;
   }
 
   const cleanContent = replaceDataUrlsInObject(content, urlMap) as SiteContent;
+  const unresolved = findUnresolvedDataUrls(cleanContent);
+  if (unresolved.length > 0) {
+    throw new Error(
+      `Existem ${unresolved.length} ficheiro(s) carregado(s) sem registo pendente (${unresolved.slice(0, 3).join(', ')}). Recarregue essa imagem/PDF antes de publicar.`
+    );
+  }
+
   const jsonText = JSON.stringify(cleanContent, null, 2) + '\n';
   const commitSha = await putGitHubFile(
     cfg,

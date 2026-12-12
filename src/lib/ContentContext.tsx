@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import rawDefaultContent from '@/data/siteContent.json';
 import type { SiteContent } from '@/types/siteContent';
+import { idbDelete, idbGet, idbSet } from '@/lib/cmsStorage';
 
 export const DRAFT_STORAGE_KEY = 'abn_cms_draft_v1';
 export const UPLOADS_STORAGE_KEY = 'abn_cms_pending_uploads_v1';
@@ -11,10 +12,13 @@ export const defaultSiteContent = rawDefaultContent as unknown as SiteContent;
 
 export interface PendingUpload {
   id: string;
-  targetPath: string; // e.g. public/uploads/1234-photo.jpg
-  publicUrl: string;  // e.g. /uploads/1234-photo.jpg
+  targetPath: string; // e.g. public/uploads/1234-photo.jpg or public/uploads/1234-doc.pdf
+  publicUrl: string;  // e.g. /uploads/1234-photo.jpg or /uploads/1234-doc.pdf
   base64Data: string; // raw base64 without data: prefix
   previewDataUrl: string;
+  fileName?: string;
+  mimeType?: string;
+  sizeBytes?: number;
 }
 
 function isPlainObject(val: unknown): val is Record<string, unknown> {
@@ -44,6 +48,9 @@ function deepMerge<T>(base: T, override: unknown): T {
 interface ContentContextValue {
   content: SiteContent;
   hasLocalDraft: boolean;
+  lastSavedAt: number | null;
+  storageError: string | null;
+  clearStorageError: () => void;
   updateAndSaveDraft: (next: SiteContent) => void;
   resetLocalDraft: () => void;
   pendingUploads: Record<string, PendingUpload>;
@@ -54,6 +61,9 @@ interface ContentContextValue {
 const ContentContext = createContext<ContentContextValue>({
   content: defaultSiteContent,
   hasLocalDraft: false,
+  lastSavedAt: null,
+  storageError: null,
+  clearStorageError: () => {},
   updateAndSaveDraft: () => {},
   resetLocalDraft: () => {},
   pendingUploads: {},
@@ -61,49 +71,93 @@ const ContentContext = createContext<ContentContextValue>({
   clearPendingUploads: () => {},
 });
 
+function formatStorageError(err: unknown): string {
+  const msg = err instanceof Error ? err.message : String(err);
+  if (msg.toLowerCase().includes('quota')) {
+    return 'Espaço local do navegador cheio ao guardar rascunho. Publique no GitHub ou remova ficheiros muito pesados.';
+  }
+  return `Não foi possível guardar o rascunho localmente: ${msg}`;
+}
+
 export function ContentProvider({ children }: { children: React.ReactNode }) {
   const [content, setContent] = useState<SiteContent>(defaultSiteContent);
   const [hasLocalDraft, setHasLocalDraft] = useState(false);
+  const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
+  const [storageError, setStorageError] = useState<string | null>(null);
   const [pendingUploads, setPendingUploads] = useState<Record<string, PendingUpload>>({});
 
   useEffect(() => {
     let active = true;
-    queueMicrotask(() => {
-      if (!active) return;
+    (async () => {
       try {
-        const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
-        if (savedDraft) {
-          const parsed = JSON.parse(savedDraft);
-          setContent(deepMerge(defaultSiteContent, parsed));
+        const idbDraft = await idbGet<SiteContent>(DRAFT_STORAGE_KEY);
+        if (active && idbDraft) {
+          setContent(deepMerge(defaultSiteContent, idbDraft));
           setHasLocalDraft(true);
+        } else if (active) {
+          const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (savedDraft) {
+            const parsed = JSON.parse(savedDraft);
+            setContent(deepMerge(defaultSiteContent, parsed));
+            setHasLocalDraft(true);
+          }
         }
-        const savedUploads = localStorage.getItem(UPLOADS_STORAGE_KEY);
-        if (savedUploads) {
-          setPendingUploads(JSON.parse(savedUploads));
+
+        const idbUploads = await idbGet<Record<string, PendingUpload>>(UPLOADS_STORAGE_KEY);
+        if (active && idbUploads) {
+          setPendingUploads(idbUploads);
+        } else if (active) {
+          const savedUploads = localStorage.getItem(UPLOADS_STORAGE_KEY);
+          if (savedUploads) {
+            setPendingUploads(JSON.parse(savedUploads));
+          }
         }
       } catch {
-        // Ignore corrupt localStorage entries safely
+        // Ignore corrupt storage entries safely on initial load
       }
-    });
+    })();
     return () => {
       active = false;
     };
   }, []);
 
+  const clearStorageError = useCallback(() => {
+    setStorageError(null);
+  }, []);
+
   const updateAndSaveDraft = useCallback((next: SiteContent) => {
     setContent(next);
     setHasLocalDraft(true);
-    try {
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Handle quota error gracefully in UI
-    }
+    setStorageError(null);
+
+    void idbSet(DRAFT_STORAGE_KEY, next)
+      .then(() => {
+        setLastSavedAt(Date.now());
+        // Clean legacy localStorage copy so it doesn't hit the 5MB quota
+        try {
+          localStorage.removeItem(DRAFT_STORAGE_KEY);
+        } catch {
+          // Ignore
+        }
+      })
+      .catch(() => {
+        try {
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(next));
+          setLastSavedAt(Date.now());
+        } catch (err) {
+          setStorageError(formatStorageError(err));
+        }
+      });
   }, []);
 
   const resetLocalDraft = useCallback(() => {
     setContent(defaultSiteContent);
     setHasLocalDraft(false);
+    setLastSavedAt(null);
+    setStorageError(null);
     setPendingUploads({});
+    void idbDelete(DRAFT_STORAGE_KEY);
+    void idbDelete(UPLOADS_STORAGE_KEY);
     try {
       localStorage.removeItem(DRAFT_STORAGE_KEY);
       localStorage.removeItem(UPLOADS_STORAGE_KEY);
@@ -113,19 +167,31 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const registerPendingUpload = useCallback((upload: PendingUpload) => {
+    setStorageError(null);
     setPendingUploads((prev) => {
       const next = { ...prev, [upload.previewDataUrl]: upload };
-      try {
-        localStorage.setItem(UPLOADS_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore quota warning if uploads exceed storage
-      }
+      void idbSet(UPLOADS_STORAGE_KEY, next)
+        .then(() => {
+          try {
+            localStorage.removeItem(UPLOADS_STORAGE_KEY);
+          } catch {
+            // Ignore
+          }
+        })
+        .catch(() => {
+          try {
+            localStorage.setItem(UPLOADS_STORAGE_KEY, JSON.stringify(next));
+          } catch (err) {
+            setStorageError(formatStorageError(err));
+          }
+        });
       return next;
     });
   }, []);
 
   const clearPendingUploads = useCallback(() => {
     setPendingUploads({});
+    void idbDelete(UPLOADS_STORAGE_KEY);
     try {
       localStorage.removeItem(UPLOADS_STORAGE_KEY);
     } catch {
@@ -138,6 +204,9 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       value={{
         content,
         hasLocalDraft,
+        lastSavedAt,
+        storageError,
+        clearStorageError,
         updateAndSaveDraft,
         resetLocalDraft,
         pendingUploads,

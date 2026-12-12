@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { ArrowDown, ArrowUp, Plus, Trash2, Upload } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowDown, ArrowUp, FileText, Plus, Trash2, Upload, X } from 'lucide-react';
 import type { PendingUpload } from '@/lib/ContentContext';
 import styles from '@/app/admin/admin.module.css';
 
@@ -148,10 +148,13 @@ export function ImageField({
   onChange: (next: string) => void;
   registerUpload: (upload: PendingUpload) => void;
 }) {
+  const [error, setError] = useState<string | null>(null);
+
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    setError(null);
     try {
       const { dataUrl, base64Data, ext } = await compressImageFile(file);
       const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase() || 'imagem';
@@ -162,10 +165,13 @@ export function ImageField({
         publicUrl: `/uploads/${fileName}`,
         base64Data,
         previewDataUrl: dataUrl,
+        fileName: file.name,
+        mimeType: file.type,
+        sizeBytes: Math.round((base64Data.length * 3) / 4),
       });
       onChange(dataUrl);
-    } catch {
-      // Ignore unreadable file cleanly
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Falha ao carregar imagem.');
     }
   };
 
@@ -191,7 +197,125 @@ export function ImageField({
             <span>Carregar foto do computador</span>
             <input type="file" accept="image/*" onChange={handleFile} style={{ display: 'none' }} />
           </label>
+          {error && <span style={{ fontSize: '0.78rem', color: '#b91c1c', fontWeight: 600 }}>{error}</span>}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function PdfField({
+  label,
+  value,
+  onChange,
+  registerUpload,
+}: {
+  label: string;
+  value: string;
+  onChange: (next: string) => void;
+  registerUpload: (upload: PendingUpload) => void;
+}) {
+  const [error, setError] = useState<string | null>(null);
+  const [pickedInfo, setPickedInfo] = useState<string | null>(null);
+
+  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setError(null);
+
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      setError('Selecione apenas ficheiros PDF (.pdf).');
+      return;
+    }
+
+    const MAX_BYTES = 20 * 1024 * 1024; // 20 MB (limite seguro abaixo dos 25 MB da API GitHub)
+    if (file.size > MAX_BYTES) {
+      setError(`O PDF tem ${formatFileSize(file.size)}. O limite máximo para envio direto é 20 MB — comprima o ficheiro ou cole um link externo (ex.: Google Drive).`);
+      return;
+    }
+
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Falha ao ler ficheiro PDF.'));
+        reader.onload = () => {
+          const result = typeof reader.result === 'string' ? reader.result : '';
+          if (!result) reject(new Error('Ficheiro PDF vazio.'));
+          else resolve(result);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const base64Data = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+      const baseName = file.name.replace(/\.pdf$/i, '').replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase() || 'documento';
+      const fileName = `${Date.now()}-${baseName}.pdf`;
+
+      registerUpload({
+        id: fileName,
+        targetPath: `public/uploads/${fileName}`,
+        publicUrl: `/uploads/${fileName}`,
+        base64Data,
+        previewDataUrl: dataUrl,
+        fileName: file.name,
+        mimeType: 'application/pdf',
+        sizeBytes: file.size,
+      });
+
+      setPickedInfo(`${file.name} (${formatFileSize(file.size)})`);
+      onChange(dataUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao processar PDF.');
+    }
+  };
+
+  return (
+    <div className={styles.field}>
+      <label className={styles.label}>{label}</label>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+        <input
+          type="text"
+          className={styles.input}
+          value={
+            value.startsWith('data:')
+              ? `[Novo PDF carregado${pickedInfo ? `: ${pickedInfo}` : ''} — será enviado ao publicar]`
+              : value
+          }
+          onChange={(e) => {
+            setPickedInfo(null);
+            onChange(e.target.value);
+          }}
+          placeholder="/uploads/documento.pdf ou https://... (opcional)"
+        />
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <label className={styles.btnSecondary} style={{ width: 'fit-content' }}>
+            <FileText size={14} />
+            <span>Carregar PDF do computador</span>
+            <input type="file" accept="application/pdf,.pdf" onChange={handleFile} style={{ display: 'none' }} />
+          </label>
+          {value && (
+            <button
+              type="button"
+              className={styles.btnDanger}
+              onClick={() => {
+                setPickedInfo(null);
+                setError(null);
+                onChange('');
+              }}
+            >
+              <X size={13} />
+              <span>Remover PDF</span>
+            </button>
+          )}
+        </div>
+        {error && <span style={{ fontSize: '0.78rem', color: '#b91c1c', fontWeight: 600 }}>{error}</span>}
       </div>
     </div>
   );

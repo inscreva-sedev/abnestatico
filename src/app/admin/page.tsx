@@ -49,6 +49,9 @@ export default function AdminDashboardPage() {
   const {
     content,
     hasLocalDraft,
+    lastSavedAt,
+    storageError,
+    clearStorageError,
     updateAndSaveDraft,
     resetLocalDraft,
     pendingUploads,
@@ -325,6 +328,19 @@ export default function AdminDashboardPage() {
         </aside>
 
         <main className={styles.mainContent}>
+          {storageError && (
+            <div className={styles.errorBox} style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
+              <span>{storageError}</span>
+              <button type="button" className={styles.btnSecondary} onClick={clearStorageError}>
+                Fechar
+              </button>
+            </div>
+          )}
+          {lastSavedAt && hasLocalDraft && !storageError && activeTab !== 'publish' && (
+            <div style={{ fontSize: '0.78rem', color: '#065f46', marginBottom: '0.85rem', fontWeight: 600 }}>
+              Rascunho guardado automaticamente neste navegador às {new Date(lastSavedAt).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}. Para tornar público para todos, clique em &quot;Publicar no Site&quot;.
+            </div>
+          )}
           {activeTab === 'publish' && (
             <AdminPublishPanel
               content={content}

@@ -83,7 +83,7 @@ export default function AdminPublishPanel({
       const result = await publishSiteContentToGitHub(ghConfig, content, pendingUploads);
       onPublishSuccess(result.publishedContent);
       setPublishMessage(
-        `Publicado com sucesso no GitHub (commit ${result.commitSha.slice(0, 7)}) com ${result.uploadedCount} nova(s) imagem(ns). O Vercel irá reconstruir o site automaticamente para todos os visitantes em ~1 minuto.`
+        `Publicado com sucesso no GitHub (commit ${result.commitSha.slice(0, 7)}) com ${result.uploadedCount} novo(s) ficheiro(s). O Vercel irá reconstruir o site automaticamente para todos os visitantes em ~1 minuto.`
       );
     } catch (err) {
       setPublishError(err instanceof Error ? err.message : 'Erro desconhecido ao publicar no GitHub.');
@@ -170,7 +170,7 @@ export default function AdminPublishPanel({
         <div className={styles.cardTitleRow}>
           <h3 className={styles.cardHeading}>Ligação GitHub (Publicação Automática no Vercel)</h3>
           <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>
-            Imagens pendentes: {Object.keys(pendingUploads).length}
+            Ficheiros pendentes (imagens/PDFs): {Object.keys(pendingUploads).length}
           </span>
         </div>
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { FileText } from 'lucide-react';
 import styles from './Articles.module.css';
 import type { StaticArticle } from '@/data/staticData';
 import { useSiteContent } from '@/lib/ContentContext';
@@ -97,12 +98,26 @@ export default function Articles() {
                     <span className={styles.date}>{item.date}</span>
                   </div>
                   <p className={styles.desc}>{item.desc}</p>
-                  <button
-                    className={styles.readMoreBtn}
-                    onClick={() => setSelectedArticle(item)}
-                  >
-                    Ler mais
-                  </button>
+                  <div className={styles.cardActions}>
+                    <button
+                      className={styles.readMoreBtn}
+                      onClick={() => setSelectedArticle(item)}
+                    >
+                      Ler mais
+                    </button>
+                    {item.pdfUrl && (
+                      <a
+                        href={item.pdfUrl}
+                        target={item.pdfUrl.startsWith('data:') ? undefined : '_blank'}
+                        rel={item.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
+                        download={item.pdfUrl.startsWith('data:') ? `${item.pdfLabel || 'documento'}.pdf` : undefined}
+                        className={styles.pdfLink}
+                      >
+                        <FileText size={14} />
+                        <span>{item.pdfLabel || 'Ver PDF'}</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             );
@@ -136,6 +151,18 @@ export default function Articles() {
               <h3 className={styles.modalTitle}>{selectedArticle.title}</h3>
               <span className={styles.date}>{selectedArticle.date}</span>
               <div className={styles.modalText}>{selectedArticle.desc}</div>
+              {selectedArticle.pdfUrl && (
+                <a
+                  href={selectedArticle.pdfUrl}
+                  target={selectedArticle.pdfUrl.startsWith('data:') ? undefined : '_blank'}
+                  rel={selectedArticle.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
+                  download={selectedArticle.pdfUrl.startsWith('data:') ? `${selectedArticle.pdfLabel || 'documento'}.pdf` : undefined}
+                  className={styles.modalPdfBtn}
+                >
+                  <FileText size={16} />
+                  <span>{selectedArticle.pdfLabel || 'Abrir / Descarregar PDF'}</span>
+                </a>
+              )}
             </div>
           </div>
         </div>

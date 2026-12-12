@@ -36,6 +36,8 @@ export interface StaticArticle {
   date: string;
   desc: string;
   img: string;
+  pdfUrl?: string;
+  pdfLabel?: string;
 }
 
 export interface StaticParticipantVoice {

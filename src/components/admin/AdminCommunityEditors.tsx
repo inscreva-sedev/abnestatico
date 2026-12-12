@@ -7,6 +7,7 @@ import type { PendingUpload } from '@/lib/ContentContext';
 import {
   ArrayItemCard,
   ImageField,
+  PdfField,
   SelectField,
   StringListEditor,
   TextAreaField,
@@ -136,6 +137,26 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
               onChange({ ...content, articles: { ...articles, items } });
             }}
             registerUpload={registerUpload}
+          />
+          <PdfField
+            label="Documento PDF (opcional — edital, comunicado, programa...)"
+            value={art.pdfUrl || ''}
+            onChange={(v) => {
+              const items = [...articles.items];
+              items[idx] = { ...art, pdfUrl: v || undefined };
+              onChange({ ...content, articles: { ...articles, items } });
+            }}
+            registerUpload={registerUpload}
+          />
+          <TextField
+            label="Texto do botão PDF (opcional)"
+            value={art.pdfLabel || ''}
+            placeholder="Descarregar PDF"
+            onChange={(v) => {
+              const items = [...articles.items];
+              items[idx] = { ...art, pdfLabel: v || undefined };
+              onChange({ ...content, articles: { ...articles, items } });
+            }}
           />
           <TextAreaField
             label="Conteúdo Completo"
