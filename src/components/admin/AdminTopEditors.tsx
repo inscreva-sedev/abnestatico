@@ -7,6 +7,7 @@ import type { PendingUpload } from '@/lib/ContentContext';
 import {
   ArrayItemCard,
   ImageField,
+  PdfField,
   SelectField,
   StringListEditor,
   TextAreaField,
@@ -656,7 +657,7 @@ export function IndividualsAndCompaniesEditor({ content, onChange }: EditorProps
   );
 }
 
-export function OpportunitiesAndEventsEditor({ content, onChange }: EditorProps) {
+export function OpportunitiesAndEventsEditor({ content, onChange, registerUpload }: EditorProps) {
   const { opportunities, events, newMarkets } = content;
 
   return (
@@ -873,6 +874,26 @@ export function OpportunitiesAndEventsEditor({ content, onChange }: EditorProps)
               onChange({ ...content, events: { ...events, upcoming } });
             }}
           />
+          <PdfField
+            label="Programa / Brochura em PDF (opcional)"
+            value={ev.pdfUrl || ''}
+            onChange={(v) => {
+              const upcoming = [...events.upcoming];
+              upcoming[idx] = { ...ev, pdfUrl: v || undefined };
+              onChange({ ...content, events: { ...events, upcoming } });
+            }}
+            registerUpload={registerUpload}
+          />
+          <TextField
+            label="Texto do botão PDF (opcional)"
+            value={ev.pdfLabel || ''}
+            placeholder="Ver Programa (PDF)"
+            onChange={(v) => {
+              const upcoming = [...events.upcoming];
+              upcoming[idx] = { ...ev, pdfLabel: v || undefined };
+              onChange({ ...content, events: { ...events, upcoming } });
+            }}
+          />
         </ArrayItemCard>
       ))}
 
@@ -952,6 +973,26 @@ export function OpportunitiesAndEventsEditor({ content, onChange }: EditorProps)
             onChange={(v) => {
               const past = [...events.past];
               past[idx] = { ...ev, description: v };
+              onChange({ ...content, events: { ...events, past } });
+            }}
+          />
+          <PdfField
+            label="Relatório / Resumo em PDF (opcional)"
+            value={ev.pdfUrl || ''}
+            onChange={(v) => {
+              const past = [...events.past];
+              past[idx] = { ...ev, pdfUrl: v || undefined };
+              onChange({ ...content, events: { ...events, past } });
+            }}
+            registerUpload={registerUpload}
+          />
+          <TextField
+            label="Texto do botão PDF (opcional)"
+            value={ev.pdfLabel || ''}
+            placeholder="Ver Resumo (PDF)"
+            onChange={(v) => {
+              const past = [...events.past];
+              past[idx] = { ...ev, pdfLabel: v || undefined };
               onChange({ ...content, events: { ...events, past } });
             }}
           />

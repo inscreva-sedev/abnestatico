@@ -50,8 +50,10 @@ interface ContentContextValue {
   hasLocalDraft: boolean;
   lastSavedAt: number | null;
   storageError: string | null;
+  dbSource: 'loading' | 'mongodb' | 'default';
   clearStorageError: () => void;
   updateAndSaveDraft: (next: SiteContent) => void;
+  markPublished: (published: SiteContent) => void;
   resetLocalDraft: () => void;
   pendingUploads: Record<string, PendingUpload>;
   registerPendingUpload: (upload: PendingUpload) => void;
@@ -63,8 +65,10 @@ const ContentContext = createContext<ContentContextValue>({
   hasLocalDraft: false,
   lastSavedAt: null,
   storageError: null,
+  dbSource: 'loading',
   clearStorageError: () => {},
   updateAndSaveDraft: () => {},
+  markPublished: () => {},
   resetLocalDraft: () => {},
   pendingUploads: {},
   registerPendingUpload: () => {},
@@ -84,22 +88,27 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
   const [hasLocalDraft, setHasLocalDraft] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [storageError, setStorageError] = useState<string | null>(null);
+  const [dbSource, setDbSource] = useState<'loading' | 'mongodb' | 'default'>('loading');
   const [pendingUploads, setPendingUploads] = useState<Record<string, PendingUpload>>({});
 
   useEffect(() => {
     let active = true;
     (async () => {
+      let localDraftFound = false;
+
       try {
         const idbDraft = await idbGet<SiteContent>(DRAFT_STORAGE_KEY);
         if (active && idbDraft) {
           setContent(deepMerge(defaultSiteContent, idbDraft));
           setHasLocalDraft(true);
+          localDraftFound = true;
         } else if (active) {
           const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
           if (savedDraft) {
             const parsed = JSON.parse(savedDraft);
             setContent(deepMerge(defaultSiteContent, parsed));
             setHasLocalDraft(true);
+            localDraftFound = true;
           }
         }
 
@@ -114,6 +123,26 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         }
       } catch {
         // Ignore corrupt storage entries safely on initial load
+      }
+
+      try {
+        const res = await fetch('/api/content', { cache: 'no-store' });
+        if (!res.ok) {
+          if (active) setDbSource('default');
+          return;
+        }
+        const data = (await res.json()) as {
+          source?: 'mongodb' | 'default';
+          content?: SiteContent;
+        };
+        if (active) {
+          setDbSource(data.source === 'mongodb' ? 'mongodb' : 'default');
+          if (!localDraftFound && data.content) {
+            setContent(deepMerge(defaultSiteContent, data.content));
+          }
+        }
+      } catch {
+        if (active) setDbSource('default');
       }
     })();
     return () => {
@@ -150,8 +179,24 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       });
   }, []);
 
+  const markPublished = useCallback((published: SiteContent) => {
+    setContent(published);
+    setHasLocalDraft(false);
+    setLastSavedAt(Date.now());
+    setStorageError(null);
+    setDbSource('mongodb');
+    setPendingUploads({});
+    void idbDelete(DRAFT_STORAGE_KEY);
+    void idbDelete(UPLOADS_STORAGE_KEY);
+    try {
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+      localStorage.removeItem(UPLOADS_STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+  }, []);
+
   const resetLocalDraft = useCallback(() => {
-    setContent(defaultSiteContent);
     setHasLocalDraft(false);
     setLastSavedAt(null);
     setStorageError(null);
@@ -164,6 +209,17 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage error
     }
+    fetch('/api/content', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { source?: 'mongodb' | 'default'; content?: SiteContent } | null) => {
+        if (data?.content) {
+          setContent(deepMerge(defaultSiteContent, data.content));
+          setDbSource(data.source === 'mongodb' ? 'mongodb' : 'default');
+        } else {
+          setContent(defaultSiteContent);
+        }
+      })
+      .catch(() => setContent(defaultSiteContent));
   }, []);
 
   const registerPendingUpload = useCallback((upload: PendingUpload) => {
@@ -206,8 +262,10 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         hasLocalDraft,
         lastSavedAt,
         storageError,
+        dbSource,
         clearStorageError,
         updateAndSaveDraft,
+        markPublished,
         resetLocalDraft,
         pendingUploads,
         registerPendingUpload,

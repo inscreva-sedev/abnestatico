@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, Download, Globe, KeyRound, RotateCcw, Upload } from 'lucide-react';
+import { CheckCircle2, Database, Download, Globe, KeyRound, RotateCcw, Upload } from 'lucide-react';
 import type { SiteContent } from '@/types/siteContent';
 import { defaultSiteContent, PendingUpload } from '@/lib/ContentContext';
 import {
@@ -11,6 +11,7 @@ import {
   publishSiteContentToGitHub,
   testGitHubConnection,
 } from '@/lib/githubCms';
+import { publishSiteContentToMongo } from '@/lib/mongoCms';
 import { TextField } from './AdminFields';
 import styles from '@/app/admin/admin.module.css';
 
@@ -18,6 +19,7 @@ interface PublishPanelProps {
   content: SiteContent;
   hasLocalDraft: boolean;
   pendingUploads: Record<string, PendingUpload>;
+  adminPinHash: string;
   ghConfig: GitHubConfig;
   setGhConfig: (next: GitHubConfig) => void;
   externalError?: string | null;
@@ -32,6 +34,7 @@ export default function AdminPublishPanel({
   content,
   hasLocalDraft,
   pendingUploads,
+  adminPinHash,
   ghConfig,
   setGhConfig,
   externalError,
@@ -43,6 +46,7 @@ export default function AdminPublishPanel({
 }: PublishPanelProps) {
   const [testing, setTesting] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [publishingMongo, setPublishingMongo] = useState(false);
   const [publishMessage, setPublishMessage] = useState<string | null>(null);
   const [publishError, setPublishError] = useState<string | null>(null);
 
@@ -71,6 +75,24 @@ export default function AdminPublishPanel({
       setPublishError(err instanceof Error ? err.message : 'Erro ao testar ligação GitHub.');
     } finally {
       setTesting(false);
+    }
+  };
+
+  const handlePublishMongo = async () => {
+    setPublishingMongo(true);
+    setPublishError(null);
+    setPublishMessage(null);
+    onClearExternalError?.();
+    try {
+      const result = await publishSiteContentToMongo(content, pendingUploads, adminPinHash);
+      onPublishSuccess(result.publishedContent);
+      setPublishMessage(
+        `Publicado com sucesso no MongoDB (${result.uploadedCount} novo(s) ficheiro(s)). As alterações já estão ativas para todos os visitantes em tempo real!`
+      );
+    } catch (err) {
+      setPublishError(err instanceof Error ? err.message : 'Erro desconhecido ao gravar no MongoDB.');
+    } finally {
+      setPublishingMongo(false);
     }
   };
 
@@ -168,10 +190,32 @@ export default function AdminPublishPanel({
 
       <div className={styles.card}>
         <div className={styles.cardTitleRow}>
-          <h3 className={styles.cardHeading}>Ligação GitHub (Publicação Automática no Vercel)</h3>
+          <h3 className={styles.cardHeading}>Publicar Diretamente no MongoDB (Recomendado)</h3>
           <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>
             Ficheiros pendentes (imagens/PDFs): {Object.keys(pendingUploads).length}
           </span>
+        </div>
+
+        <p style={{ fontSize: '0.84rem', color: '#4b5563', margin: 0, lineHeight: 1.55 }}>
+          Grava todos os textos, imagens e PDFs diretamente na base de dados MongoDB sem precisar de Token GitHub. As alterações ficam logo visíveis para todos os visitantes.
+        </p>
+
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className={styles.btnGold}
+            onClick={handlePublishMongo}
+            disabled={publishingMongo || publishing || testing}
+          >
+            <Database size={15} />
+            <span>{publishingMongo ? 'A gravar no MongoDB...' : 'Gravar e Publicar no Site (MongoDB)'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.card}>
+        <div className={styles.cardTitleRow}>
+          <h3 className={styles.cardHeading}>Cópia Opcional para GitHub (Backup no Código)</h3>
         </div>
 
         <div className={styles.grid2}>

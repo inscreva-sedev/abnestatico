@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { Plus } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, Search } from 'lucide-react';
 import type { SiteContent } from '@/types/siteContent';
 import type { PendingUpload } from '@/lib/ContentContext';
 import {
@@ -24,17 +24,21 @@ interface EditorProps {
 
 export function ArticlesEditor({ content, onChange, registerUpload }: EditorProps) {
   const { articles } = content;
+  const [searchTerm, setSearchTerm] = useState('');
+  const normalizedQuery = searchTerm.trim().toLowerCase();
+
   return (
     <>
       <div className={styles.sectionHeader}>
         <div>
           <h2 className={styles.sectionTitle}>Notícias & Comunicados ({articles.items.length})</h2>
-          <p className={styles.sectionHint}>Adicione, edite ou remova notícias, histórias de sucesso e fotos de capa.</p>
+          <p className={styles.sectionHint}>Adicione, edite, oculte ou remova notícias, histórias de sucesso, fotos, PDFs e links externos.</p>
         </div>
         <button
           type="button"
           className={styles.btnForest}
-          onClick={() =>
+          onClick={() => {
+            setSearchTerm('');
             onChange({
               ...content,
               articles: {
@@ -52,8 +56,8 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
                   ...articles.items,
                 ],
               },
-            })
-          }
+            });
+          }}
         >
           <Plus size={15} /> Publicar Nova Notícia
         </button>
@@ -64,112 +68,165 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
           <TextField label="Etiqueta" value={articles.eyebrow} onChange={(v) => onChange({ ...content, articles: { ...articles, eyebrow: v } })} />
           <TextField label="Título da Secção" value={articles.title} onChange={(v) => onChange({ ...content, articles: { ...articles, title: v } })} />
         </div>
+        <div className={styles.field}>
+          <label className={styles.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+            <Search size={13} /> Pesquisar notícias
+          </label>
+          <input
+            type="search"
+            className={styles.input}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Filtrar por título, localização ou data..."
+          />
+        </div>
       </div>
 
-      {articles.items.map((art, idx) => (
-        <ArrayItemCard
-          key={art.id}
-          title={art.title || `Notícia #${idx + 1}`}
-          index={idx}
-          total={articles.items.length}
-          onMove={(dir) =>
-            onChange({
-              ...content,
-              articles: { ...articles, items: moveArrayItem(articles.items, idx, dir) },
-            })
-          }
-          onDelete={() =>
-            onChange({
-              ...content,
-              articles: { ...articles, items: articles.items.filter((_, i) => i !== idx) },
-            })
-          }
-        >
-          <div className={styles.grid2}>
+      {articles.items.map((art, idx) => {
+        if (normalizedQuery) {
+          const haystack = `${art.title} ${art.location} ${art.date} ${art.type}`.toLowerCase();
+          if (!haystack.includes(normalizedQuery)) return null;
+        }
+        return (
+          <ArrayItemCard
+            key={art.id}
+            title={`${art.hidden ? '[OCULTA] ' : ''}${art.title || `Notícia #${idx + 1}`}`}
+            index={idx}
+            total={articles.items.length}
+            onMove={(dir) =>
+              onChange({
+                ...content,
+                articles: { ...articles, items: moveArrayItem(articles.items, idx, dir) },
+              })
+            }
+            onDelete={() =>
+              onChange({
+                ...content,
+                articles: { ...articles, items: articles.items.filter((_, i) => i !== idx) },
+              })
+            }
+          >
+            <div className={styles.grid2}>
+              <TextField
+                label="Título"
+                value={art.title}
+                onChange={(v) => {
+                  const items = [...articles.items];
+                  items[idx] = { ...art, title: v };
+                  onChange({ ...content, articles: { ...articles, items } });
+                }}
+              />
+              <SelectField
+                label="Categoria"
+                value={art.type}
+                onChange={(v) => {
+                  const items = [...articles.items];
+                  items[idx] = { ...art, type: v as 'news' | 'sucesso' | 'comunicado' };
+                  onChange({ ...content, articles: { ...articles, items } });
+                }}
+                options={[
+                  { label: 'Notícia', value: 'news' },
+                  { label: 'História de Sucesso', value: 'sucesso' },
+                  { label: 'Comunicado', value: 'comunicado' },
+                ]}
+              />
+              <TextField
+                label="Localização"
+                value={art.location}
+                onChange={(v) => {
+                  const items = [...articles.items];
+                  items[idx] = { ...art, location: v };
+                  onChange({ ...content, articles: { ...articles, items } });
+                }}
+              />
+              <TextField
+                label="Data (AAAA-MM-DD)"
+                value={art.date}
+                onChange={(v) => {
+                  const items = [...articles.items];
+                  items[idx] = { ...art, date: v };
+                  onChange({ ...content, articles: { ...articles, items } });
+                }}
+              />
+              <SelectField
+                label="Visibilidade no site"
+                value={art.hidden ? 'hidden' : 'published'}
+                onChange={(v) => {
+                  const items = [...articles.items];
+                  items[idx] = { ...art, hidden: v === 'hidden' ? true : undefined };
+                  onChange({ ...content, articles: { ...articles, items } });
+                }}
+                options={[
+                  { label: 'Publicada (visível)', value: 'published' },
+                  { label: 'Oculta (rascunho)', value: 'hidden' },
+                ]}
+              />
+            </div>
+            <ImageField
+              label="Imagem de Capa"
+              value={art.img}
+              onChange={(v) => {
+                const items = [...articles.items];
+                items[idx] = { ...art, img: v };
+                onChange({ ...content, articles: { ...articles, items } });
+              }}
+              registerUpload={registerUpload}
+            />
+            <PdfField
+              label="Documento PDF (opcional — edital, comunicado, programa...)"
+              value={art.pdfUrl || ''}
+              onChange={(v) => {
+                const items = [...articles.items];
+                items[idx] = { ...art, pdfUrl: v || undefined };
+                onChange({ ...content, articles: { ...articles, items } });
+              }}
+              registerUpload={registerUpload}
+            />
             <TextField
-              label="Título"
-              value={art.title}
+              label="Texto do botão PDF (opcional)"
+              value={art.pdfLabel || ''}
+              placeholder="Descarregar PDF"
               onChange={(v) => {
                 const items = [...articles.items];
-                items[idx] = { ...art, title: v };
+                items[idx] = { ...art, pdfLabel: v || undefined };
                 onChange({ ...content, articles: { ...articles, items } });
               }}
             />
-            <SelectField
-              label="Categoria"
-              value={art.type}
+            <div className={styles.grid2}>
+              <TextField
+                label="Botão externo — Texto (opcional)"
+                value={art.ctaLabel || ''}
+                placeholder="Ex.: Inscrever-se"
+                onChange={(v) => {
+                  const items = [...articles.items];
+                  items[idx] = { ...art, ctaLabel: v || undefined };
+                  onChange({ ...content, articles: { ...articles, items } });
+                }}
+              />
+              <TextField
+                label="Botão externo — Link URL (opcional)"
+                value={art.ctaUrl || ''}
+                placeholder="https://..."
+                onChange={(v) => {
+                  const items = [...articles.items];
+                  items[idx] = { ...art, ctaUrl: v || undefined };
+                  onChange({ ...content, articles: { ...articles, items } });
+                }}
+              />
+            </div>
+            <TextAreaField
+              label="Conteúdo Completo"
+              value={art.desc}
               onChange={(v) => {
                 const items = [...articles.items];
-                items[idx] = { ...art, type: v as 'news' | 'sucesso' | 'comunicado' };
+                items[idx] = { ...art, desc: v };
                 onChange({ ...content, articles: { ...articles, items } });
               }}
-              options={[
-                { label: 'Notícia', value: 'news' },
-                { label: 'História de Sucesso', value: 'sucesso' },
-                { label: 'Comunicado', value: 'comunicado' },
-              ]}
+              rows={5}
             />
-            <TextField
-              label="Localização"
-              value={art.location}
-              onChange={(v) => {
-                const items = [...articles.items];
-                items[idx] = { ...art, location: v };
-                onChange({ ...content, articles: { ...articles, items } });
-              }}
-            />
-            <TextField
-              label="Data (AAAA-MM-DD)"
-              value={art.date}
-              onChange={(v) => {
-                const items = [...articles.items];
-                items[idx] = { ...art, date: v };
-                onChange({ ...content, articles: { ...articles, items } });
-              }}
-            />
-          </div>
-          <ImageField
-            label="Imagem de Capa"
-            value={art.img}
-            onChange={(v) => {
-              const items = [...articles.items];
-              items[idx] = { ...art, img: v };
-              onChange({ ...content, articles: { ...articles, items } });
-            }}
-            registerUpload={registerUpload}
-          />
-          <PdfField
-            label="Documento PDF (opcional — edital, comunicado, programa...)"
-            value={art.pdfUrl || ''}
-            onChange={(v) => {
-              const items = [...articles.items];
-              items[idx] = { ...art, pdfUrl: v || undefined };
-              onChange({ ...content, articles: { ...articles, items } });
-            }}
-            registerUpload={registerUpload}
-          />
-          <TextField
-            label="Texto do botão PDF (opcional)"
-            value={art.pdfLabel || ''}
-            placeholder="Descarregar PDF"
-            onChange={(v) => {
-              const items = [...articles.items];
-              items[idx] = { ...art, pdfLabel: v || undefined };
-              onChange({ ...content, articles: { ...articles, items } });
-            }}
-          />
-          <TextAreaField
-            label="Conteúdo Completo"
-            value={art.desc}
-            onChange={(v) => {
-              const items = [...articles.items];
-              items[idx] = { ...art, desc: v };
-              onChange({ ...content, articles: { ...articles, items } });
-            }}
-            rows={5}
-          />
-        </ArrayItemCard>
-      ))}
+          </ArrayItemCard>
+        );
+      })}
     </>
   );
 }
@@ -654,6 +711,16 @@ export function NetworkAndImpactEditor({ content, onChange, registerUpload }: Ed
               }}
               registerUpload={registerUpload}
             />
+            <TextField
+              label="Link de Vídeo YouTube / Vimeo (opcional — substitui a imagem)"
+              value={mg.videoUrl || ''}
+              placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/..."
+              onChange={(v) => {
+                const items = [...mediaGallery.items];
+                items[idx] = { ...mg, videoUrl: v || undefined };
+                onChange({ ...content, mediaGallery: { ...mediaGallery, items } });
+              }}
+            />
           </div>
         ))}
       </div>
@@ -917,6 +984,255 @@ export function VoicesAndFaqEditor({ content, onChange, registerUpload }: Editor
           </div>
         ))}
       </div>
+    </>
+  );
+}
+
+export function ResearchEditor({ content, onChange, registerUpload }: EditorProps) {
+  const research = content.research || {
+    eyebrow: 'Conhecimento & Publicações',
+    title: 'Artigos & Pesquisas',
+    subtitle: 'Estudos, relatórios e análises técnicas produzidos pela rede ABN.',
+    items: [],
+  };
+  const [searchTerm, setSearchTerm] = useState('');
+  const normalizedQuery = searchTerm.trim().toLowerCase();
+
+  const updateResearch = (next: typeof research) => {
+    onChange({ ...content, research: next });
+  };
+
+  return (
+    <>
+      <div className={styles.sectionHeader}>
+        <div>
+          <h2 className={styles.sectionTitle}>Artigos & Pesquisas ({research.items.length})</h2>
+          <p className={styles.sectionHint}>
+            Publique artigos, pesquisas, estudos e relatórios com resumo, texto completo, capa e PDF para download.
+          </p>
+        </div>
+        <button
+          type="button"
+          className={styles.btnForest}
+          onClick={() => {
+            setSearchTerm('');
+            updateResearch({
+              ...research,
+              items: [
+                {
+                  id: `res-${Date.now()}`,
+                  category: 'pesquisa',
+                  title: 'Nova Pesquisa / Artigo ABN',
+                  author: 'Equipa ABN',
+                  date: new Date().toISOString().slice(0, 10),
+                  summary: 'Breve resumo da pesquisa ou artigo...',
+                  body: 'Escreva aqui o conteúdo completo ou notas metodológicas...',
+                },
+                ...research.items,
+              ],
+            });
+          }}
+        >
+          <Plus size={15} /> Novo Artigo / Pesquisa
+        </button>
+      </div>
+
+      <div className={styles.card}>
+        <div className={styles.grid2}>
+          <TextField
+            label="Etiqueta"
+            value={research.eyebrow}
+            onChange={(v) => updateResearch({ ...research, eyebrow: v })}
+          />
+          <TextField
+            label="Título da Secção"
+            value={research.title}
+            onChange={(v) => updateResearch({ ...research, title: v })}
+          />
+        </div>
+        <TextField
+          label="Subtítulo"
+          value={research.subtitle}
+          onChange={(v) => updateResearch({ ...research, subtitle: v })}
+        />
+        <div className={styles.field}>
+          <label className={styles.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+            <Search size={13} /> Pesquisar artigos e pesquisas
+          </label>
+          <input
+            type="search"
+            className={styles.input}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Filtrar por título, autor, data ou categoria..."
+          />
+        </div>
+      </div>
+
+      {research.items.length === 0 && (
+        <div className={styles.card}>
+          <p style={{ margin: 0, color: '#4b5563', fontSize: '0.9rem' }}>
+            Ainda não existem artigos ou pesquisas. Clique em <strong>Novo Artigo / Pesquisa</strong> acima para começar — a secção aparece automaticamente na página inicial assim que houver pelo menos um item publicado.
+          </p>
+        </div>
+      )}
+
+      {research.items.map((item, idx) => {
+        if (normalizedQuery) {
+          const haystack = `${item.title} ${item.author} ${item.date} ${item.category}`.toLowerCase();
+          if (!haystack.includes(normalizedQuery)) return null;
+        }
+        return (
+          <ArrayItemCard
+            key={item.id}
+            title={`${item.hidden ? '[OCULTO] ' : ''}${item.title || `Item #${idx + 1}`}`}
+            index={idx}
+            total={research.items.length}
+            onMove={(dir) =>
+              updateResearch({ ...research, items: moveArrayItem(research.items, idx, dir) })
+            }
+            onDelete={() =>
+              updateResearch({
+                ...research,
+                items: research.items.filter((_, i) => i !== idx),
+              })
+            }
+          >
+            <div className={styles.grid2}>
+              <TextField
+                label="Título"
+                value={item.title}
+                onChange={(v) => {
+                  const items = [...research.items];
+                  items[idx] = { ...item, title: v };
+                  updateResearch({ ...research, items });
+                }}
+              />
+              <SelectField
+                label="Tipo"
+                value={item.category}
+                onChange={(v) => {
+                  const items = [...research.items];
+                  items[idx] = {
+                    ...item,
+                    category: v as 'artigo' | 'pesquisa' | 'estudo' | 'relatorio',
+                  };
+                  updateResearch({ ...research, items });
+                }}
+                options={[
+                  { label: 'Artigo', value: 'artigo' },
+                  { label: 'Pesquisa', value: 'pesquisa' },
+                  { label: 'Estudo', value: 'estudo' },
+                  { label: 'Relatório', value: 'relatorio' },
+                ]}
+              />
+              <TextField
+                label="Autor(es)"
+                value={item.author}
+                onChange={(v) => {
+                  const items = [...research.items];
+                  items[idx] = { ...item, author: v };
+                  updateResearch({ ...research, items });
+                }}
+              />
+              <TextField
+                label="Data (AAAA-MM-DD)"
+                value={item.date}
+                onChange={(v) => {
+                  const items = [...research.items];
+                  items[idx] = { ...item, date: v };
+                  updateResearch({ ...research, items });
+                }}
+              />
+              <SelectField
+                label="Visibilidade no site"
+                value={item.hidden ? 'hidden' : 'published'}
+                onChange={(v) => {
+                  const items = [...research.items];
+                  items[idx] = { ...item, hidden: v === 'hidden' ? true : undefined };
+                  updateResearch({ ...research, items });
+                }}
+                options={[
+                  { label: 'Publicado (visível)', value: 'published' },
+                  { label: 'Oculto (rascunho)', value: 'hidden' },
+                ]}
+              />
+            </div>
+            <ImageField
+              label="Imagem de Capa (opcional)"
+              value={item.image || ''}
+              onChange={(v) => {
+                const items = [...research.items];
+                items[idx] = { ...item, image: v || undefined };
+                updateResearch({ ...research, items });
+              }}
+              registerUpload={registerUpload}
+            />
+            <PdfField
+              label="Documento PDF da Pesquisa / Artigo (opcional)"
+              value={item.pdfUrl || ''}
+              onChange={(v) => {
+                const items = [...research.items];
+                items[idx] = { ...item, pdfUrl: v || undefined };
+                updateResearch({ ...research, items });
+              }}
+              registerUpload={registerUpload}
+            />
+            <TextField
+              label="Texto do botão PDF (opcional)"
+              value={item.pdfLabel || ''}
+              placeholder="Descarregar PDF"
+              onChange={(v) => {
+                const items = [...research.items];
+                items[idx] = { ...item, pdfLabel: v || undefined };
+                updateResearch({ ...research, items });
+              }}
+            />
+            <div className={styles.grid2}>
+              <TextField
+                label="Link externo — Texto (opcional)"
+                value={item.externalLabel || ''}
+                placeholder="Ex.: Ler fonte original"
+                onChange={(v) => {
+                  const items = [...research.items];
+                  items[idx] = { ...item, externalLabel: v || undefined };
+                  updateResearch({ ...research, items });
+                }}
+              />
+              <TextField
+                label="Link externo — URL (opcional)"
+                value={item.externalUrl || ''}
+                placeholder="https://..."
+                onChange={(v) => {
+                  const items = [...research.items];
+                  items[idx] = { ...item, externalUrl: v || undefined };
+                  updateResearch({ ...research, items });
+                }}
+              />
+            </div>
+            <TextAreaField
+              label="Resumo (mostrado no cartão)"
+              value={item.summary}
+              onChange={(v) => {
+                const items = [...research.items];
+                items[idx] = { ...item, summary: v };
+                updateResearch({ ...research, items });
+              }}
+              rows={2}
+            />
+            <TextAreaField
+              label="Texto completo (mostrado ao abrir)"
+              value={item.body || ''}
+              onChange={(v) => {
+                const items = [...research.items];
+                items[idx] = { ...item, body: v };
+                updateResearch({ ...research, items });
+              }}
+              rows={6}
+            />
+          </ArrayItemCard>
+        );
+      })}
     </>
   );
 }

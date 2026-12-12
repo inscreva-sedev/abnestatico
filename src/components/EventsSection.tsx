@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { FileText } from 'lucide-react';
 import styles from './EventsSection.module.css';
 import { useSiteContent } from '@/lib/ContentContext';
 
@@ -52,14 +53,29 @@ export default function EventsSection() {
                   <p className={styles.cardDesc}>{item.description}</p>
                 </div>
 
-                <a
-                  href={href}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className={item.outline ? styles.btnOutline : styles.btnForest}
-                >
-                  {item.ctaLabel}
-                </a>
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <a
+                    href={href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    className={item.outline ? styles.btnOutline : styles.btnForest}
+                  >
+                    {item.ctaLabel}
+                  </a>
+                  {item.pdfUrl && (
+                    <a
+                      href={item.pdfUrl}
+                      target={item.pdfUrl.startsWith('data:') ? undefined : '_blank'}
+                      rel={item.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
+                      download={item.pdfUrl.startsWith('data:') ? `${item.pdfLabel || 'evento'}.pdf` : undefined}
+                      className={styles.btnOutline}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                    >
+                      <FileText size={14} />
+                      <span>{item.pdfLabel || 'Ver PDF'}</span>
+                    </a>
+                  )}
+                </div>
               </article>
             );
           })}

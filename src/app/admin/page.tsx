@@ -9,8 +9,8 @@ import {
   GITHUB_CONFIG_STORAGE_KEY,
   GitHubConfig,
   hashPinSha256,
-  publishSiteContentToGitHub,
 } from '@/lib/githubCms';
+import { publishSiteContentToMongo } from '@/lib/mongoCms';
 import {
   ConfigEditor,
   HeroEditor,
@@ -24,6 +24,7 @@ import {
   ArticlesEditor,
   NetworkAndImpactEditor,
   PeopleEditor,
+  ResearchEditor,
   VoicesAndFaqEditor,
 } from '@/components/admin/AdminCommunityEditors';
 import AdminPublishPanel from '@/components/admin/AdminPublishPanel';
@@ -39,6 +40,7 @@ type TabKey =
   | 'offers'
   | 'events'
   | 'articles'
+  | 'research'
   | 'people'
   | 'network'
   | 'voices';
@@ -51,12 +53,13 @@ export default function AdminDashboardPage() {
     hasLocalDraft,
     lastSavedAt,
     storageError,
+    dbSource,
     clearStorageError,
     updateAndSaveDraft,
+    markPublished,
     resetLocalDraft,
     pendingUploads,
     registerPendingUpload,
-    clearPendingUploads,
   } = useSiteContent();
 
   const [sessionHash, setSessionHash] = useState<string>('');
@@ -90,6 +93,16 @@ export default function AdminDashboardPage() {
 
   const isAuthenticated = Boolean(sessionHash) && sessionHash === content.config.adminPinHash;
 
+  useEffect(() => {
+    if (!isAuthenticated || !hasLocalDraft) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isAuthenticated, hasLocalDraft]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError(null);
@@ -118,20 +131,18 @@ export default function AdminDashboardPage() {
 
   const handleQuickPublish = async () => {
     setQuickError(null);
-    if (!ghConfig.token.trim()) {
-      setQuickError('Configure primeiro o Token GitHub abaixo para publicar no site.');
-      setActiveTab('publish');
-      return;
-    }
     setQuickPublishing(true);
     setQuickFeedback(null);
     try {
-      const res = await publishSiteContentToGitHub(ghConfig, content, pendingUploads);
-      updateAndSaveDraft(res.publishedContent);
-      clearPendingUploads();
-      setQuickFeedback(`Publicado (${res.commitSha.slice(0, 7)})! Vercel a atualizar.`);
+      const res = await publishSiteContentToMongo(content, pendingUploads, sessionHash);
+      markPublished(res.publishedContent);
+      setQuickFeedback(
+        res.uploadedCount > 0
+          ? `Gravado no MongoDB com ${res.uploadedCount} ficheiro(s)!`
+          : 'Gravado e publicado no MongoDB!'
+      );
     } catch (err) {
-      setQuickError(err instanceof Error ? err.message : 'Falha ao publicar no GitHub.');
+      setQuickError(err instanceof Error ? err.message : 'Falha ao gravar no MongoDB.');
       setActiveTab('publish');
     } finally {
       setQuickPublishing(false);
@@ -228,6 +239,7 @@ export default function AdminDashboardPage() {
       group: 'Pessoas, Notícias & Rede',
       items: [
         { key: 'articles', label: 'Notícias & Comunicados', count: content.articles.items.length },
+        { key: 'research', label: 'Artigos & Pesquisas', count: content.research?.items.length || 0 },
         {
           key: 'people',
           label: 'Especialistas & Equipa',
@@ -263,9 +275,11 @@ export default function AdminDashboardPage() {
           {quickFeedback ? (
             <span className={styles.statusPillDraft}>{quickFeedback}</span>
           ) : hasLocalDraft ? (
-            <span className={styles.statusPillDraft}>Alterações guardadas localmente</span>
+            <span className={styles.statusPillDraft}>Alterações por publicar</span>
           ) : (
-            <span className={styles.statusPillClean}>Versão publicada</span>
+            <span className={styles.statusPillClean}>
+              {dbSource === 'mongodb' ? 'Sincronizado (MongoDB)' : 'Versão publicada'}
+            </span>
           )}
 
           <Link href="/" target="_blank" className={styles.btnOutlineLight}>
@@ -345,14 +359,14 @@ export default function AdminDashboardPage() {
               content={content}
               hasLocalDraft={hasLocalDraft}
               pendingUploads={pendingUploads}
+              adminPinHash={sessionHash}
               ghConfig={ghConfig}
               setGhConfig={setGhConfig}
               externalError={quickError}
               onClearExternalError={() => setQuickError(null)}
               onChangeContent={updateAndSaveDraft}
               onPublishSuccess={(publishedContent) => {
-                updateAndSaveDraft(publishedContent);
-                clearPendingUploads();
+                markPublished(publishedContent);
               }}
               onResetDraft={resetLocalDraft}
               onUpdateSessionHash={(newHash) => {
@@ -388,6 +402,9 @@ export default function AdminDashboardPage() {
           )}
           {activeTab === 'articles' && (
             <ArticlesEditor content={content} onChange={updateAndSaveDraft} registerUpload={registerPendingUpload} />
+          )}
+          {activeTab === 'research' && (
+            <ResearchEditor content={content} onChange={updateAndSaveDraft} registerUpload={registerPendingUpload} />
           )}
           {activeTab === 'people' && (
             <PeopleEditor content={content} onChange={updateAndSaveDraft} registerUpload={registerPendingUpload} />

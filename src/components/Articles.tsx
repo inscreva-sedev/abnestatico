@@ -22,8 +22,9 @@ export default function Articles() {
   };
 
   const filteredArticles = useMemo(() => {
-    if (activeType === 'all') return articles.items;
-    return articles.items.filter((a) => a.type === activeType);
+    const published = articles.items.filter((a) => !a.hidden);
+    if (activeType === 'all') return published;
+    return published.filter((a) => a.type === activeType);
   }, [activeType, articles.items]);
 
   const visibleArticles = showAll ? filteredArticles : filteredArticles.slice(0, INITIAL_VISIBLE);
@@ -151,17 +152,33 @@ export default function Articles() {
               <h3 className={styles.modalTitle}>{selectedArticle.title}</h3>
               <span className={styles.date}>{selectedArticle.date}</span>
               <div className={styles.modalText}>{selectedArticle.desc}</div>
-              {selectedArticle.pdfUrl && (
-                <a
-                  href={selectedArticle.pdfUrl}
-                  target={selectedArticle.pdfUrl.startsWith('data:') ? undefined : '_blank'}
-                  rel={selectedArticle.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
-                  download={selectedArticle.pdfUrl.startsWith('data:') ? `${selectedArticle.pdfLabel || 'documento'}.pdf` : undefined}
-                  className={styles.modalPdfBtn}
-                >
-                  <FileText size={16} />
-                  <span>{selectedArticle.pdfLabel || 'Abrir / Descarregar PDF'}</span>
-                </a>
+              {(selectedArticle.pdfUrl || selectedArticle.ctaUrl) && (
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1.75rem' }}>
+                  {selectedArticle.pdfUrl && (
+                    <a
+                      href={selectedArticle.pdfUrl}
+                      target={selectedArticle.pdfUrl.startsWith('data:') ? undefined : '_blank'}
+                      rel={selectedArticle.pdfUrl.startsWith('data:') ? undefined : 'noopener noreferrer'}
+                      download={selectedArticle.pdfUrl.startsWith('data:') ? `${selectedArticle.pdfLabel || 'documento'}.pdf` : undefined}
+                      className={styles.modalPdfBtn}
+                      style={{ marginTop: 0 }}
+                    >
+                      <FileText size={16} />
+                      <span>{selectedArticle.pdfLabel || 'Abrir / Descarregar PDF'}</span>
+                    </a>
+                  )}
+                  {selectedArticle.ctaUrl && (
+                    <a
+                      href={selectedArticle.ctaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.modalPdfBtn}
+                      style={{ marginTop: 0, background: '#b4821e' }}
+                    >
+                      <span>{selectedArticle.ctaLabel || 'Saber mais'}</span>
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </div>

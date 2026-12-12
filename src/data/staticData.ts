@@ -38,6 +38,9 @@ export interface StaticArticle {
   img: string;
   pdfUrl?: string;
   pdfLabel?: string;
+  hidden?: boolean;
+  ctaLabel?: string;
+  ctaUrl?: string;
 }
 
 export interface StaticParticipantVoice {

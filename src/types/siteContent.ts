@@ -170,6 +170,8 @@ export interface EventCardItem {
   outline?: boolean;
   href?: string;
   whatsappMsg?: string;
+  pdfUrl?: string;
+  pdfLabel?: string;
 }
 
 export interface EventsData {
@@ -189,6 +191,7 @@ export interface MediaGalleryItem {
   caption: string;
   fill: string;
   image?: string;
+  videoUrl?: string;
 }
 
 export interface MediaGalleryData {
@@ -249,6 +252,29 @@ export interface FooterSectionData {
   copyrightText: string;
 }
 
+export interface ResearchItem {
+  id: string;
+  category: 'artigo' | 'pesquisa' | 'estudo' | 'relatorio';
+  title: string;
+  author: string;
+  date: string;
+  summary: string;
+  body?: string;
+  image?: string;
+  pdfUrl?: string;
+  pdfLabel?: string;
+  externalUrl?: string;
+  externalLabel?: string;
+  hidden?: boolean;
+}
+
+export interface ResearchSectionData {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  items: ResearchItem[];
+}
+
 export interface SiteContent {
   config: SiteConfig;
   navbar: {
@@ -276,6 +302,7 @@ export interface SiteContent {
     title: string;
     items: StaticArticle[];
   };
+  research?: ResearchSectionData;
   team: {
     eyebrow: string;
     title: string;

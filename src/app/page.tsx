@@ -12,6 +12,7 @@ import EventsSection from "@/components/EventsSection";
 import MediaGallery from "@/components/MediaGallery";
 import HomeSpecialists from "@/components/HomeSpecialists";
 import Articles from "@/components/Articles";
+import ResearchSection from "@/components/ResearchSection";
 import HomeTeam from "@/components/HomeTeam";
 import NewMarkets from "@/components/NewMarkets";
 import Representations from "@/components/Representations";
@@ -44,6 +45,7 @@ export default function Home() {
         <MediaGallery />
         <HomeSpecialists />
         <Articles />
+        <ResearchSection />
         <HomeTeam />
         <NewMarkets />
         <Representations />
