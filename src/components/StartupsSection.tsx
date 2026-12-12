@@ -1,0 +1,457 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { BadgeCheck, FileText, Rocket, TrendingUp } from 'lucide-react';
+import styles from './StartupsSection.module.css';
+
+interface PublicStartup {
+  id: string;
+  name: string;
+  country: string;
+  sector: string;
+  stage: string;
+  fundingAmount: string;
+  useOfFunds: string;
+  estimates: string;
+  summary: string;
+  pitchDeckUrl?: string;
+}
+
+const INITIAL_STARTUP_FORM = {
+  name: '',
+  founder: '',
+  email: '',
+  whatsapp: '',
+  country: 'Moçambique',
+  sector: '',
+  stage: 'MVP',
+  fundingAmount: '',
+  useOfFunds: '',
+  estimates: '',
+  summary: '',
+  pitchDeckUrl: '',
+};
+
+export default function StartupsSection() {
+  const [startups, setStartups] = useState<PublicStartup[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const [showApplyModal, setShowApplyModal] = useState(false);
+  const [applyForm, setApplyForm] = useState(INITIAL_STARTUP_FORM);
+  const [applyBusy, setApplyBusy] = useState(false);
+  const [applyMsg, setApplyMsg] = useState<string | null>(null);
+  const [applyErr, setApplyErr] = useState<string | null>(null);
+
+  const [investTarget, setInvestTarget] = useState<PublicStartup | null>(null);
+  const [invName, setInvName] = useState('');
+  const [invEmail, setInvEmail] = useState('');
+  const [invWhatsapp, setInvWhatsapp] = useState('');
+  const [invTicket, setInvTicket] = useState('');
+  const [invMessage, setInvMessage] = useState('');
+  const [invBusy, setInvBusy] = useState(false);
+  const [invMsg, setInvMsg] = useState<string | null>(null);
+  const [invErr, setInvErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/startups?public=1', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { startups?: PublicStartup[] } | null) => {
+        if (active && data?.startups) setStartups(data.startups);
+      })
+      .catch(() => {
+        // Ignore gracefully
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleApplySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setApplyBusy(true);
+    setApplyErr(null);
+    setApplyMsg(null);
+    try {
+      const res = await fetch('/api/startups', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'apply_startup', ...applyForm }),
+      });
+      const data = (await res.json()) as { message?: string; error?: string };
+      if (!res.ok) {
+        setApplyErr(data.error || 'Não foi possível enviar a candidatura.');
+        return;
+      }
+      setApplyMsg(
+        data.message || 'Candidatura submetida para verificação pela equipa ABN!'
+      );
+      setApplyForm(INITIAL_STARTUP_FORM);
+    } catch {
+      setApplyErr('Erro de ligação ao enviar candidatura.');
+    } finally {
+      setApplyBusy(false);
+    }
+  };
+
+  const handleInvestSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!investTarget) return;
+    setInvBusy(true);
+    setInvErr(null);
+    setInvMsg(null);
+    try {
+      const res = await fetch('/api/startups', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'investor_interest',
+          startupId: investTarget.id,
+          startupName: investTarget.name,
+          investorName: invName,
+          email: invEmail,
+          whatsapp: invWhatsapp,
+          ticketRange: invTicket,
+          message: invMessage,
+        }),
+      });
+      const data = (await res.json()) as { message?: string; error?: string };
+      if (!res.ok) {
+        setInvErr(data.error || 'Não foi possível registar o interesse.');
+        return;
+      }
+      setInvMsg(data.message || 'Interesse enviado! Entraremos em contacto.');
+      setInvName('');
+      setInvEmail('');
+      setInvWhatsapp('');
+      setInvTicket('');
+      setInvMessage('');
+    } catch {
+      setInvErr('Erro de ligação ao enviar pedido.');
+    } finally {
+      setInvBusy(false);
+    }
+  };
+
+  return (
+    <section className={styles.section} id="startups">
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>Investimento & Startups</p>
+            <h2 className={styles.title}>Invista em Startups Verificadas pela ABN</h2>
+            <p className={styles.subtitle}>
+              Conectamos investidores a startups africanas selecionadas que passaram pelo processo de verificação inicial da AfroBiz Network. Tem uma startup e procura capital? Submeta a sua candidatura.
+            </p>
+          </div>
+
+          <div className={styles.headerActions}>
+            <button
+              type="button"
+              className={styles.btnGold}
+              onClick={() => {
+                setApplyMsg(null);
+                setApplyErr(null);
+                setShowApplyModal(true);
+              }}
+            >
+              <Rocket size={16} />
+              <span>Inscrever a minha startup</span>
+            </button>
+            <a href="#contacto" className={styles.btnOutlineLight}>
+              <TrendingUp size={16} />
+              <span>Sou investidor</span>
+            </a>
+          </div>
+        </div>
+
+        {!loading && startups.length > 0 ? (
+          <div className={styles.grid}>
+            {startups.map((st) => (
+              <article key={st.id} className={styles.card}>
+                <div className={styles.cardTop}>
+                  <span className={styles.verifiedBadge}>
+                    <BadgeCheck size={13} /> Verificada ABN
+                  </span>
+                  <span className={styles.stageBadge}>{st.stage}</span>
+                </div>
+
+                <div>
+                  <h3 className={styles.cardTitle}>{st.name}</h3>
+                  <p className={styles.meta}>
+                    {st.sector} · {st.country}
+                  </p>
+                </div>
+
+                <div className={styles.fundingBox}>
+                  <div className={styles.fundingLabel}>Investimento pretendido</div>
+                  <div className={styles.fundingValue}>{st.fundingAmount}</div>
+                </div>
+
+                <p className={styles.summary}>{st.summary}</p>
+
+                {st.estimates && (
+                  <p className={styles.estimates}>
+                    <strong>Estimativas / Metas:</strong> {st.estimates}
+                  </p>
+                )}
+
+                <div className={styles.cardActions}>
+                  <button
+                    type="button"
+                    className={styles.btnForest}
+                    onClick={() => {
+                      setInvMsg(null);
+                      setInvErr(null);
+                      setInvestTarget(st);
+                    }}
+                  >
+                    Quero investir
+                  </button>
+                  {st.pitchDeckUrl && (
+                    <a
+                      href={st.pitchDeckUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.btnPdf}
+                    >
+                      <FileText size={14} /> Pitch Deck
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className={styles.emptyCard}>
+            <Rocket size={30} color="#dfb048" />
+            <p style={{ margin: 0, maxWidth: '520px', lineHeight: 1.6 }}>
+              Estamos a receber candidaturas de startups para a nova lista verificada de investimentos da ABN. Se procura investimento para escalar o seu negócio, inscreva a sua startup agora.
+            </p>
+            <button
+              type="button"
+              className={styles.btnGold}
+              onClick={() => {
+                setApplyMsg(null);
+                setApplyErr(null);
+                setShowApplyModal(true);
+              }}
+            >
+              Candidatar a minha startup
+            </button>
+          </div>
+        )}
+
+        <p className={styles.disclaimer}>
+          Aviso: A AfroBiz Network (ABN) realiza curadoria, verificação inicial de informações e ligação entre startups e investidores. A ABN não atua como corretora financeira regulamentada nem garante retorno sobre investimentos.
+        </p>
+      </div>
+
+      {showApplyModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowApplyModal(false)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={() => setShowApplyModal(false)}
+              aria-label="Fechar"
+            >
+              &times;
+            </button>
+            <h3 className={styles.modalTitle}>Inscrever Startup para Investimento</h3>
+            <p className={styles.modalSubtitle}>
+              Após o envio, a equipa ABN verifica os dados antes de publicar a startup na vitrine de investidores.
+            </p>
+
+            {applyMsg && <div className={styles.successBox}>{applyMsg}</div>}
+            {applyErr && <div className={styles.errorBox}>{applyErr}</div>}
+
+            <form onSubmit={handleApplySubmit}>
+              <div className={styles.formGrid}>
+                <div className={styles.field}>
+                  <label className={styles.label}>Nome da startup *</label>
+                  <input
+                    required
+                    className={styles.input}
+                    value={applyForm.name}
+                    onChange={(e) => setApplyForm({ ...applyForm, name: e.target.value })}
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Fundador(a) / Responsável *</label>
+                  <input
+                    required
+                    className={styles.input}
+                    value={applyForm.founder}
+                    onChange={(e) => setApplyForm({ ...applyForm, founder: e.target.value })}
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Email de contacto *</label>
+                  <input
+                    required
+                    type="email"
+                    className={styles.input}
+                    value={applyForm.email}
+                    onChange={(e) => setApplyForm({ ...applyForm, email: e.target.value })}
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>WhatsApp</label>
+                  <input
+                    className={styles.input}
+                    value={applyForm.whatsapp}
+                    onChange={(e) => setApplyForm({ ...applyForm, whatsapp: e.target.value })}
+                    placeholder="+258..."
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>País</label>
+                  <input
+                    className={styles.input}
+                    value={applyForm.country}
+                    onChange={(e) => setApplyForm({ ...applyForm, country: e.target.value })}
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Setor</label>
+                  <input
+                    className={styles.input}
+                    value={applyForm.sector}
+                    onChange={(e) => setApplyForm({ ...applyForm, sector: e.target.value })}
+                    placeholder="Ex.: Agronegócio, Fintech, Educação..."
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Estágio</label>
+                  <select
+                    className={styles.select}
+                    value={applyForm.stage}
+                    onChange={(e) => setApplyForm({ ...applyForm, stage: e.target.value })}
+                  >
+                    <option value="Ideia">Ideia</option>
+                    <option value="MVP">MVP / Protótipo</option>
+                    <option value="Operação">Em operação</option>
+                    <option value="Crescimento">Crescimento / Escala</option>
+                  </select>
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Quanto investimento procura? *</label>
+                  <input
+                    required
+                    className={styles.input}
+                    value={applyForm.fundingAmount}
+                    onChange={(e) => setApplyForm({ ...applyForm, fundingAmount: e.target.value })}
+                    placeholder="Ex.: 25.000 USD / 1.500.000 MT"
+                  />
+                </div>
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Como será usado o capital?</label>
+                <textarea
+                  rows={2}
+                  className={styles.textarea}
+                  value={applyForm.useOfFunds}
+                  onChange={(e) => setApplyForm({ ...applyForm, useOfFunds: e.target.value })}
+                  placeholder="Ex.: 40% produto, 35% marketing, 25% operação..."
+                />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Estimativas / Projeções financeiras</label>
+                <textarea
+                  rows={2}
+                  className={styles.textarea}
+                  value={applyForm.estimates}
+                  onChange={(e) => setApplyForm({ ...applyForm, estimates: e.target.value })}
+                  placeholder="Ex.: Faturação estimada em 12 meses, clientes previstos, prazo de retorno..."
+                />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Resumo do negócio *</label>
+                <textarea
+                  required
+                  rows={3}
+                  className={styles.textarea}
+                  value={applyForm.summary}
+                  onChange={(e) => setApplyForm({ ...applyForm, summary: e.target.value })}
+                  placeholder="Qual problema resolve, quem são os clientes e que tração já tem..."
+                />
+              </div>
+
+              <div className={styles.field}>
+                <label className={styles.label}>Link do Pitch Deck (PDF / Google Drive — opcional)</label>
+                <input
+                  type="url"
+                  className={styles.input}
+                  value={applyForm.pitchDeckUrl}
+                  onChange={(e) => setApplyForm({ ...applyForm, pitchDeckUrl: e.target.value })}
+                  placeholder="https://..."
+                />
+              </div>
+
+              <button type="submit" className={styles.btnForest} style={{ width: '100%', padding: '0.75rem' }} disabled={applyBusy}>
+                {applyBusy ? 'A enviar candidatura...' : 'Submeter para verificação ABN'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {investTarget && (
+        <div className={styles.modalOverlay} onClick={() => setInvestTarget(null)}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={() => setInvestTarget(null)}
+              aria-label="Fechar"
+            >
+              &times;
+            </button>
+            <h3 className={styles.modalTitle}>Demonstrar interesse em {investTarget.name}</h3>
+            <p className={styles.modalSubtitle}>
+              Deixe os seus dados para a equipa ABN facilitar o contacto direto com os fundadores e partilhar o dossier completo.
+            </p>
+
+            {invMsg && <div className={styles.successBox}>{invMsg}</div>}
+            {invErr && <div className={styles.errorBox}>{invErr}</div>}
+
+            <form onSubmit={handleInvestSubmit}>
+              <div className={styles.formGrid}>
+                <div className={styles.field}>
+                  <label className={styles.label}>O seu nome *</label>
+                  <input required className={styles.input} value={invName} onChange={(e) => setInvName(e.target.value)} />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Email *</label>
+                  <input required type="email" className={styles.input} value={invEmail} onChange={(e) => setInvEmail(e.target.value)} />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>WhatsApp</label>
+                  <input className={styles.input} value={invWhatsapp} onChange={(e) => setInvWhatsapp(e.target.value)} placeholder="+258..." />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Valor estimado de investimento</label>
+                  <input className={styles.input} value={invTicket} onChange={(e) => setInvTicket(e.target.value)} placeholder="Ex.: 5.000 - 20.000 USD" />
+                </div>
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label}>Mensagem (opcional)</label>
+                <textarea rows={3} className={styles.textarea} value={invMessage} onChange={(e) => setInvMessage(e.target.value)} />
+              </div>
+              <button type="submit" className={styles.btnForest} style={{ width: '100%', padding: '0.75rem' }} disabled={invBusy}>
+                {invBusy ? 'A enviar...' : 'Enviar interesse à equipa ABN'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

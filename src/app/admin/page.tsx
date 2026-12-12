@@ -23,6 +23,7 @@ import {
   VoicesAndFaqEditor,
 } from '@/components/admin/AdminCommunityEditors';
 import AdminPublishPanel from '@/components/admin/AdminPublishPanel';
+import AdminStartupsPanel from '@/components/admin/AdminStartupsPanel';
 import AdminVisitsBar from '@/components/admin/AdminVisitsBar';
 import styles from './admin.module.css';
 
@@ -35,6 +36,7 @@ type TabKey =
   | 'video'
   | 'offers'
   | 'events'
+  | 'startups'
   | 'articles'
   | 'research'
   | 'people'
@@ -224,6 +226,7 @@ export default function AdminDashboardPage() {
           label: 'Oportunidades & Eventos',
           count: content.events.upcoming.length + content.events.past.length,
         },
+        { key: 'startups', label: 'Startups & Investidores' },
       ],
     },
     {
@@ -389,6 +392,9 @@ export default function AdminDashboardPage() {
           )}
           {activeTab === 'events' && (
             <OpportunitiesAndEventsEditor content={content} onChange={updateAndSaveDraft} registerUpload={registerPendingUpload} />
+          )}
+          {activeTab === 'startups' && (
+            <AdminStartupsPanel adminPinHash={sessionHash} />
           )}
           {activeTab === 'articles' && (
             <ArticlesEditor content={content} onChange={updateAndSaveDraft} registerUpload={registerPendingUpload} />

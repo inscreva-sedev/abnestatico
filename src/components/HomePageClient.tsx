@@ -8,6 +8,7 @@ import InstitutionalVideo from "@/components/InstitutionalVideo";
 import ForIndividuals from "@/components/ForIndividuals";
 import Services from "@/components/Services";
 import HomeOpportunities from "@/components/HomeOpportunities";
+import StartupsSection from "@/components/StartupsSection";
 import EventsSection from "@/components/EventsSection";
 import MediaGallery from "@/components/MediaGallery";
 import HomeSpecialists from "@/components/HomeSpecialists";
@@ -43,6 +44,7 @@ export default function HomePageClient() {
         <ForIndividuals />
         <Services />
         <HomeOpportunities />
+        <StartupsSection />
         <EventsSection />
         <MediaGallery />
         <HomeSpecialists />
