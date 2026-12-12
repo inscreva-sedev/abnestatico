@@ -1,15 +1,22 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import styles from './Navbar.module.css';
 import LanguageSelector from './LanguageSelector';
 import { useSiteContent } from '@/lib/ContentContext';
+
+const MAX_VISIBLE_LINKS = 6;
 
 export default function Navbar() {
   const { content } = useSiteContent();
   const { config, navbar } = content;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  const primaryLinks = navbar.links.slice(0, MAX_VISIBLE_LINKS);
+  const extraLinks = navbar.links.slice(MAX_VISIBLE_LINKS);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -17,6 +24,16 @@ export default function Navbar() {
       document.body.style.overflow = '';
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    const onOutsideClick = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutsideClick);
+    return () => document.removeEventListener('mousedown', onOutsideClick);
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -83,11 +100,45 @@ export default function Navbar() {
             </a>
 
             <div className={styles.links}>
-              {navbar.links.map((link) => (
+              {primaryLinks.map((link) => (
                 <a key={link.href + link.label} href={link.href}>
                   {link.label}
                 </a>
               ))}
+              {extraLinks.length > 0 && (
+                <div className={styles.moreWrapper} ref={moreRef}>
+                  <button
+                    type="button"
+                    className={styles.moreBtn}
+                    onClick={() => setMoreOpen((prev) => !prev)}
+                    aria-expanded={moreOpen}
+                    aria-haspopup="menu"
+                  >
+                    <span>Mais</span>
+                    <ChevronDown
+                      size={14}
+                      style={{
+                        transform: moreOpen ? 'rotate(180deg)' : 'none',
+                        transition: 'transform 0.2s ease',
+                      }}
+                    />
+                  </button>
+                  {moreOpen && (
+                    <div className={styles.moreDropdown} role="menu">
+                      {extraLinks.map((link) => (
+                        <a
+                          key={`more-${link.href}-${link.label}`}
+                          href={link.href}
+                          role="menuitem"
+                          onClick={() => setMoreOpen(false)}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className={styles.actions}>
