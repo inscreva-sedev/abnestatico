@@ -7,7 +7,7 @@ import { useSiteContent } from '@/lib/ContentContext';
 
 export default function FloatingWhatsApp() {
   const { content } = useSiteContent();
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   const socials = [
     {

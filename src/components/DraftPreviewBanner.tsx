@@ -12,19 +12,22 @@ export default function DraftPreviewBanner() {
     <div
       style={{
         position: 'fixed',
-        bottom: '16px',
-        left: '16px',
+        bottom: '12px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        maxWidth: 'calc(100vw - 140px)',
         zIndex: 9990,
         background: '#173321',
         color: '#ffffff',
         border: '1.5px solid #dfb048',
         borderRadius: '12px',
-        padding: '0.65rem 1rem',
+        padding: '0.55rem 0.9rem',
         boxShadow: '0 12px 30px rgba(0, 0, 0, 0.25)',
         display: 'flex',
         alignItems: 'center',
-        gap: '0.75rem',
-        fontSize: '0.8rem',
+        justifyContent: 'center',
+        gap: '0.65rem',
+        fontSize: '0.78rem',
         flexWrap: 'wrap',
       }}
     >

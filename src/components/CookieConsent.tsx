@@ -51,65 +51,46 @@ export default function CookieConsent() {
         aria-label="Aviso de cookies"
         style={{
           position: "fixed",
-          bottom: "1rem",
+          bottom: "0.75rem",
           left: "50%",
           transform: "translateX(-50%)",
           zIndex: 9999,
-          width: "min(520px, calc(100vw - 2rem))",
+          width: "min(460px, calc(100vw - 2rem))",
           background: "#ffffff",
           border: "1px solid #e2e8f0",
-          borderRadius: "14px",
-          padding: "0.85rem 1.1rem",
-          boxShadow: "0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04)",
+          borderRadius: "999px",
+          padding: "0.42rem 0.65rem 0.42rem 0.85rem",
+          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
           display: "flex",
-          gap: "0.9rem",
+          gap: "0.6rem",
           alignItems: "center",
-          flexWrap: "wrap",
+          justifyContent: "space-between",
         }}
       >
-        <div
-          style={{
-            width: "36px",
-            height: "36px",
-            flexShrink: 0,
-            background: "#fff5ed",
-            border: "1px solid #ffedd5",
-            borderRadius: "10px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "1.2rem",
-          }}
-        >
-          🍪
-        </div>
-
-        <div style={{ flex: 1, minWidth: "180px" }}>
-          <p style={{ color: "#0f172a", fontWeight: 700, margin: "0 0 2px 0", fontFamily: "Outfit, sans-serif", fontSize: "0.88rem" }}>
-            A ABN utiliza cookies
-          </p>
-          <p style={{ color: "#475569", margin: 0, fontSize: "0.76rem", lineHeight: 1.45 }}>
-            Guardamos apenas preferências locais de idioma para melhorar a sua navegação.
+        <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flex: 1, minWidth: 0 }}>
+          <span style={{ fontSize: "0.95rem", lineHeight: 1, flexShrink: 0 }}>🍪</span>
+          <p style={{ color: "#1e293b", margin: 0, fontSize: "0.74rem", fontWeight: 600, lineHeight: 1.25 }}>
+            Usamos cookies para melhorar a navegação.
           </p>
         </div>
 
-        <div style={{ display: "flex", gap: "0.5rem", flexShrink: 0, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "0.35rem", flexShrink: 0, alignItems: "center" }}>
           <button
             onClick={() => dismiss(false)}
             style={{
               background: "#f1f5f9",
               border: "1px solid #cbd5e1",
               color: "#475569",
-              padding: "6px 12px",
-              borderRadius: "30px",
-              fontSize: "0.76rem",
+              padding: "4px 10px",
+              borderRadius: "999px",
+              fontSize: "0.7rem",
               fontWeight: 600,
               cursor: "pointer",
               fontFamily: "Outfit, sans-serif",
               whiteSpace: "nowrap",
             }}
           >
-            Só essenciais
+            Recusar
           </button>
           <button
             onClick={() => dismiss(true)}
@@ -117,13 +98,12 @@ export default function CookieConsent() {
               background: "var(--primary)",
               border: "none",
               color: "#ffffff",
-              padding: "6px 14px",
-              borderRadius: "30px",
-              fontSize: "0.76rem",
+              padding: "4px 11px",
+              borderRadius: "999px",
+              fontSize: "0.7rem",
               fontWeight: 700,
               cursor: "pointer",
               fontFamily: "Outfit, sans-serif",
-              boxShadow: "0 2px 8px rgba(255, 107, 0, 0.25)",
               whiteSpace: "nowrap",
             }}
           >

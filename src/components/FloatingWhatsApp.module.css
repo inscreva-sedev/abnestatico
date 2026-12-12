@@ -1,24 +1,25 @@
 .dockWrapper {
   position: fixed;
-  bottom: 16px;
-  left: 16px;
+  bottom: 12px;
+  left: 12px;
   right: auto;
   z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 5px;
 }
 
 .socialStack {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  align-items: flex-start;
+  gap: 5px;
+  align-items: center;
+  padding-left: 2px;
   opacity: 0;
   pointer-events: none;
   transform: translateY(6px) scale(0.95);
-  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .stackOpen {
@@ -29,27 +30,27 @@
 
 .socialBtn {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .socialBtn:hover {
-  transform: scale(1.18);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: scale(1.15);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 
 .socialBtn svg {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
 }
 
 .triggerBtn {
@@ -58,14 +59,14 @@
   padding: 0 8px 0 6px;
   background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
   color: #ffffff;
-  border-radius: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
   display: flex;
   align-items: center;
   gap: 4px;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(255, 107, 0, 0.35);
-  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .triggerBtn:hover {
