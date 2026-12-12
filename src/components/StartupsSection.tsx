@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { BadgeCheck, ChevronDown, ChevronUp, FileText, Maximize2, PlayCircle, Rocket, TrendingUp } from 'lucide-react';
+import { BadgeCheck, FileText, Maximize2, PlayCircle, Rocket, TrendingUp } from 'lucide-react';
 import styles from './StartupsSection.module.css';
 
 interface PublicStartup {
@@ -66,11 +66,7 @@ export default function StartupsSection() {
   const [invErr, setInvErr] = useState<string | null>(null);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [videoModal, setVideoModal] = useState<{ title: string; embedUrl: string } | null>(null);
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
-
-  const toggleExpand = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  const [detailTarget, setDetailTarget] = useState<PublicStartup | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -282,54 +278,33 @@ export default function StartupsSection() {
 
                 <p
                   className={styles.summary}
-                  style={
-                    expandedIds[st.id]
-                      ? undefined
-                      : {
-                          display: '-webkit-box',
-                          WebkitLineClamp: 3,
-                          WebkitBoxOrient: 'vertical',
-                          overflow: 'hidden',
-                        }
-                  }
+                  style={{
+                    display: '-webkit-box',
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: 'vertical',
+                    overflow: 'hidden',
+                  }}
                 >
                   {st.summary}
                 </p>
 
-                {expandedIds[st.id] && st.useOfFunds && (
-                  <p className={styles.estimates}>
-                    <strong>Uso do capital:</strong> {st.useOfFunds}
-                  </p>
-                )}
-
-                {expandedIds[st.id] && st.estimates && (
-                  <p className={styles.estimates}>
-                    <strong>Estimativas / Metas:</strong> {st.estimates}
-                  </p>
-                )}
-
-                {(st.summary.length > 140 || st.estimates || st.useOfFunds) && (
-                  <button
-                    type="button"
-                    onClick={() => toggleExpand(st.id)}
-                    style={{
-                      alignSelf: 'flex-start',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.25rem',
-                      background: 'transparent',
-                      border: 'none',
-                      padding: 0,
-                      color: '#173321',
-                      fontSize: '0.8rem',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <span>{expandedIds[st.id] ? 'Ver menos' : 'Ver mais detalhes'}</span>
-                    {expandedIds[st.id] ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setDetailTarget(st)}
+                  style={{
+                    alignSelf: 'flex-start',
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    color: '#173321',
+                    fontSize: '0.82rem',
+                    fontWeight: 700,
+                    textDecoration: 'underline',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Ver detalhes completos
+                </button>
 
                 <div className={styles.cardActions}>
                   <button
@@ -603,6 +578,113 @@ export default function StartupsSection() {
                 {invBusy ? 'A enviar...' : 'Enviar interesse à equipa ABN'}
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {detailTarget && (
+        <div className={styles.modalOverlay} onClick={() => setDetailTarget(null)}>
+          <div className={styles.modal} style={{ maxWidth: '760px' }} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={() => setDetailTarget(null)}
+              aria-label="Fechar"
+            >
+              &times;
+            </button>
+
+            <div className={styles.cardTop} style={{ marginBottom: '0.65rem', paddingRight: '2.5rem' }}>
+              <span className={styles.verifiedBadge}>
+                <BadgeCheck size={13} /> Verificada ABN
+              </span>
+              <span className={styles.stageBadge}>{detailTarget.stage}</span>
+            </div>
+
+            <h3 className={styles.modalTitle}>{detailTarget.name}</h3>
+            <p className={styles.meta} style={{ marginBottom: '1rem' }}>
+              {detailTarget.sector} · {detailTarget.country}
+            </p>
+
+            {getEmbedVideoUrl(detailTarget.pitchVideoUrl) && (
+              <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%', borderRadius: '12px', overflow: 'hidden', background: '#000', marginBottom: '1rem' }}>
+                <iframe
+                  src={getEmbedVideoUrl(detailTarget.pitchVideoUrl)!}
+                  title={`Vídeo Pitch - ${detailTarget.name}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                />
+              </div>
+            )}
+
+            {(detailTarget.images || []).length > 0 && (
+              <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+                {(detailTarget.images || []).map((imgUrl, i) => (
+                  <img
+                    key={`${imgUrl}-${i}`}
+                    src={imgUrl}
+                    alt={`${detailTarget.name} ${i + 1}`}
+                    onClick={() => setLightboxImg(imgUrl)}
+                    style={{
+                      width: '92px',
+                      height: '68px',
+                      objectFit: 'cover',
+                      borderRadius: '8px',
+                      border: '1px solid #e5e7eb',
+                      cursor: 'zoom-in',
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+
+            <div className={styles.fundingBox} style={{ marginBottom: '1rem' }}>
+              <div className={styles.fundingLabel}>Investimento pretendido</div>
+              <div className={styles.fundingValue}>{detailTarget.fundingAmount}</div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '1.25rem' }}>
+              <p className={styles.summary} style={{ whiteSpace: 'pre-wrap' }}>
+                <strong>Resumo do negócio:</strong> {detailTarget.summary}
+              </p>
+              {detailTarget.useOfFunds && (
+                <p className={styles.estimates} style={{ whiteSpace: 'pre-wrap' }}>
+                  <strong>Uso do capital:</strong> {detailTarget.useOfFunds}
+                </p>
+              )}
+              {detailTarget.estimates && (
+                <p className={styles.estimates} style={{ whiteSpace: 'pre-wrap' }}>
+                  <strong>Estimativas / Metas:</strong> {detailTarget.estimates}
+                </p>
+              )}
+            </div>
+
+            <div className={styles.cardActions}>
+              <button
+                type="button"
+                className={styles.btnForest}
+                onClick={() => {
+                  const chosen = detailTarget;
+                  setDetailTarget(null);
+                  setInvMsg(null);
+                  setInvErr(null);
+                  setInvestTarget(chosen);
+                }}
+              >
+                Quero investir
+              </button>
+              {detailTarget.pitchDeckUrl && (
+                <a
+                  href={detailTarget.pitchDeckUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.btnPdf}
+                >
+                  <FileText size={14} /> Pitch Deck (PDF)
+                </a>
+              )}
+            </div>
           </div>
         </div>
       )}
