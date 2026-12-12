@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { BadgeCheck, FileText, PlayCircle, Rocket, TrendingUp } from 'lucide-react';
+import { BadgeCheck, FileText, Maximize2, PlayCircle, Rocket, TrendingUp } from 'lucide-react';
 import styles from './StartupsSection.module.css';
 
 interface PublicStartup {
@@ -65,6 +65,7 @@ export default function StartupsSection() {
   const [invMsg, setInvMsg] = useState<string | null>(null);
   const [invErr, setInvErr] = useState<string | null>(null);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const [videoModal, setVideoModal] = useState<{ title: string; embedUrl: string } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -196,15 +197,41 @@ export default function StartupsSection() {
                 </div>
 
                 {embedUrl ? (
-                  <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%', borderRadius: '10px', overflow: 'hidden', background: '#000' }}>
-                    <iframe
-                      src={embedUrl}
-                      title={`Vídeo Pitch - ${st.name}`}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
-                    />
+                  <div style={{ position: 'relative', width: '100%' }}>
+                    <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%', borderRadius: '10px', overflow: 'hidden', background: '#000' }}>
+                      <iframe
+                        src={embedUrl}
+                        title={`Vídeo Pitch - ${st.name}`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setVideoModal({ title: st.name, embedUrl })}
+                      title="Ampliar vídeo pitch"
+                      style={{
+                        position: 'absolute',
+                        top: '8px',
+                        right: '8px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        padding: '0.3rem 0.6rem',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(255,255,255,0.45)',
+                        background: 'rgba(16, 36, 24, 0.85)',
+                        color: '#ffffff',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        backdropFilter: 'blur(4px)',
+                      }}
+                    >
+                      <Maximize2 size={12} /> Ampliar
+                    </button>
                   </div>
                 ) : (st.images || []).length > 0 ? (
                   <img
@@ -548,6 +575,41 @@ export default function StartupsSection() {
               alt="Imagem da startup"
               style={{ maxWidth: '90vw', maxHeight: '85vh', borderRadius: '12px', display: 'block', objectFit: 'contain' }}
             />
+          </div>
+        </div>
+      )}
+
+      {videoModal && (
+        <div className={styles.modalOverlay} onClick={() => setVideoModal(null)}>
+          <div
+            style={{
+              position: 'relative',
+              width: 'min(960px, 92vw)',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              background: '#000',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.5)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={() => setVideoModal(null)}
+              aria-label="Fechar vídeo"
+              style={{ zIndex: 10, background: 'rgba(0,0,0,0.65)', color: '#fff' }}
+            >
+              &times;
+            </button>
+            <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%' }}>
+              <iframe
+                src={videoModal.embedUrl}
+                title={`Vídeo Pitch - ${videoModal.title}`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+              />
+            </div>
           </div>
         </div>
       )}
