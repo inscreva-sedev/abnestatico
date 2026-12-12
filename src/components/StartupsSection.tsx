@@ -67,6 +67,22 @@ export default function StartupsSection() {
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [videoModal, setVideoModal] = useState<{ title: string; embedUrl: string } | null>(null);
   const [detailTarget, setDetailTarget] = useState<PublicStartup | null>(null);
+  const [selectedSector, setSelectedSector] = useState<string>('all');
+
+  const sectors = React.useMemo(() => {
+    const map = new Map<string, string>();
+    for (const s of startups) {
+      const label = (s.sector || 'Geral').trim();
+      const key = label.toLowerCase();
+      if (label && !map.has(key)) map.set(key, label);
+    }
+    return Array.from(map.entries());
+  }, [startups]);
+
+  const filteredStartups = React.useMemo(() => {
+    if (selectedSector === 'all') return startups;
+    return startups.filter((s) => (s.sector || 'Geral').trim().toLowerCase() === selectedSector);
+  }, [startups, selectedSector]);
 
   useEffect(() => {
     let active = true;
@@ -185,8 +201,62 @@ export default function StartupsSection() {
         </div>
 
         {!loading && startups.length > 0 ? (
+          <>
+            {sectors.length > 0 && (
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '0.5rem',
+                  flexWrap: 'wrap',
+                  marginBottom: '1.5rem',
+                }}
+                role="tablist"
+                aria-label="Filtrar startups por categoria"
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedSector('all')}
+                  style={{
+                    padding: '0.45rem 0.95rem',
+                    borderRadius: '999px',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    border: selectedSector === 'all' ? '1px solid #dfb048' : '1px solid rgba(255,255,255,0.28)',
+                    background: selectedSector === 'all' ? '#dfb048' : 'rgba(255,255,255,0.08)',
+                    color: selectedSector === 'all' ? '#102418' : '#ffffff',
+                  }}
+                >
+                  Todas ({startups.length})
+                </button>
+                {sectors.map(([key, label]) => {
+                  const active = selectedSector === key;
+                  const count = startups.filter((s) => (s.sector || 'Geral').trim().toLowerCase() === key).length;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setSelectedSector(key)}
+                      style={{
+                        padding: '0.45rem 0.95rem',
+                        borderRadius: '999px',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        border: active ? '1px solid #dfb048' : '1px solid rgba(255,255,255,0.28)',
+                        background: active ? '#dfb048' : 'rgba(255,255,255,0.08)',
+                        color: active ? '#102418' : '#ffffff',
+                      }}
+                    >
+                      {label} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
           <div className={styles.grid}>
-            {startups.map((st) => {
+            {filteredStartups.map((st) => {
               const embedUrl = getEmbedVideoUrl(st.pitchVideoUrl);
               return (
               <article key={st.id} className={styles.card}>
@@ -343,6 +413,7 @@ export default function StartupsSection() {
               );
             })}
           </div>
+          </>
         ) : (
           <div className={styles.emptyCard}>
             <Rocket size={30} color="#dfb048" />
@@ -435,13 +506,26 @@ export default function StartupsSection() {
                   />
                 </div>
                 <div className={styles.field}>
-                  <label className={styles.label}>Setor</label>
+                  <label className={styles.label}>Setor / Categoria</label>
                   <input
+                    list="abn-startup-sectors"
                     className={styles.input}
                     value={applyForm.sector}
                     onChange={(e) => setApplyForm({ ...applyForm, sector: e.target.value })}
-                    placeholder="Ex.: Agronegócio, Fintech, Educação..."
+                    placeholder="Ex.: FinTech, Agronegócio, Educação..."
                   />
+                  <datalist id="abn-startup-sectors">
+                    <option value="FinTech" />
+                    <option value="Agronegócio" />
+                    <option value="Educação" />
+                    <option value="Saúde" />
+                    <option value="Tecnologia / SaaS" />
+                    <option value="Comércio / E-commerce" />
+                    <option value="Logística" />
+                    <option value="Energia" />
+                    <option value="Indústria" />
+                    <option value="Turismo" />
+                  </datalist>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.label}>Estágio</label>
