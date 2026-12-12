@@ -27,6 +27,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ScrollToTop from "@/components/ScrollToTop";
 import DraftPreviewBanner from "@/components/DraftPreviewBanner";
 import VisitTracker from "@/components/VisitTracker";
+import NewYearCountdownToast from "@/components/NewYearCountdownToast";
 import Footer from "@/components/Footer";
 import styles from "@/app/page.module.css";
 
@@ -63,6 +64,7 @@ export default function HomePageClient() {
       <FloatingWhatsApp />
       <ScrollToTop />
       <DraftPreviewBanner />
+      <NewYearCountdownToast />
       <VisitTracker />
     </>
   );

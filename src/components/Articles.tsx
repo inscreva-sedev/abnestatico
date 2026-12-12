@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FileText } from 'lucide-react';
 import CopyLinkButton from './CopyLinkButton';
+import ArticleEngagement from './ArticleEngagement';
 import styles from './Articles.module.css';
 import type { StaticArticle } from '@/data/staticData';
 import { useSiteContent } from '@/lib/ContentContext';
@@ -192,6 +193,7 @@ export default function Articles() {
                 )}
                 <CopyLinkButton param="noticia" id={selectedArticle.id} hash="artigos" label="Copiar link da notícia" />
               </div>
+              <ArticleEngagement articleId={selectedArticle.id} />
             </div>
           </div>
         </div>
