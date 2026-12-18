@@ -554,6 +554,26 @@ export function NetworkAndImpactEditor({ content, onChange, registerUpload }: Ed
               }}
               rows={2}
             />
+            <ImageField
+              label="Foto do Representante (opcional)"
+              value={rep.image || ''}
+              onChange={(v) => {
+                const items = [...representations.items];
+                items[idx] = { ...rep, image: v || undefined };
+                onChange({ ...content, representations: { ...representations, items } });
+              }}
+              registerUpload={registerUpload}
+            />
+            <TextAreaField
+              label="Biografia do Representante (opcional)"
+              value={rep.bio || ''}
+              onChange={(v) => {
+                const items = [...representations.items];
+                items[idx] = { ...rep, bio: v || undefined };
+                onChange({ ...content, representations: { ...representations, items } });
+              }}
+              rows={3}
+            />
           </div>
         ))}
       </div>

@@ -93,6 +93,9 @@ export interface StaticRepresentation {
   representative?: string;
   focus: string;
   email: string;
+  image?: string;
+  imagePosition?: string;
+  bio?: string;
 }
 
 export const STATIC_CONFIG = {
@@ -821,36 +824,46 @@ export const STATIC_REPRESENTATIONS: StaticRepresentation[] = [
     country: 'Angola',
     flagCode: 'ao',
     role: 'Representação Nacional',
-    city: 'Luanda',
-    representative: 'Faustino Dumbo',
+    city: 'Benguela',
+    representative: 'Faustino Domingos Dumbo "O Camponês"',
     focus: 'Aceleração tecnológica, ligação a investidores e redes de negócio.',
     email: 'angola@abnafrobiznetwork.com',
+    image: '/representantes/faustino-dumbo.jpg',
+    imagePosition: 'center 18%',
+    bio: 'Faustino Domingos Dumbo "O Camponês" nasceu na província de Benguela, município do Cubal, Angola, a 16 de Novembro de 1994. É filho de Domingos Dumbo e de Avelina Ndjauka. Activista defensor dos direitos humanos, estudante de Informática no ISPLB, co-fundador da Associação Masuika com a categoria de Director Executivo, membro do Movimento Africans Rising, YALI, Rede de Activistas de Benguela e Rede da Juventude da CPLP dos Direitos Humanos.\n\nTrabalhou como repórter comunitário pela FOA - Friends Of Angola; trabalhou durante 48 meses no C.R.B - Círculo Rastafari de Benguela ocupando a categoria de Director Técnico, Comunicação e Imagem no âmbito do Projecto Futuro e Projecto Okuvangula; trabalhou durante 6 meses como colaborador comunitário na AJS - Associação Juvenil para Solidariedade no âmbito do projecto Consciência Activa 3 em parceria com a Rádio Eclésia de Benguela; trabalhou durante 12 meses como coordenador editorial e liberdade de imprensa no âmbito do projecto Ekolelo desenvolvido pela Rede de Activistas de Benguela; e foi inquiridor voluntário pelo Movimento Cívico Mudei.\n\nInteresses: viagens, leituras, artes e aprender culturas novas.',
   },
   {
     country: 'Guiné-Bissau',
     flagCode: 'gw',
     role: 'Representação Nacional',
     city: 'Bissau',
-    representative: 'Adulai Baldé',
+    representative: 'Balde Adulai Sadjo',
     focus: 'Incubação jovem, liderança e negócios de impacto verde.',
     email: 'guinebissau@abnafrobiznetwork.com',
+    image: '/representantes/balde-adulai-sadjo.jpg',
+    imagePosition: 'center 15%',
   },
   {
     country: 'São Tomé e Príncipe',
     flagCode: 'st',
     role: 'Representação Nacional',
     city: 'São Tomé',
-    representative: 'Cácia Managem',
+    representative: 'Cácia dos Anjos Nobre de Carvalho Managem',
     focus: 'Formação de PME, turismo sustentável e economia azul.',
     email: 'saotome@abnafrobiznetwork.com',
+    image: '/representantes/cacia-managem.jpg',
+    imagePosition: '58% 26%',
+    bio: 'Cácia dos Anjos Nobre de Carvalho Managem é uma empreendedora, professora e líder juvenil santomense, licenciada em Gestão e Administração de Serviços de Saúde. É fundadora e CEO da Kwakulá STP, desenvolvendo o seu percurso no empreendedorismo com foco na inovação, valorização dos recursos locais e desenvolvimento sustentável.\n\nPossui cerca de seis anos de experiência profissional na área administrativa do Hospital Doutor Ayres de Menezes e exerce atualmente a função de professora de Matemática, conciliando a sua experiência em gestão com o compromisso com a educação e a formação de jovens.\n\nO seu percurso empreendedor é complementado pela participação em iniciativas de capacitação e desenvolvimento, incluindo o Pan-African Youth Impact Bootcamp – Core 500. Possui igualmente formação e certificações nas áreas de liderança, sustentabilidade e desenvolvimento de competências, destacando-se as suas participações em iniciativas promovidas pela One Young World e pelo PMI Angola Chapter.\n\nNo domínio da liderança juvenil, exerce funções como Embaixadora da IOY e Secretária Executiva da Rede da Juventude da CPLP para os Direitos Humanos, contribuindo para a promoção da participação juvenil, da cooperação e da criação de oportunidades para os jovens.\n\nAcredita no empreendedorismo como instrumento de transformação social, criação de oportunidades e valorização do potencial humano e dos recursos locais. A sua visão é contribuir para o desenvolvimento de São Tomé e Príncipe, promovendo iniciativas inovadoras, sustentáveis e capazes de gerar impacto positivo nas comunidades.',
   },
   {
     country: 'Cabo Verde',
     flagCode: 'cv',
     role: 'Representação Nacional',
     city: 'Praia',
-    representative: 'Ana Leal',
+    representative: 'Ana Mileida Correia Leal',
     focus: 'Inovação digital, empreendedores da diáspora e corredores de mercado.',
     email: 'caboverde@abnafrobiznetwork.com',
+    image: '/representantes/ana-leal.jpg',
+    imagePosition: 'center 18%',
   },
 ];
