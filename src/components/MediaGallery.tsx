@@ -2,35 +2,25 @@
 
 import styles from './MediaGallery.module.css';
 import { useSiteContent } from '@/lib/ContentContext';
-
-function getEmbedVideoUrl(rawUrl?: string): string | null {
-  if (!rawUrl) return null;
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return null;
-
-  const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
-  if (ytMatch?.[1]) {
-    return `https://www.youtube.com/embed/${ytMatch[1]}`;
-  }
-
-  const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeoMatch?.[1]) {
-    return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-  }
-
-  return null;
-}
+import { getEmbedVideoUrl } from '@/lib/contentHelpers';
 
 export default function MediaGallery() {
   const { content } = useSiteContent();
   const { mediaGallery } = content;
+  const rawEyebrow = (mediaGallery.eyebrow || '').trim();
+  const eyebrow =
+    !rawEyebrow ||
+    rawEyebrow.toLowerCase() === 'fotos e vídeos' ||
+    rawEyebrow.toLowerCase() === 'fotos e videos'
+      ? 'GALERIA INSTITUCIONAL'
+      : rawEyebrow;
 
   return (
     <section className={styles.section} id="fotos-videos">
       <div className={styles.container}>
         <div className={styles.header}>
           <div>
-            <p className={styles.eyebrow}>{mediaGallery.eyebrow}</p>
+            <p className={styles.eyebrow}>{eyebrow}</p>
             <h2 className={styles.title}>{mediaGallery.title}</h2>
           </div>
 

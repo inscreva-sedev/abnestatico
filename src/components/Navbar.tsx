@@ -15,8 +15,16 @@ export default function Navbar() {
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
 
-  const primaryLinks = navbar.links.slice(0, MAX_VISIBLE_LINKS);
-  const extraLinks = navbar.links.slice(MAX_VISIBLE_LINKS);
+  const normalizedLinks = navbar.links.map((link) => {
+    const lower = link.label.trim().toLowerCase();
+    if (lower === 'fotos e vídeos' || lower === 'fotos e videos') {
+      return { ...link, label: 'Galeria ABN' };
+    }
+    return link;
+  });
+
+  const primaryLinks = normalizedLinks.slice(0, MAX_VISIBLE_LINKS);
+  const extraLinks = normalizedLinks.slice(MAX_VISIBLE_LINKS);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -177,7 +185,7 @@ export default function Navbar() {
 
           <nav className={styles.drawerNav}>
             <a href="#inicio" onClick={closeMenu}>Início</a>
-            {navbar.links.map((link) => (
+            {normalizedLinks.map((link) => (
               <a key={`drawer-${link.href}-${link.label}`} href={link.href} onClick={closeMenu}>
                 {link.label}
               </a>

@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronUp, Plus, Search, Trash2 } from 'lucide-react';
 import type { SiteContent } from '@/types/siteContent';
 import type { PendingUpload } from '@/lib/ContentContext';
+import { sortArticlesChronologically } from '@/lib/contentHelpers';
 import {
   ArrayItemCard,
   ImageField,
@@ -26,37 +27,45 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
   const { articles } = content;
   const [searchTerm, setSearchTerm] = useState('');
   const normalizedQuery = searchTerm.trim().toLowerCase();
+  const sortedItems = sortArticlesChronologically(articles.items);
+
+  const updateArticles = (nextItems: typeof articles.items) => {
+    onChange({
+      ...content,
+      articles: {
+        ...articles,
+        items: sortArticlesChronologically(nextItems),
+      },
+    });
+  };
 
   return (
     <>
       <div className={styles.sectionHeader}>
         <div>
           <h2 className={styles.sectionTitle}>Notícias & Comunicados ({articles.items.length})</h2>
-          <p className={styles.sectionHint}>Adicione, edite, oculte ou remova notícias, histórias de sucesso, fotos, PDFs e links externos.</p>
+          <p className={styles.sectionHint}>
+            Organizadas automaticamente por ordem cronológica — as notícias mais recentes aparecem sempre primeiro.
+          </p>
         </div>
         <button
           type="button"
           className={styles.btnForest}
           onClick={() => {
             setSearchTerm('');
-            onChange({
-              ...content,
-              articles: {
-                ...articles,
-                items: [
-                  {
-                    id: `art-${Date.now()}`,
-                    type: 'news',
-                    location: 'Maputo · Moçambique',
-                    title: 'Nova Notícia ABN',
-                    date: new Date().toISOString().slice(0, 10),
-                    desc: 'Escreva aqui o texto completo da notícia...',
-                    img: '/noticiadefautl.png',
-                  },
-                  ...articles.items,
-                ],
+            updateArticles([
+              {
+                id: `art-${Date.now()}`,
+                type: 'news',
+                location: 'Maputo · Moçambique',
+                title: 'Nova Notícia ABN',
+                date: new Date().toISOString().slice(0, 10),
+                createdAt: Date.now(),
+                desc: 'Escreva aqui o texto completo da notícia...',
+                img: '/noticiadefautl.png',
               },
-            });
+              ...sortedItems,
+            ]);
           }}
         >
           <Plus size={15} /> Publicar Nova Notícia
@@ -82,7 +91,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
         </div>
       </div>
 
-      {articles.items.map((art, idx) => {
+      {sortedItems.map((art, idx) => {
         if (normalizedQuery) {
           const haystack = `${art.title} ${art.location} ${art.date} ${art.type}`.toLowerCase();
           if (!haystack.includes(normalizedQuery)) return null;
@@ -90,28 +99,23 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
         return (
           <ArrayItemCard
             key={art.id}
-            title={`${art.hidden ? '[OCULTA] ' : ''}${art.title || `Notícia #${idx + 1}`}`}
+            title={`${art.hidden ? '[OCULTA] ' : ''}${art.date ? `${art.date} · ` : ''}${art.title || `Notícia #${idx + 1}`}`}
             index={idx}
-            total={articles.items.length}
+            total={sortedItems.length}
             onMove={(dir) =>
               onChange({
                 ...content,
-                articles: { ...articles, items: moveArrayItem(articles.items, idx, dir) },
+                articles: { ...articles, items: moveArrayItem(sortedItems, idx, dir) },
               })
             }
-            onDelete={() =>
-              onChange({
-                ...content,
-                articles: { ...articles, items: articles.items.filter((_, i) => i !== idx) },
-              })
-            }
+            onDelete={() => updateArticles(sortedItems.filter((item) => item.id !== art.id))}
           >
             <div className={styles.grid2}>
               <TextField
                 label="Título"
                 value={art.title}
                 onChange={(v) => {
-                  const items = [...articles.items];
+                  const items = [...sortedItems];
                   items[idx] = { ...art, title: v };
                   onChange({ ...content, articles: { ...articles, items } });
                 }}
@@ -120,7 +124,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
                 label="Categoria"
                 value={art.type}
                 onChange={(v) => {
-                  const items = [...articles.items];
+                  const items = [...sortedItems];
                   items[idx] = { ...art, type: v as 'news' | 'sucesso' | 'comunicado' };
                   onChange({ ...content, articles: { ...articles, items } });
                 }}
@@ -134,25 +138,26 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
                 label="Localização"
                 value={art.location}
                 onChange={(v) => {
-                  const items = [...articles.items];
+                  const items = [...sortedItems];
                   items[idx] = { ...art, location: v };
                   onChange({ ...content, articles: { ...articles, items } });
                 }}
               />
               <TextField
-                label="Data (AAAA-MM-DD)"
+                label="Data de Publicação"
+                type="date"
                 value={art.date}
                 onChange={(v) => {
-                  const items = [...articles.items];
+                  const items = [...sortedItems];
                   items[idx] = { ...art, date: v };
-                  onChange({ ...content, articles: { ...articles, items } });
+                  updateArticles(items);
                 }}
               />
               <SelectField
                 label="Visibilidade no site"
                 value={art.hidden ? 'hidden' : 'published'}
                 onChange={(v) => {
-                  const items = [...articles.items];
+                  const items = [...sortedItems];
                   items[idx] = { ...art, hidden: v === 'hidden' ? true : undefined };
                   onChange({ ...content, articles: { ...articles, items } });
                 }}
@@ -166,7 +171,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
               label="Imagem de Capa"
               value={art.img}
               onChange={(v) => {
-                const items = [...articles.items];
+                const items = [...sortedItems];
                 items[idx] = { ...art, img: v };
                 onChange({ ...content, articles: { ...articles, items } });
               }}
@@ -176,7 +181,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
               label="Documento PDF (opcional — edital, comunicado, programa...)"
               value={art.pdfUrl || ''}
               onChange={(v) => {
-                const items = [...articles.items];
+                const items = [...sortedItems];
                 items[idx] = { ...art, pdfUrl: v || undefined };
                 onChange({ ...content, articles: { ...articles, items } });
               }}
@@ -187,7 +192,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
               value={art.pdfLabel || ''}
               placeholder="Descarregar PDF"
               onChange={(v) => {
-                const items = [...articles.items];
+                const items = [...sortedItems];
                 items[idx] = { ...art, pdfLabel: v || undefined };
                 onChange({ ...content, articles: { ...articles, items } });
               }}
@@ -198,7 +203,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
                 value={art.ctaLabel || ''}
                 placeholder="Ex.: Inscrever-se"
                 onChange={(v) => {
-                  const items = [...articles.items];
+                  const items = [...sortedItems];
                   items[idx] = { ...art, ctaLabel: v || undefined };
                   onChange({ ...content, articles: { ...articles, items } });
                 }}
@@ -208,7 +213,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
                 value={art.ctaUrl || ''}
                 placeholder="https://..."
                 onChange={(v) => {
-                  const items = [...articles.items];
+                  const items = [...sortedItems];
                   items[idx] = { ...art, ctaUrl: v || undefined };
                   onChange({ ...content, articles: { ...articles, items } });
                 }}
@@ -218,7 +223,7 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
               label="Conteúdo Completo"
               value={art.desc}
               onChange={(v) => {
-                const items = [...articles.items];
+                const items = [...sortedItems];
                 items[idx] = { ...art, desc: v };
                 onChange({ ...content, articles: { ...articles, items } });
               }}
@@ -233,227 +238,471 @@ export function ArticlesEditor({ content, onChange, registerUpload }: EditorProp
 
 export function PeopleEditor({ content, onChange, registerUpload }: EditorProps) {
   const { specialists, team } = content;
+  const [subTab, setSubTab] = useState<'specialists' | 'team'>('specialists');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [expandedSpecialistIds, setExpandedSpecialistIds] = useState<string[]>([]);
+  const [expandedTeamIds, setExpandedTeamIds] = useState<string[]>([]);
+  const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
+  const topListRef = useRef<HTMLDivElement | null>(null);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const toggleSpecialist = (id: string) => {
+    setExpandedSpecialistIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleTeamMember = (id: string) => {
+    setExpandedTeamIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleAddSpecialist = () => {
+    const newId = `sp-${Date.now()}`;
+    setSubTab('specialists');
+    setSearchQuery('');
+    setRecentlyAddedId(newId);
+    setExpandedSpecialistIds([newId]);
+    onChange({
+      ...content,
+      specialists: {
+        ...specialists,
+        items: [
+          {
+            id: newId,
+            name: 'Novo Especialista',
+            role: 'Consultor & Mentor',
+            department: 'Área de Especialidade',
+            country: 'Moçambique',
+            expertise: ['Mentoria'],
+            category: 'Desenvolvimento',
+            image: '/abn-logo.png',
+            bio: 'Biografia profissional.',
+          },
+          ...specialists.items,
+        ],
+      },
+    });
+    setTimeout(() => {
+      topListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const handleAddTeamMember = () => {
+    const newId = `t-${Date.now()}`;
+    setSubTab('team');
+    setRecentlyAddedId(newId);
+    setExpandedTeamIds([newId]);
+    onChange({
+      ...content,
+      team: {
+        ...team,
+        items: [
+          {
+            id: newId,
+            name: 'Novo Membro',
+            role: 'Cargo',
+            department: 'Direcção',
+            expertise: ['Gestão'],
+            image: '/abn-logo.png',
+          },
+          ...team.items,
+        ],
+      },
+    });
+    setTimeout(() => {
+      topListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const allSpecialistsExpanded =
+    specialists.items.length > 0 &&
+    specialists.items.every((sp) => expandedSpecialistIds.includes(sp.id));
 
   return (
     <>
       <div className={styles.sectionHeader}>
         <div>
           <h2 className={styles.sectionTitle}>Especialistas & Equipa Diretiva</h2>
-          <p className={styles.sectionHint}>Perfis de mentores/especialistas e membros da direcção ABN.</p>
+          <p className={styles.sectionHint}>
+            Novos registos aparecem imediatamente no topo da lista. Clique num perfil para expandir e editar.
+          </p>
         </div>
+        {subTab === 'specialists' ? (
+          <button type="button" className={styles.btnForest} onClick={handleAddSpecialist}>
+            <Plus size={15} /> Novo Especialista
+          </button>
+        ) : (
+          <button type="button" className={styles.btnForest} onClick={handleAddTeamMember}>
+            <Plus size={15} /> Novo Membro Equipa
+          </button>
+        )}
+      </div>
+
+      <div className={styles.subTabBar}>
         <button
           type="button"
-          className={styles.btnForest}
-          onClick={() =>
-            onChange({
-              ...content,
-              specialists: {
-                ...specialists,
-                items: [
-                  ...specialists.items,
-                  {
-                    id: `sp-${Date.now()}`,
-                    name: 'Novo Especialista',
-                    role: 'Consultor & Mentor',
-                    department: 'Área de Especialidade',
-                    country: 'Moçambique',
-                    expertise: ['Mentoria'],
-                    category: 'Desenvolvimento',
-                    image: '/abn-logo.png',
-                    bio: 'Biografia profissional.',
-                  },
-                ],
-              },
-            })
-          }
+          className={`${styles.subTabBtn} ${subTab === 'specialists' ? styles.subTabBtnActive : ''}`}
+          onClick={() => setSubTab('specialists')}
         >
-          <Plus size={15} /> Novo Especialista
+          Especialistas ({specialists.items.length})
+        </button>
+        <button
+          type="button"
+          className={`${styles.subTabBtn} ${subTab === 'team' ? styles.subTabBtnActive : ''}`}
+          onClick={() => setSubTab('team')}
+        >
+          Equipa Diretiva ({team.items.length})
         </button>
       </div>
 
-      <div className={styles.card}>
-        <h3 className={styles.cardHeading}>Secção Especialistas</h3>
-        <div className={styles.grid2}>
-          <TextField label="Etiqueta" value={specialists.eyebrow} onChange={(v) => onChange({ ...content, specialists: { ...specialists, eyebrow: v } })} />
-          <TextField label="Título" value={specialists.title} onChange={(v) => onChange({ ...content, specialists: { ...specialists, title: v } })} />
-        </div>
-        <TextField label="Subtítulo" value={specialists.subtitle} onChange={(v) => onChange({ ...content, specialists: { ...specialists, subtitle: v } })} />
-      </div>
-
-      {specialists.items.map((sp, idx) => (
-        <ArrayItemCard
-          key={sp.id}
-          title={`Especialista: ${sp.name}`}
-          index={idx}
-          total={specialists.items.length}
-          onMove={(dir) =>
-            onChange({
-              ...content,
-              specialists: { ...specialists, items: moveArrayItem(specialists.items, idx, dir) },
-            })
-          }
-          onDelete={() =>
-            onChange({
-              ...content,
-              specialists: { ...specialists, items: specialists.items.filter((_, i) => i !== idx) },
-            })
-          }
-        >
-          <div className={styles.grid2}>
-            <TextField
-              label="Nome"
-              value={sp.name}
-              onChange={(v) => {
-                const items = [...specialists.items];
-                items[idx] = { ...sp, name: v };
-                onChange({ ...content, specialists: { ...specialists, items } });
-              }}
-            />
-            <TextField
-              label="Departamento / Subtítulo do Cartão"
-              value={sp.department}
-              onChange={(v) => {
-                const items = [...specialists.items];
-                items[idx] = { ...sp, department: v };
-                onChange({ ...content, specialists: { ...specialists, items } });
-              }}
-            />
-            <TextField
-              label="Cargo Completo (Modal)"
-              value={sp.role}
-              onChange={(v) => {
-                const items = [...specialists.items];
-                items[idx] = { ...sp, role: v };
-                onChange({ ...content, specialists: { ...specialists, items } });
-              }}
-            />
-            <TextField
-              label="País"
-              value={sp.country}
-              onChange={(v) => {
-                const items = [...specialists.items];
-                items[idx] = { ...sp, country: v };
-                onChange({ ...content, specialists: { ...specialists, items } });
-              }}
-            />
+      {subTab === 'specialists' && (
+        <>
+          <div className={styles.card}>
+            <div className={styles.cardTitleRow}>
+              <h3 className={styles.cardHeading}>Secção Especialistas</h3>
+              <button
+                type="button"
+                className={styles.btnSecondary}
+                onClick={() =>
+                  setExpandedSpecialistIds(
+                    allSpecialistsExpanded ? [] : specialists.items.map((sp) => sp.id)
+                  )
+                }
+              >
+                {allSpecialistsExpanded ? 'Recolher todos' : 'Expandir todos'}
+              </button>
+            </div>
+            <div className={styles.grid2}>
+              <TextField label="Etiqueta" value={specialists.eyebrow} onChange={(v) => onChange({ ...content, specialists: { ...specialists, eyebrow: v } })} />
+              <TextField label="Título" value={specialists.title} onChange={(v) => onChange({ ...content, specialists: { ...specialists, title: v } })} />
+            </div>
+            <TextField label="Subtítulo" value={specialists.subtitle} onChange={(v) => onChange({ ...content, specialists: { ...specialists, subtitle: v } })} />
+            <div className={styles.field}>
+              <label className={styles.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <Search size={13} /> Pesquisar especialistas
+              </label>
+              <input
+                type="search"
+                className={styles.input}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filtrar por nome, área, cargo ou país..."
+              />
+            </div>
           </div>
-          <ImageField
-            label="Foto de Perfil"
-            value={sp.image}
-            onChange={(v) => {
-              const items = [...specialists.items];
-              items[idx] = { ...sp, image: v };
-              onChange({ ...content, specialists: { ...specialists, items } });
-            }}
-            registerUpload={registerUpload}
-          />
-          <TextAreaField
-            label="Biografia"
-            value={sp.bio}
-            onChange={(v) => {
-              const items = [...specialists.items];
-              items[idx] = { ...sp, bio: v };
-              onChange({ ...content, specialists: { ...specialists, items } });
-            }}
-          />
-          <StringListEditor
-            label="Áreas de Especialidade"
-            items={sp.expertise}
-            onChange={(expertise) => {
-              const items = [...specialists.items];
-              items[idx] = { ...sp, expertise };
-              onChange({ ...content, specialists: { ...specialists, items } });
-            }}
-          />
-        </ArrayItemCard>
-      ))}
 
-      <div className={styles.card}>
-        <div className={styles.cardTitleRow}>
-          <h3 className={styles.cardHeading}>A Nossa Equipa ({team.items.length})</h3>
-          <button
-            type="button"
-            className={styles.btnForest}
-            onClick={() =>
-              onChange({
-                ...content,
-                team: {
-                  ...team,
-                  items: [
-                    ...team.items,
-                    {
-                      id: `t-${Date.now()}`,
-                      name: 'Novo Membro',
-                      role: 'Cargo',
-                      department: 'Direcção',
-                      expertise: ['Gestão'],
-                      image: '/abn-logo.png',
-                    },
-                  ],
-                },
-              })
+          <div ref={topListRef} />
+
+          {specialists.items.map((sp, idx) => {
+            if (normalizedQuery) {
+              const haystack = `${sp.name} ${sp.department} ${sp.role} ${sp.country} ${sp.expertise.join(' ')}`.toLowerCase();
+              if (!haystack.includes(normalizedQuery)) return null;
             }
-          >
-            <Plus size={14} /> Novo Membro Equipa
-          </button>
-        </div>
-        <div className={styles.grid2}>
-          <TextField label="Etiqueta" value={team.eyebrow} onChange={(v) => onChange({ ...content, team: { ...team, eyebrow: v } })} />
-          <TextField label="Título" value={team.title} onChange={(v) => onChange({ ...content, team: { ...team, title: v } })} />
-        </div>
-      </div>
+            const isExpanded = expandedSpecialistIds.includes(sp.id);
+            const isNew = recentlyAddedId === sp.id;
 
-      {team.items.map((member, idx) => (
-        <ArrayItemCard
-          key={member.id}
-          title={`Equipa: ${member.name}`}
-          index={idx}
-          total={team.items.length}
-          onMove={(dir) =>
-            onChange({
-              ...content,
-              team: { ...team, items: moveArrayItem(team.items, idx, dir) },
-            })
-          }
-          onDelete={() =>
-            onChange({
-              ...content,
-              team: { ...team, items: team.items.filter((_, i) => i !== idx) },
-            })
-          }
-        >
-          <div className={styles.grid2}>
-            <TextField
-              label="Nome"
-              value={member.name}
-              onChange={(v) => {
-                const items = [...team.items];
-                items[idx] = { ...member, name: v };
-                onChange({ ...content, team: { ...team, items } });
-              }}
-            />
-            <TextField
-              label="Cargo"
-              value={member.role}
-              onChange={(v) => {
-                const items = [...team.items];
-                items[idx] = { ...member, role: v };
-                onChange({ ...content, team: { ...team, items } });
-              }}
-            />
+            return (
+              <div
+                key={sp.id}
+                className={`${styles.collapsibleCard} ${isNew ? styles.collapsibleCardNew : ''}`}
+              >
+                <div className={styles.collapsibleHeader}>
+                  <button
+                    type="button"
+                    className={styles.collapsibleSummary}
+                    onClick={() => toggleSpecialist(sp.id)}
+                    aria-expanded={isExpanded}
+                  >
+                    <img
+                      src={sp.image || '/abn-logo.png'}
+                      alt={sp.name}
+                      className={styles.collapsibleAvatar}
+                    />
+                    <div className={styles.collapsibleMeta}>
+                      <div className={styles.collapsibleNameRow}>
+                        <span className={styles.collapsibleName}>{sp.name || `Especialista #${idx + 1}`}</span>
+                        {isNew && <span className={styles.newBadge}>Novo</span>}
+                      </div>
+                      <span className={styles.collapsibleSub}>
+                        {sp.department} · {sp.country}
+                      </span>
+                    </div>
+                  </button>
+
+                  <div className={styles.itemControls}>
+                    <button
+                      type="button"
+                      className={styles.btnSecondary}
+                      onClick={() => toggleSpecialist(sp.id)}
+                    >
+                      {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      <span>{isExpanded ? 'Recolher' : 'Editar'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.iconBtn}
+                      disabled={idx === 0}
+                      onClick={() =>
+                        onChange({
+                          ...content,
+                          specialists: { ...specialists, items: moveArrayItem(specialists.items, idx, -1) },
+                        })
+                      }
+                      title="Mover para cima"
+                    >
+                      <ArrowUp size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.iconBtn}
+                      disabled={idx === specialists.items.length - 1}
+                      onClick={() =>
+                        onChange({
+                          ...content,
+                          specialists: { ...specialists, items: moveArrayItem(specialists.items, idx, 1) },
+                        })
+                      }
+                      title="Mover para baixo"
+                    >
+                      <ArrowDown size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.btnDanger}
+                      onClick={() =>
+                        onChange({
+                          ...content,
+                          specialists: {
+                            ...specialists,
+                            items: specialists.items.filter((_, i) => i !== idx),
+                          },
+                        })
+                      }
+                      title="Eliminar"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                </div>
+
+                {isExpanded && (
+                  <div className={styles.collapsibleBody}>
+                    <div className={styles.grid2}>
+                      <TextField
+                        label="Nome"
+                        value={sp.name}
+                        onChange={(v) => {
+                          const items = [...specialists.items];
+                          items[idx] = { ...sp, name: v };
+                          onChange({ ...content, specialists: { ...specialists, items } });
+                        }}
+                      />
+                      <TextField
+                        label="Departamento / Subtítulo do Cartão"
+                        value={sp.department}
+                        onChange={(v) => {
+                          const items = [...specialists.items];
+                          items[idx] = { ...sp, department: v };
+                          onChange({ ...content, specialists: { ...specialists, items } });
+                        }}
+                      />
+                      <TextField
+                        label="Cargo Completo (Modal)"
+                        value={sp.role}
+                        onChange={(v) => {
+                          const items = [...specialists.items];
+                          items[idx] = { ...sp, role: v };
+                          onChange({ ...content, specialists: { ...specialists, items } });
+                        }}
+                      />
+                      <TextField
+                        label="País"
+                        value={sp.country}
+                        onChange={(v) => {
+                          const items = [...specialists.items];
+                          items[idx] = { ...sp, country: v };
+                          onChange({ ...content, specialists: { ...specialists, items } });
+                        }}
+                      />
+                    </div>
+                    <ImageField
+                      label="Foto de Perfil"
+                      value={sp.image}
+                      onChange={(v) => {
+                        const items = [...specialists.items];
+                        items[idx] = { ...sp, image: v };
+                        onChange({ ...content, specialists: { ...specialists, items } });
+                      }}
+                      registerUpload={registerUpload}
+                    />
+                    <TextAreaField
+                      label="Biografia"
+                      value={sp.bio}
+                      onChange={(v) => {
+                        const items = [...specialists.items];
+                        items[idx] = { ...sp, bio: v };
+                        onChange({ ...content, specialists: { ...specialists, items } });
+                      }}
+                    />
+                    <StringListEditor
+                      label="Áreas de Especialidade"
+                      items={sp.expertise}
+                      onChange={(expertise) => {
+                        const items = [...specialists.items];
+                        items[idx] = { ...sp, expertise };
+                        onChange({ ...content, specialists: { ...specialists, items } });
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </>
+      )}
+
+      {subTab === 'team' && (
+        <>
+          <div className={styles.card}>
+            <div className={styles.cardTitleRow}>
+              <h3 className={styles.cardHeading}>A Nossa Equipa ({team.items.length})</h3>
+              <button type="button" className={styles.btnForest} onClick={handleAddTeamMember}>
+                <Plus size={14} /> Novo Membro Equipa
+              </button>
+            </div>
+            <div className={styles.grid2}>
+              <TextField label="Etiqueta" value={team.eyebrow} onChange={(v) => onChange({ ...content, team: { ...team, eyebrow: v } })} />
+              <TextField label="Título" value={team.title} onChange={(v) => onChange({ ...content, team: { ...team, title: v } })} />
+            </div>
           </div>
-          <ImageField
-            label="Foto"
-            value={member.image}
-            onChange={(v) => {
-              const items = [...team.items];
-              items[idx] = { ...member, image: v };
-              onChange({ ...content, team: { ...team, items } });
-            }}
-            registerUpload={registerUpload}
-          />
-        </ArrayItemCard>
-      ))}
+
+          <div ref={topListRef} />
+
+          {team.items.map((member, idx) => {
+            const isExpanded = expandedTeamIds.includes(member.id);
+            const isNew = recentlyAddedId === member.id;
+
+            return (
+              <div
+                key={member.id}
+                className={`${styles.collapsibleCard} ${isNew ? styles.collapsibleCardNew : ''}`}
+              >
+                <div className={styles.collapsibleHeader}>
+                  <button
+                    type="button"
+                    className={styles.collapsibleSummary}
+                    onClick={() => toggleTeamMember(member.id)}
+                    aria-expanded={isExpanded}
+                  >
+                    <img
+                      src={member.image || '/abn-logo.png'}
+                      alt={member.name}
+                      className={styles.collapsibleAvatar}
+                    />
+                    <div className={styles.collapsibleMeta}>
+                      <div className={styles.collapsibleNameRow}>
+                        <span className={styles.collapsibleName}>{member.name}</span>
+                        {isNew && <span className={styles.newBadge}>Novo</span>}
+                      </div>
+                      <span className={styles.collapsibleSub}>{member.role}</span>
+                    </div>
+                  </button>
+
+                  <div className={styles.itemControls}>
+                    <button
+                      type="button"
+                      className={styles.btnSecondary}
+                      onClick={() => toggleTeamMember(member.id)}
+                    >
+                      {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      <span>{isExpanded ? 'Recolher' : 'Editar'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.iconBtn}
+                      disabled={idx === 0}
+                      onClick={() =>
+                        onChange({
+                          ...content,
+                          team: { ...team, items: moveArrayItem(team.items, idx, -1) },
+                        })
+                      }
+                      title="Mover para cima"
+                    >
+                      <ArrowUp size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.iconBtn}
+                      disabled={idx === team.items.length - 1}
+                      onClick={() =>
+                        onChange({
+                          ...content,
+                          team: { ...team, items: moveArrayItem(team.items, idx, 1) },
+                        })
+                      }
+                      title="Mover para baixo"
+                    >
+                      <ArrowDown size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.btnDanger}
+                      onClick={() =>
+                        onChange({
+                          ...content,
+                          team: { ...team, items: team.items.filter((_, i) => i !== idx) },
+                        })
+                      }
+                      title="Eliminar"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                </div>
+
+                {isExpanded && (
+                  <div className={styles.collapsibleBody}>
+                    <div className={styles.grid2}>
+                      <TextField
+                        label="Nome"
+                        value={member.name}
+                        onChange={(v) => {
+                          const items = [...team.items];
+                          items[idx] = { ...member, name: v };
+                          onChange({ ...content, team: { ...team, items } });
+                        }}
+                      />
+                      <TextField
+                        label="Cargo"
+                        value={member.role}
+                        onChange={(v) => {
+                          const items = [...team.items];
+                          items[idx] = { ...member, role: v };
+                          onChange({ ...content, team: { ...team, items } });
+                        }}
+                      />
+                    </div>
+                    <ImageField
+                      label="Foto"
+                      value={member.image}
+                      onChange={(v) => {
+                        const items = [...team.items];
+                        items[idx] = { ...member, image: v };
+                        onChange({ ...content, team: { ...team, items } });
+                      }}
+                      registerUpload={registerUpload}
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </>
+      )}
     </>
   );
 }
@@ -694,7 +943,7 @@ export function NetworkAndImpactEditor({ content, onChange, registerUpload }: Ed
       </div>
 
       <div className={styles.card}>
-        <h3 className={styles.cardHeading}>Fotos e Vídeos (A ABN em imagens)</h3>
+        <h3 className={styles.cardHeading}>Galeria Institucional (A ABN em imagens)</h3>
         <div className={styles.grid2}>
           <TextField label="Etiqueta" value={mediaGallery.eyebrow} onChange={(v) => onChange({ ...content, mediaGallery: { ...mediaGallery, eyebrow: v } })} />
           <TextField label="Título" value={mediaGallery.title} onChange={(v) => onChange({ ...content, mediaGallery: { ...mediaGallery, title: v } })} />

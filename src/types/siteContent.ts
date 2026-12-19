@@ -153,7 +153,10 @@ export interface OpportunityCardItem {
   title: string;
   description: string;
   ctaLabel: string;
-  msg: string;
+  applyUrl?: string;
+  image?: string;
+  videoUrl?: string;
+  msg?: string;
 }
 
 export interface OpportunitiesData {
@@ -171,8 +174,12 @@ export interface EventCardItem {
   outline?: boolean;
   href?: string;
   whatsappMsg?: string;
+  mediaType?: 'media' | 'video';
+  image?: string;
   pdfUrl?: string;
   pdfLabel?: string;
+  videoUrl?: string;
+  videoLabel?: string;
 }
 
 export interface EventsData {

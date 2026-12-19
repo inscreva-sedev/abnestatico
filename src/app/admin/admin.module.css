@@ -456,6 +456,136 @@
   border-radius: 10px;
 }
 
+.subTabBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  background: #eceee8;
+  padding: 0.35rem;
+  border-radius: 11px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.subTabBtn {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #374151;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.subTabBtn:hover {
+  color: #173321;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.subTabBtnActive {
+  background: #173321;
+  color: #ffffff;
+}
+
+.subTabBtnActive:hover {
+  background: #173321;
+  color: #ffffff;
+}
+
+.collapsibleCard {
+  background: #ffffff;
+  border: 1px solid #e2e5de;
+  border-radius: 14px;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.collapsibleCardNew {
+  border-color: #dfb048;
+  box-shadow: 0 8px 24px rgba(223, 176, 72, 0.18);
+}
+
+.collapsibleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.15rem;
+}
+
+.collapsibleSummary {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  flex: 1;
+  min-width: 200px;
+}
+
+.collapsibleAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #d1d5db;
+  background: #f3f4f6;
+  flex-shrink: 0;
+}
+
+.collapsibleMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.collapsibleNameRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.collapsibleName {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #173321;
+}
+
+.collapsibleSub {
+  font-size: 0.78rem;
+  color: #4b5563;
+}
+
+.newBadge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #f6ecd4;
+  color: #8f6310;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.collapsibleBody {
+  padding: 1.15rem;
+  border-top: 1px solid #f0f1ed;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #fcfcfa;
+}
+
 .mobileNavSelect {
   display: none;
 }

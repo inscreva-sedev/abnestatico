@@ -7,6 +7,7 @@ import ArticleEngagement from './ArticleEngagement';
 import styles from './Articles.module.css';
 import type { StaticArticle } from '@/data/staticData';
 import { useSiteContent } from '@/lib/ContentContext';
+import { sortArticlesChronologically } from '@/lib/contentHelpers';
 
 const INITIAL_VISIBLE = 6;
 
@@ -24,7 +25,7 @@ export default function Articles() {
   };
 
   const filteredArticles = useMemo(() => {
-    const published = articles.items.filter((a) => !a.hidden);
+    const published = sortArticlesChronologically(articles.items.filter((a) => !a.hidden));
     if (activeType === 'all') return published;
     return published.filter((a) => a.type === activeType);
   }, [activeType, articles.items]);

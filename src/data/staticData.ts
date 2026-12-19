@@ -34,6 +34,7 @@ export interface StaticArticle {
   location: string;
   title: string;
   date: string;
+  createdAt?: number;
   desc: string;
   img: string;
   pdfUrl?: string;

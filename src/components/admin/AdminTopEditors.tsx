@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
-import { Plus } from 'lucide-react';
-import type { SiteContent } from '@/types/siteContent';
+import React, { useState } from 'react';
+import { FileText, Plus, Video } from 'lucide-react';
+import type { EventCardItem, SiteContent } from '@/types/siteContent';
 import type { PendingUpload } from '@/lib/ContentContext';
 import {
   ArrayItemCard,
@@ -665,390 +665,501 @@ export function IndividualsAndCompaniesEditor({ content, onChange }: EditorProps
 
 export function OpportunitiesAndEventsEditor({ content, onChange, registerUpload }: EditorProps) {
   const { opportunities, events, newMarkets } = content;
+  const [subTab, setSubTab] = useState<'opportunities' | 'upcoming' | 'past' | 'markets'>('upcoming');
+
+  const updateEventList = (
+    bucket: 'upcoming' | 'past',
+    updater: (list: EventCardItem[]) => EventCardItem[]
+  ) => {
+    onChange({
+      ...content,
+      events: {
+        ...events,
+        [bucket]: updater(events[bucket]),
+      },
+    });
+  };
+
+  const reclassifyEvent = (from: 'upcoming' | 'past', index: number, to: 'upcoming' | 'past') => {
+    if (from === to) return;
+    const source = [...events[from]];
+    const [moved] = source.splice(index, 1);
+    if (!moved) return;
+    const target = [moved, ...events[to]];
+    onChange({
+      ...content,
+      events: {
+        ...events,
+        [from]: source,
+        [to]: target,
+      },
+    });
+    setSubTab(to);
+  };
+
+  const renderEventCard = (ev: EventCardItem, idx: number, bucket: 'upcoming' | 'past') => {
+    const list = events[bucket];
+    const mediaType: 'media' | 'video' =
+      ev.mediaType ?? (ev.videoUrl && !ev.image && !ev.pdfUrl ? 'video' : 'media');
+
+    const patchEvent = (patch: Partial<EventCardItem>) => {
+      updateEventList(bucket, (items) => {
+        const next = [...items];
+        next[idx] = { ...ev, ...patch };
+        return next;
+      });
+    };
+
+    return (
+      <ArrayItemCard
+        key={ev.id}
+        title={`${bucket === 'upcoming' ? 'Próximo' : 'Passado'}: ${ev.title}`}
+        index={idx}
+        total={list.length}
+        onMove={(dir) => updateEventList(bucket, (items) => moveArrayItem(items, idx, dir))}
+        onDelete={() => updateEventList(bucket, (items) => items.filter((_, i) => i !== idx))}
+      >
+        <div className={styles.grid2}>
+          <TextField
+            label="Título"
+            value={ev.title}
+            onChange={(v) => patchEvent({ title: v })}
+          />
+          <TextField
+            label="Data e Local"
+            value={ev.badge}
+            onChange={(v) => patchEvent({ badge: v })}
+          />
+          <SelectField
+            label="Classificação do Evento"
+            value={bucket}
+            onChange={(v) => reclassifyEvent(bucket, idx, v as 'upcoming' | 'past')}
+            options={[
+              { label: 'Próximo Evento', value: 'upcoming' },
+              { label: 'Evento Passado (Histórico)', value: 'past' },
+            ]}
+          />
+          <TextField
+            label="Texto do Botão Principal"
+            value={ev.ctaLabel}
+            onChange={(v) => patchEvent({ ctaLabel: v })}
+          />
+        </div>
+
+        <TextAreaField
+          label="Descrição"
+          value={ev.description}
+          onChange={(v) => patchEvent({ description: v })}
+        />
+
+        <div className={styles.grid2}>
+          <TextField
+            label="Link Externo ou Secção (opcional)"
+            value={ev.href || ''}
+            placeholder="https://... ou #artigos"
+            onChange={(v) => patchEvent({ href: v || undefined })}
+          />
+          <TextField
+            label="Mensagem WhatsApp (opcional — tem prioridade sobre o link)"
+            value={ev.whatsappMsg || ''}
+            placeholder="Olá ABN! Quero reservar vaga..."
+            onChange={(v) => patchEvent({ whatsappMsg: v || undefined })}
+          />
+        </div>
+
+        <div className={styles.subList}>
+          <div className={styles.cardTitleRow} style={{ paddingBottom: '0.45rem' }}>
+            <span className={styles.label}>Apresentação de Conteúdo do Evento</span>
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className={mediaType === 'media' ? styles.btnForest : styles.btnSecondary}
+                onClick={() => patchEvent({ mediaType: 'media' })}
+              >
+                <FileText size={13} />
+                <span>PDF ou Imagem</span>
+              </button>
+              <button
+                type="button"
+                className={mediaType === 'video' ? styles.btnForest : styles.btnSecondary}
+                onClick={() => patchEvent({ mediaType: 'video' })}
+              >
+                <Video size={13} />
+                <span>Link de Vídeo</span>
+              </button>
+            </div>
+          </div>
+
+          {mediaType === 'media' ? (
+            <>
+              <ImageField
+                label="Imagem do Evento (opcional)"
+                value={ev.image || ''}
+                onChange={(v) => patchEvent({ image: v || undefined })}
+                registerUpload={registerUpload}
+              />
+              <PdfField
+                label={
+                  bucket === 'upcoming'
+                    ? 'Documento PDF (programa, brochura — opcional)'
+                    : 'Documento PDF (relatório, resumo — opcional)'
+                }
+                value={ev.pdfUrl || ''}
+                onChange={(v) => patchEvent({ pdfUrl: v || undefined })}
+                registerUpload={registerUpload}
+              />
+              <TextField
+                label="Texto do botão PDF (opcional)"
+                value={ev.pdfLabel || ''}
+                placeholder={bucket === 'upcoming' ? 'Ver Programa (PDF)' : 'Ver Resumo (PDF)'}
+                onChange={(v) => patchEvent({ pdfLabel: v || undefined })}
+              />
+            </>
+          ) : (
+            <div className={styles.grid2}>
+              <TextField
+                label="Link de Vídeo (YouTube, Vimeo ou URL externo)"
+                value={ev.videoUrl || ''}
+                placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/..."
+                onChange={(v) => patchEvent({ videoUrl: v || undefined })}
+              />
+              <TextField
+                label="Texto do botão de vídeo (para links externos)"
+                value={ev.videoLabel || ''}
+                placeholder="Assistir vídeo"
+                onChange={(v) => patchEvent({ videoLabel: v || undefined })}
+              />
+            </div>
+          )}
+        </div>
+      </ArrayItemCard>
+    );
+  };
 
   return (
     <>
       <div className={styles.sectionHeader}>
         <div>
           <h2 className={styles.sectionTitle}>Oportunidades, Eventos & Novos Mercados</h2>
-          <p className={styles.sectionHint}>Gerir programas abertos, agenda de eventos (próximos e realizados) e expansão internacional.</p>
+          <p className={styles.sectionHint}>
+            Gerir oportunidades com candidatura externa, eventos próximos e passados (com PDF/imagem ou vídeo) e novos mercados.
+          </p>
         </div>
       </div>
 
-      <div className={styles.card}>
-        <div className={styles.cardTitleRow}>
-          <h3 className={styles.cardHeading}>Oportunidades em Aberto</h3>
-          <button
-            type="button"
-            className={styles.btnForest}
-            onClick={() =>
-              onChange({
-                ...content,
-                opportunities: {
-                  ...opportunities,
-                  items: [
-                    ...opportunities.items,
-                    {
-                      id: `opp-${Date.now()}`,
-                      badge: 'Aberto',
-                      title: 'Nova Oportunidade',
-                      description: 'Descrição da oportunidade.',
-                      ctaLabel: 'Candidatar',
-                      msg: 'Olá ABN! Gostaria de saber mais sobre esta oportunidade.',
-                    },
-                  ],
-                },
-              })
-            }
-          >
-            <Plus size={14} /> Adicionar Oportunidade
-          </button>
-        </div>
-        <div className={styles.grid2}>
-          <TextField label="Etiqueta" value={opportunities.eyebrow} onChange={(v) => onChange({ ...content, opportunities: { ...opportunities, eyebrow: v } })} />
-          <TextField label="Título" value={opportunities.title} onChange={(v) => onChange({ ...content, opportunities: { ...opportunities, title: v } })} />
-        </div>
-      </div>
-
-      {opportunities.items.map((item, idx) => (
-        <ArrayItemCard
-          key={item.id}
-          title={`Oportunidade: ${item.title}`}
-          index={idx}
-          total={opportunities.items.length}
-          onMove={(dir) =>
-            onChange({
-              ...content,
-              opportunities: { ...opportunities, items: moveArrayItem(opportunities.items, idx, dir) },
-            })
-          }
-          onDelete={() =>
-            onChange({
-              ...content,
-              opportunities: { ...opportunities, items: opportunities.items.filter((_, i) => i !== idx) },
-            })
-          }
+      <div className={styles.subTabBar}>
+        <button
+          type="button"
+          className={`${styles.subTabBtn} ${subTab === 'upcoming' ? styles.subTabBtnActive : ''}`}
+          onClick={() => setSubTab('upcoming')}
         >
-          <div className={styles.grid2}>
-            <TextField
-              label="Título"
-              value={item.title}
-              onChange={(v) => {
-                const items = [...opportunities.items];
-                items[idx] = { ...item, title: v };
-                onChange({ ...content, opportunities: { ...opportunities, items } });
-              }}
-            />
-            <TextField
-              label="Badge"
-              value={item.badge}
-              onChange={(v) => {
-                const items = [...opportunities.items];
-                items[idx] = { ...item, badge: v };
-                onChange({ ...content, opportunities: { ...opportunities, items } });
-              }}
-            />
-            <TextField
-              label="Texto Botão"
-              value={item.ctaLabel}
-              onChange={(v) => {
-                const items = [...opportunities.items];
-                items[idx] = { ...item, ctaLabel: v };
-                onChange({ ...content, opportunities: { ...opportunities, items } });
-              }}
-            />
-            <TextField
-              label="Mensagem WhatsApp"
-              value={item.msg}
-              onChange={(v) => {
-                const items = [...opportunities.items];
-                items[idx] = { ...item, msg: v };
-                onChange({ ...content, opportunities: { ...opportunities, items } });
-              }}
-            />
-          </div>
-          <TextAreaField
-            label="Descrição"
-            value={item.description}
-            onChange={(v) => {
-              const items = [...opportunities.items];
-              items[idx] = { ...item, description: v };
-              onChange({ ...content, opportunities: { ...opportunities, items } });
-            }}
-          />
-        </ArrayItemCard>
-      ))}
-
-      <div className={styles.card}>
-        <div className={styles.cardTitleRow}>
-          <h3 className={styles.cardHeading}>Eventos — Próximos</h3>
-          <button
-            type="button"
-            className={styles.btnForest}
-            onClick={() =>
-              onChange({
-                ...content,
-                events: {
-                  ...events,
-                  upcoming: [
-                    ...events.upcoming,
-                    {
-                      id: `ev-u-${Date.now()}`,
-                      badge: 'Data · Local',
-                      title: 'Novo Evento',
-                      description: 'Detalhes do evento.',
-                      ctaLabel: 'Reservar vaga',
-                      whatsappMsg: 'Olá ABN! Gostaria de reservar vaga neste evento.',
-                    },
-                  ],
-                },
-              })
-            }
-          >
-            <Plus size={14} /> Novo Evento Próximo
-          </button>
-        </div>
-        <div className={styles.grid2}>
-          <TextField label="Etiqueta" value={events.eyebrow} onChange={(v) => onChange({ ...content, events: { ...events, eyebrow: v } })} />
-          <TextField label="Título" value={events.title} onChange={(v) => onChange({ ...content, events: { ...events, title: v } })} />
-        </div>
+          Eventos Próximos ({events.upcoming.length})
+        </button>
+        <button
+          type="button"
+          className={`${styles.subTabBtn} ${subTab === 'past' ? styles.subTabBtnActive : ''}`}
+          onClick={() => setSubTab('past')}
+        >
+          Eventos Passados ({events.past.length})
+        </button>
+        <button
+          type="button"
+          className={`${styles.subTabBtn} ${subTab === 'opportunities' ? styles.subTabBtnActive : ''}`}
+          onClick={() => setSubTab('opportunities')}
+        >
+          Oportunidades ({opportunities.items.length})
+        </button>
+        <button
+          type="button"
+          className={`${styles.subTabBtn} ${subTab === 'markets' ? styles.subTabBtnActive : ''}`}
+          onClick={() => setSubTab('markets')}
+        >
+          Novos Mercados
+        </button>
       </div>
 
-      {events.upcoming.map((ev, idx) => (
-        <ArrayItemCard
-          key={ev.id}
-          title={`Próximo Evento: ${ev.title}`}
-          index={idx}
-          total={events.upcoming.length}
-          onMove={(dir) =>
-            onChange({
-              ...content,
-              events: { ...events, upcoming: moveArrayItem(events.upcoming, idx, dir) },
-            })
-          }
-          onDelete={() =>
-            onChange({
-              ...content,
-              events: { ...events, upcoming: events.upcoming.filter((_, i) => i !== idx) },
-            })
-          }
-        >
-          <div className={styles.grid2}>
-            <TextField
-              label="Título"
-              value={ev.title}
-              onChange={(v) => {
-                const upcoming = [...events.upcoming];
-                upcoming[idx] = { ...ev, title: v };
-                onChange({ ...content, events: { ...events, upcoming } });
-              }}
-            />
-            <TextField
-              label="Data e Local"
-              value={ev.badge}
-              onChange={(v) => {
-                const upcoming = [...events.upcoming];
-                upcoming[idx] = { ...ev, badge: v };
-                onChange({ ...content, events: { ...events, upcoming } });
-              }}
-            />
-            <TextField
-              label="Botão"
-              value={ev.ctaLabel}
-              onChange={(v) => {
-                const upcoming = [...events.upcoming];
-                upcoming[idx] = { ...ev, ctaLabel: v };
-                onChange({ ...content, events: { ...events, upcoming } });
-              }}
-            />
-            <TextField
-              label="Mensagem WhatsApp"
-              value={ev.whatsappMsg || ''}
-              onChange={(v) => {
-                const upcoming = [...events.upcoming];
-                upcoming[idx] = { ...ev, whatsappMsg: v };
-                onChange({ ...content, events: { ...events, upcoming } });
-              }}
-            />
-          </div>
-          <TextAreaField
-            label="Descrição"
-            value={ev.description}
-            onChange={(v) => {
-              const upcoming = [...events.upcoming];
-              upcoming[idx] = { ...ev, description: v };
-              onChange({ ...content, events: { ...events, upcoming } });
-            }}
-          />
-          <PdfField
-            label="Programa / Brochura em PDF (opcional)"
-            value={ev.pdfUrl || ''}
-            onChange={(v) => {
-              const upcoming = [...events.upcoming];
-              upcoming[idx] = { ...ev, pdfUrl: v || undefined };
-              onChange({ ...content, events: { ...events, upcoming } });
-            }}
-            registerUpload={registerUpload}
-          />
-          <TextField
-            label="Texto do botão PDF (opcional)"
-            value={ev.pdfLabel || ''}
-            placeholder="Ver Programa (PDF)"
-            onChange={(v) => {
-              const upcoming = [...events.upcoming];
-              upcoming[idx] = { ...ev, pdfLabel: v || undefined };
-              onChange({ ...content, events: { ...events, upcoming } });
-            }}
-          />
-        </ArrayItemCard>
-      ))}
-
-      <div className={styles.card}>
-        <div className={styles.cardTitleRow}>
-          <h3 className={styles.cardHeading}>Eventos — Realizados</h3>
-          <button
-            type="button"
-            className={styles.btnForest}
-            onClick={() =>
-              onChange({
-                ...content,
-                events: {
-                  ...events,
-                  past: [
-                    ...events.past,
-                    {
-                      id: `ev-p-${Date.now()}`,
-                      badge: '2026 · Local',
-                      title: 'Evento Realizado',
-                      description: 'Resumo do evento.',
-                      ctaLabel: 'Ver notícia',
-                      href: '#artigos',
+      {subTab === 'opportunities' && (
+        <>
+          <div className={styles.card}>
+            <div className={styles.cardTitleRow}>
+              <div>
+                <h3 className={styles.cardHeading}>Oportunidades em Aberto ({opportunities.items.length})</h3>
+                <p className={styles.sectionHint} style={{ marginTop: '0.2rem' }}>
+                  Adicione imagem ilustrativa, link de vídeo, descrição e o link externo onde o candidato submete a candidatura.
+                </p>
+              </div>
+              <button
+                type="button"
+                className={styles.btnForest}
+                onClick={() =>
+                  onChange({
+                    ...content,
+                    opportunities: {
+                      ...opportunities,
+                      items: [
+                        {
+                          id: `opp-${Date.now()}`,
+                          badge: 'Aberto',
+                          title: 'Nova Oportunidade',
+                          description: 'Descreva aqui os detalhes, requisitos e benefícios da oportunidade.',
+                          ctaLabel: 'Candidatar-se',
+                          applyUrl: '',
+                        },
+                        ...opportunities.items,
+                      ],
                     },
-                  ],
-                },
-              })
-            }
-          >
-            <Plus size={14} /> Novo Evento Realizado
-          </button>
-        </div>
-      </div>
-
-      {events.past.map((ev, idx) => (
-        <ArrayItemCard
-          key={ev.id}
-          title={`Realizado: ${ev.title}`}
-          index={idx}
-          total={events.past.length}
-          onMove={(dir) =>
-            onChange({
-              ...content,
-              events: { ...events, past: moveArrayItem(events.past, idx, dir) },
-            })
-          }
-          onDelete={() =>
-            onChange({
-              ...content,
-              events: { ...events, past: events.past.filter((_, i) => i !== idx) },
-            })
-          }
-        >
-          <div className={styles.grid2}>
-            <TextField
-              label="Título"
-              value={ev.title}
-              onChange={(v) => {
-                const past = [...events.past];
-                past[idx] = { ...ev, title: v };
-                onChange({ ...content, events: { ...events, past } });
-              }}
-            />
-            <TextField
-              label="Data e Local"
-              value={ev.badge}
-              onChange={(v) => {
-                const past = [...events.past];
-                past[idx] = { ...ev, badge: v };
-                onChange({ ...content, events: { ...events, past } });
-              }}
-            />
-          </div>
-          <TextAreaField
-            label="Descrição"
-            value={ev.description}
-            onChange={(v) => {
-              const past = [...events.past];
-              past[idx] = { ...ev, description: v };
-              onChange({ ...content, events: { ...events, past } });
-            }}
-          />
-          <PdfField
-            label="Relatório / Resumo em PDF (opcional)"
-            value={ev.pdfUrl || ''}
-            onChange={(v) => {
-              const past = [...events.past];
-              past[idx] = { ...ev, pdfUrl: v || undefined };
-              onChange({ ...content, events: { ...events, past } });
-            }}
-            registerUpload={registerUpload}
-          />
-          <TextField
-            label="Texto do botão PDF (opcional)"
-            value={ev.pdfLabel || ''}
-            placeholder="Ver Resumo (PDF)"
-            onChange={(v) => {
-              const past = [...events.past];
-              past[idx] = { ...ev, pdfLabel: v || undefined };
-              onChange({ ...content, events: { ...events, past } });
-            }}
-          />
-        </ArrayItemCard>
-      ))}
-
-      <div className={styles.card}>
-        <h3 className={styles.cardHeading}>Novos Mercados</h3>
-        <div className={styles.grid2}>
-          <TextField label="Etiqueta" value={newMarkets.eyebrow} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, eyebrow: v } })} />
-          <TextField label="Título" value={newMarkets.title} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, title: v } })} />
-          <TextField label="Texto Botão" value={newMarkets.ctaLabel} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, ctaLabel: v } })} />
-          <TextField label="Mensagem WhatsApp" value={newMarkets.whatsappMsg} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, whatsappMsg: v } })} />
-        </div>
-        <TextAreaField label="Subtítulo" value={newMarkets.subtitle} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, subtitle: v } })} rows={3} />
-        {newMarkets.steps.map((st, idx) => (
-          <div key={idx} className={styles.subList}>
+                  })
+                }
+              >
+                <Plus size={14} /> Nova Oportunidade
+              </button>
+            </div>
             <div className={styles.grid2}>
               <TextField
-                label={`Passo ${st.num} — Título`}
-                value={st.title}
-                onChange={(v) => {
-                  const steps = [...newMarkets.steps];
-                  steps[idx] = { ...st, title: v };
-                  onChange({ ...content, newMarkets: { ...newMarkets, steps } });
-                }}
+                label="Etiqueta da Secção"
+                value={opportunities.eyebrow}
+                onChange={(v) => onChange({ ...content, opportunities: { ...opportunities, eyebrow: v } })}
               />
               <TextField
-                label={`Passo ${st.num} — Número`}
-                value={st.num}
-                onChange={(v) => {
-                  const steps = [...newMarkets.steps];
-                  steps[idx] = { ...st, num: v };
-                  onChange({ ...content, newMarkets: { ...newMarkets, steps } });
-                }}
+                label="Título da Secção"
+                value={opportunities.title}
+                onChange={(v) => onChange({ ...content, opportunities: { ...opportunities, title: v } })}
               />
             </div>
-            <TextAreaField
-              label={`Passo ${st.num} — Descrição`}
-              value={st.desc}
-              onChange={(v) => {
-                const steps = [...newMarkets.steps];
-                steps[idx] = { ...st, desc: v };
-                onChange({ ...content, newMarkets: { ...newMarkets, steps } });
-              }}
-              rows={2}
-            />
           </div>
-        ))}
-      </div>
+
+          {opportunities.items.map((item, idx) => (
+            <ArrayItemCard
+              key={item.id}
+              title={`Oportunidade: ${item.title}`}
+              index={idx}
+              total={opportunities.items.length}
+              onMove={(dir) =>
+                onChange({
+                  ...content,
+                  opportunities: { ...opportunities, items: moveArrayItem(opportunities.items, idx, dir) },
+                })
+              }
+              onDelete={() =>
+                onChange({
+                  ...content,
+                  opportunities: { ...opportunities, items: opportunities.items.filter((_, i) => i !== idx) },
+                })
+              }
+            >
+              <div className={styles.grid2}>
+                <TextField
+                  label="Título da Oportunidade"
+                  value={item.title}
+                  onChange={(v) => {
+                    const items = [...opportunities.items];
+                    items[idx] = { ...item, title: v };
+                    onChange({ ...content, opportunities: { ...opportunities, items } });
+                  }}
+                />
+                <TextField
+                  label="Etiqueta / Prazo / Local"
+                  value={item.badge}
+                  onChange={(v) => {
+                    const items = [...opportunities.items];
+                    items[idx] = { ...item, badge: v };
+                    onChange({ ...content, opportunities: { ...opportunities, items } });
+                  }}
+                />
+                <TextField
+                  label="Link Externo para Candidatura (URL)"
+                  type="url"
+                  value={item.applyUrl || ''}
+                  placeholder="https://forms.gle/... ou https://..."
+                  onChange={(v) => {
+                    const items = [...opportunities.items];
+                    items[idx] = { ...item, applyUrl: v || undefined };
+                    onChange({ ...content, opportunities: { ...opportunities, items } });
+                  }}
+                />
+                <TextField
+                  label="Texto do Botão de Candidatura"
+                  value={item.ctaLabel}
+                  placeholder="Candidatar-se"
+                  onChange={(v) => {
+                    const items = [...opportunities.items];
+                    items[idx] = { ...item, ctaLabel: v };
+                    onChange({ ...content, opportunities: { ...opportunities, items } });
+                  }}
+                />
+              </div>
+
+              <TextAreaField
+                label="Descrição e Detalhes da Oportunidade"
+                value={item.description}
+                rows={4}
+                onChange={(v) => {
+                  const items = [...opportunities.items];
+                  items[idx] = { ...item, description: v };
+                  onChange({ ...content, opportunities: { ...opportunities, items } });
+                }}
+              />
+
+              <ImageField
+                label="Fotografia ou Imagem Ilustrativa (opcional)"
+                value={item.image || ''}
+                onChange={(v) => {
+                  const items = [...opportunities.items];
+                  items[idx] = { ...item, image: v || undefined };
+                  onChange({ ...content, opportunities: { ...opportunities, items } });
+                }}
+                registerUpload={registerUpload}
+              />
+
+              <TextField
+                label="Vídeo ou Link de Vídeo (YouTube, Vimeo ou URL — opcional)"
+                type="url"
+                value={item.videoUrl || ''}
+                placeholder="https://www.youtube.com/watch?v=... ou https://vimeo.com/..."
+                onChange={(v) => {
+                  const items = [...opportunities.items];
+                  items[idx] = { ...item, videoUrl: v || undefined };
+                  onChange({ ...content, opportunities: { ...opportunities, items } });
+                }}
+              />
+            </ArrayItemCard>
+          ))}
+        </>
+      )}
+
+      {subTab === 'upcoming' && (
+        <>
+          <div className={styles.card}>
+            <div className={styles.cardTitleRow}>
+              <h3 className={styles.cardHeading}>Eventos — Próximos ({events.upcoming.length})</h3>
+              <button
+                type="button"
+                className={styles.btnForest}
+                onClick={() =>
+                  onChange({
+                    ...content,
+                    events: {
+                      ...events,
+                      upcoming: [
+                        {
+                          id: `ev-u-${Date.now()}`,
+                          badge: 'Data · Local',
+                          title: 'Novo Evento',
+                          description: 'Detalhes do evento.',
+                          ctaLabel: 'Reservar vaga',
+                          whatsappMsg: 'Olá ABN! Gostaria de reservar vaga neste evento.',
+                          mediaType: 'media',
+                        },
+                        ...events.upcoming,
+                      ],
+                    },
+                  })
+                }
+              >
+                <Plus size={14} /> Novo Evento Próximo
+              </button>
+            </div>
+            <div className={styles.grid2}>
+              <TextField label="Etiqueta" value={events.eyebrow} onChange={(v) => onChange({ ...content, events: { ...events, eyebrow: v } })} />
+              <TextField label="Título da Secção" value={events.title} onChange={(v) => onChange({ ...content, events: { ...events, title: v } })} />
+              <TextField label="Separador Próximos" value={events.upcomingLabel} onChange={(v) => onChange({ ...content, events: { ...events, upcomingLabel: v } })} />
+              <TextField label="Separador Passados" value={events.pastLabel} onChange={(v) => onChange({ ...content, events: { ...events, pastLabel: v } })} />
+            </div>
+          </div>
+
+          {events.upcoming.map((ev, idx) => renderEventCard(ev, idx, 'upcoming'))}
+        </>
+      )}
+
+      {subTab === 'past' && (
+        <>
+          <div className={styles.card}>
+            <div className={styles.cardTitleRow}>
+              <div>
+                <h3 className={styles.cardHeading}>Eventos — Passados ({events.past.length})</h3>
+                <p className={styles.sectionHint} style={{ marginTop: '0.2rem' }}>
+                  Histórico de actividades realizadas, disponível aos visitantes no separador &quot;Passados&quot;.
+                </p>
+              </div>
+              <button
+                type="button"
+                className={styles.btnForest}
+                onClick={() =>
+                  onChange({
+                    ...content,
+                    events: {
+                      ...events,
+                      past: [
+                        {
+                          id: `ev-p-${Date.now()}`,
+                          badge: '2026 · Local',
+                          title: 'Evento Passado',
+                          description: 'Resumo da actividade realizada.',
+                          ctaLabel: 'Ver notícia',
+                          href: '#artigos',
+                          mediaType: 'media',
+                        },
+                        ...events.past,
+                      ],
+                    },
+                  })
+                }
+              >
+                <Plus size={14} /> Novo Evento Passado
+              </button>
+            </div>
+          </div>
+
+          {events.past.map((ev, idx) => renderEventCard(ev, idx, 'past'))}
+        </>
+      )}
+
+      {subTab === 'markets' && (
+        <div className={styles.card}>
+          <h3 className={styles.cardHeading}>Novos Mercados</h3>
+          <div className={styles.grid2}>
+            <TextField label="Etiqueta" value={newMarkets.eyebrow} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, eyebrow: v } })} />
+            <TextField label="Título" value={newMarkets.title} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, title: v } })} />
+            <TextField label="Texto Botão" value={newMarkets.ctaLabel} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, ctaLabel: v } })} />
+            <TextField label="Mensagem WhatsApp" value={newMarkets.whatsappMsg} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, whatsappMsg: v } })} />
+          </div>
+          <TextAreaField label="Subtítulo" value={newMarkets.subtitle} onChange={(v) => onChange({ ...content, newMarkets: { ...newMarkets, subtitle: v } })} rows={3} />
+          {newMarkets.steps.map((st, idx) => (
+            <div key={idx} className={styles.subList}>
+              <div className={styles.grid2}>
+                <TextField
+                  label={`Passo ${st.num} — Título`}
+                  value={st.title}
+                  onChange={(v) => {
+                    const steps = [...newMarkets.steps];
+                    steps[idx] = { ...st, title: v };
+                    onChange({ ...content, newMarkets: { ...newMarkets, steps } });
+                  }}
+                />
+                <TextField
+                  label={`Passo ${st.num} — Número`}
+                  value={st.num}
+                  onChange={(v) => {
+                    const steps = [...newMarkets.steps];
+                    steps[idx] = { ...st, num: v };
+                    onChange({ ...content, newMarkets: { ...newMarkets, steps } });
+                  }}
+                />
+              </div>
+              <TextAreaField
+                label={`Passo ${st.num} — Descrição`}
+                value={st.desc}
+                onChange={(v) => {
+                  const steps = [...newMarkets.steps];
+                  steps[idx] = { ...st, desc: v };
+                  onChange({ ...content, newMarkets: { ...newMarkets, steps } });
+                }}
+                rows={2}
+              />
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }

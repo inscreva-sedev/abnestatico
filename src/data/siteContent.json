@@ -50,7 +50,7 @@
         "href": "#participantes"
       },
       {
-        "label": "Fotos e Vídeos",
+        "label": "Galeria ABN",
         "href": "#fotos-videos"
       },
       {
@@ -518,9 +518,9 @@
   },
   "events": {
     "eyebrow": "EVENTOS",
-    "title": "Próximos eventos e eventos realizados",
+    "title": "Próximos eventos e eventos passados",
     "upcomingLabel": "Próximos",
-    "pastLabel": "Realizados",
+    "pastLabel": "Passados",
     "upcoming": [
       {
         "id": "ev-u1",
@@ -593,7 +593,7 @@
     ]
   },
   "mediaGallery": {
-    "eyebrow": "FOTOS E VÍDEOS",
+    "eyebrow": "GALERIA INSTITUCIONAL",
     "title": "A ABN em imagens",
     "ctaLabel": "Ver apresentação ABN",
     "ctaHref": "#video-institucional",
